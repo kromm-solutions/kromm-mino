@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { Button } from "@/components/ui/button"
 
-export const Route = createFileRoute("/about")({ component: App })
+export const Route = createFileRoute("/_layout/about")({ component: App })
 
 function App() {
   return (
