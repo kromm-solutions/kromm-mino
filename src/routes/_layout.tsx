@@ -1,5 +1,13 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router"
-import { useCallback, useRef, useState, type CSSProperties } from "react"
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type PointerEvent as ReactPointerEvent,
+} from "react"
+import { cn } from "cn"
 import {
   Sidebar,
   SidebarContent,
@@ -9,34 +17,117 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
+  useSidebar,
 } from "@/components/ui/sidebar"
 
 const DEFAULT_SIDEBAR_WIDTH = 256
 const MIN_SIDEBAR_WIDTH = 200
 const MAX_SIDEBAR_WIDTH = 420
+const SIDEBAR_HOVER_CLOSE_DELAY = 180
 
 export const Route = createFileRoute("/_layout")({ component: AppLayout })
 
+function useSidebarPreview(enabled: boolean) {
+  const [isPreviewing, setIsPreviewing] = useState(false)
+  const closeTimer = useRef<number | undefined>(undefined)
+  const previewing = enabled && isPreviewing
+
+  const cancelClose = useCallback(() => {
+    window.clearTimeout(closeTimer.current)
+  }, [])
+
+  const close = useCallback(() => {
+    cancelClose()
+    setIsPreviewing(false)
+  }, [cancelClose])
+
+  useEffect(() => cancelClose, [cancelClose])
+
+  useEffect(() => {
+    if (!enabled) close()
+  }, [close, enabled])
+
+  useEffect(() => {
+    if (!previewing) return
+
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape" && !event.defaultPrevented) close()
+    }
+
+    window.addEventListener("keydown", handleEscape)
+    return () => window.removeEventListener("keydown", handleEscape)
+  }, [close, previewing])
+
+  function enterTrigger(event: ReactPointerEvent) {
+    if (
+      !enabled ||
+      event.pointerType !== "mouse" ||
+      !window.matchMedia("(min-width: 768px)").matches
+    )
+      return
+
+    cancelClose()
+    setIsPreviewing(true)
+  }
+
+  function leavePreview(event: ReactPointerEvent) {
+    if (!previewing || event.pointerType !== "mouse") return
+
+    cancelClose()
+    closeTimer.current = window.setTimeout(close, SIDEBAR_HOVER_CLOSE_DELAY)
+  }
+
+  return { previewing, enterTrigger, cancelClose, leavePreview }
+}
+
 function AppLayout() {
   const [width, setWidth] = useState(DEFAULT_SIDEBAR_WIDTH)
-  const drag = useRef<{ x: number; width: number } | null>(null)
-
-  const resize = useCallback(
-    (next: number) =>
-      setWidth(
-        Math.round(
-          Math.max(MIN_SIDEBAR_WIDTH, Math.min(MAX_SIDEBAR_WIDTH, next))
-        )
-      ),
-    []
-  )
 
   return (
     <SidebarProvider
       className="relative h-dvh overflow-hidden"
       style={{ "--sidebar-width": `${width}px` } as CSSProperties}
     >
-      <Sidebar collapsible="offcanvas">
+      <SidebarPanels width={width} onWidthChange={setWidth} />
+    </SidebarProvider>
+  )
+}
+
+function SidebarPanels({
+  width,
+  onWidthChange,
+}: {
+  width: number
+  onWidthChange: (width: number) => void
+}) {
+  const drag = useRef<{ x: number; width: number } | null>(null)
+  const { open, isMobile } = useSidebar()
+  const preview = useSidebarPreview(!isMobile && !open)
+
+  const resize = useCallback(
+    (next: number) =>
+      onWidthChange(
+        Math.round(
+          Math.max(MIN_SIDEBAR_WIDTH, Math.min(MAX_SIDEBAR_WIDTH, next))
+        )
+      ),
+    [onWidthChange]
+  )
+
+  return (
+    <>
+      <Sidebar
+        collapsible="offcanvas"
+        data-sidebar-preview={preview.previewing || undefined}
+        inert={!open && !preview.previewing}
+        className={cn(
+          "transition-[left,right]",
+          preview.previewing &&
+            "shadow-lg data-[side=left]:group-data-[collapsible=offcanvas]:left-0"
+        )}
+        onPointerEnter={preview.cancelClose}
+        onPointerLeave={preview.leavePreview}
+      >
         <SidebarHeader className="h-12 shrink-0 justify-center px-3 py-0" />
         <SidebarContent />
         <SidebarFooter className="h-11 shrink-0 border-t" />
@@ -80,6 +171,8 @@ function AppLayout() {
         <SidebarTrigger
           className="pointer-events-auto"
           aria-label="Alternar barra lateral"
+          onPointerEnter={preview.enterTrigger}
+          onPointerLeave={preview.leavePreview}
         />
       </header>
       <SidebarInset className="pt-12">
@@ -87,6 +180,6 @@ function AppLayout() {
           <Outlet />
         </div>
       </SidebarInset>
-    </SidebarProvider>
+    </>
   )
 }
