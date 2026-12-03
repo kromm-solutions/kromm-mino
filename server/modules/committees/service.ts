@@ -54,7 +54,8 @@ export async function createCommittee(
         condominiumUnits,
         and(
           eq(unitMemberships.unitId, condominiumUnits.id),
-          eq(condominiumUnits.condominiumId, condominiumId)
+          eq(condominiumUnits.condominiumId, condominiumId),
+          eq(condominiumUnits.status, "active")
         )
       )
       .innerJoin(
@@ -250,7 +251,8 @@ export async function listCommitteeMembers(
       condominiumUnits,
       and(
         eq(unitMemberships.unitId, condominiumUnits.id),
-        eq(condominiumUnits.condominiumId, condominiumId)
+        eq(condominiumUnits.condominiumId, condominiumId),
+        eq(condominiumUnits.status, "active")
       )
     )
     .innerJoin(
@@ -419,7 +421,8 @@ export async function getEffectiveCommitteeReportAccess(
       condominiumUnits,
       and(
         eq(unitMemberships.unitId, condominiumUnits.id),
-        eq(condominiumUnits.condominiumId, condominiumId)
+        eq(condominiumUnits.condominiumId, condominiumId),
+        eq(condominiumUnits.status, "active")
       )
     )
     .innerJoin(
@@ -479,7 +482,8 @@ async function findActiveUnitOwnerMembership(
       condominiumUnits,
       and(
         eq(unitMemberships.unitId, condominiumUnits.id),
-        eq(condominiumUnits.condominiumId, condominiumId)
+        eq(condominiumUnits.condominiumId, condominiumId),
+        eq(condominiumUnits.status, "active")
       )
     )
     .innerJoin(
@@ -569,7 +573,8 @@ async function hasActiveOwnerMembership(
       condominiumUnits,
       and(
         eq(unitMemberships.unitId, condominiumUnits.id),
-        eq(condominiumUnits.condominiumId, condominiumId)
+        eq(condominiumUnits.condominiumId, condominiumId),
+        eq(condominiumUnits.status, "active")
       )
     )
     .innerJoin(

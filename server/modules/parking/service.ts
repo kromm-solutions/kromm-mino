@@ -330,7 +330,8 @@ export async function createParkingAssignment(
       .where(
         and(
           eq(condominiumUnits.id, input.filialId),
-          eq(condominiumUnits.condominiumId, condominiumId)
+          eq(condominiumUnits.condominiumId, condominiumId),
+          eq(condominiumUnits.status, "active")
         )
       )
       .limit(1)

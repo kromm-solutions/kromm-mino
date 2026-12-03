@@ -10,7 +10,11 @@ import {
   unitMemberships,
   user,
 } from "@server/db/schema"
-import type { AssignUnitMemberInput, CreateUnitInput } from "./validation"
+import type {
+  AssignUnitMemberInput,
+  CreateUnitInput,
+  UpdateUnitInput,
+} from "./validation"
 
 export async function listUnits(condominiumId: string, userId: string) {
   const membership = await getCondominiumMembership(condominiumId, userId)
@@ -31,6 +35,10 @@ export async function listUnits(condominiumId: string, userId: string) {
             id: condominiumUnits.id,
             building: condominiumUnits.building,
             number: condominiumUnits.number,
+            code: condominiumUnits.code,
+            area: condominiumUnits.area,
+            coefficient: condominiumUnits.coefficient,
+            status: condominiumUnits.status,
             floor: condominiumUnits.floor,
             createdAt: condominiumUnits.createdAt,
           })
@@ -42,6 +50,7 @@ export async function listUnits(condominiumId: string, userId: string) {
           .where(
             and(
               eq(condominiumUnits.condominiumId, condominiumId),
+              eq(condominiumUnits.status, "active"),
               eq(unitMemberships.condominiumMembershipId, membership.id),
               isNull(unitMemberships.revokedAt),
               lte(unitMemberships.validFrom, now),
@@ -57,6 +66,10 @@ export async function listUnits(condominiumId: string, userId: string) {
             id: condominiumUnits.id,
             building: condominiumUnits.building,
             number: condominiumUnits.number,
+            code: condominiumUnits.code,
+            area: condominiumUnits.area,
+            coefficient: condominiumUnits.coefficient,
+            status: condominiumUnits.status,
             floor: condominiumUnits.floor,
             createdAt: condominiumUnits.createdAt,
           })
@@ -84,11 +97,39 @@ export async function createUnit(
       condominiumId,
       building: input.building ?? "Principal",
       number: input.number,
+      code: input.code ?? `${input.building ?? "Principal"}-${input.number}`,
+      area: input.area ?? "0.00",
+      coefficient: input.coefficient ?? "0",
+      status: input.status ?? "active",
       floor: input.floor,
     })
     .onConflictDoNothing()
     .returning()
 
+  if (!unit) return { kind: "duplicate" as const }
+  return { kind: "ok" as const, unit }
+}
+
+export async function updateUnit(
+  condominiumId: string,
+  unitId: string,
+  userId: string,
+  input: UpdateUnitInput
+) {
+  const membership = await getCondominiumMembership(condominiumId, userId)
+  if (!membership) return { kind: "not-found" as const }
+  if (!canManageCondominium(membership.role)) {
+    return { kind: "forbidden" as const }
+  }
+
+  const existing = await findUnit(condominiumId, unitId)
+  if (!existing) return { kind: "not-found" as const }
+
+  const [unit] = await getDatabase()
+    .update(condominiumUnits)
+    .set({ ...input, updatedAt: new Date() })
+    .where(eq(condominiumUnits.id, unitId))
+    .returning()
   if (!unit) return { kind: "duplicate" as const }
   return { kind: "ok" as const, unit }
 }

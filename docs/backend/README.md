@@ -37,6 +37,7 @@ Todas las rutas de dominio requieren una sesión. Los errores usan `{ "error": "
 | `POST`   | `/api/condominiums/:id/units`                          | `owner` o `manager` | Crea una unidad                                                          |
 | `GET`    | `/api/condominiums/:id/units/:unitId/members`          | `owner` o `manager` | Lista integrantes de la unidad                                           |
 | `POST`   | `/api/condominiums/:id/units/:unitId/members`          | `owner` o `manager` | Asigna un miembro del condominio como propietario, residente o inquilino |
+| `PATCH`  | `/api/condominiums/:id/units/:unitId`                  | `owner` o `manager` | Actualiza código, edificio, número, piso, área, coeficiente o estado     |
 | `GET`    | `/api/condominiums/:id/requests`                       | Integrante          | Solicitudes del condominio; residentes solo ven las propias              |
 | `POST`   | `/api/condominiums/:id/requests`                       | Integrante          | Crea una solicitud; residentes deben indicar una unidad asignada         |
 | `GET`    | `/api/condominiums/:id/request-categories`             | Integrante          | Devuelve categorías según rol y visibilidad interna                      |
@@ -58,6 +59,8 @@ Las unidades se identifican por edificio y número. Si se omite el edificio, se 
 - **Comunicados** (`/api/condominiums/:id/announcements`): borradores y publicación, con visibilidad para miembros activos y archivado con historial.
 - **Reservas** (`/api/condominiums/:id/reservable-spaces`, `/reservations`): espacios, políticas versionadas, horarios, bloques, feriados y flujo de aprobación/cancelación. Se validan cupos, horarios, límites por filial y solapamientos bajo transacción.
 - **Estacionamientos** (`/api/condominiums/:id/parking-buildings`, `/parking-spaces`): edificios, espacios operativos, asignación histórica por período y registro de auditoría.
+- **Importación de filiales** (`POST /api/condominiums/:id/filial-import/preview`, `/apply`): previsualiza archivos XLSX de hasta 10 MB, valida códigos y datos de unidades, y aplica cambios con token de previsualización firmado y transacción serializable. Solo actualiza unidades existentes; el archivo requiere el identificador estable del condominio.
+- **Checklists** (`/api/condominiums/:id/checklists`): plantillas versionadas en borrador, activación de versiones con tareas, inicio de ejecuciones y registro de tareas completas o incidentes con motivo. Cada ejecución conserva una copia de la versión utilizada.
 - **Comités** (`/api/condominiums/:id/committees`): vigencia y revocación de integrantes propietarios; permisos administrativos y financieros se conceden por separado.
 - **Mensajería** (`/api/condominiums/:id/mail-settings`, `/mailing-lists`, `/message-templates`, `/messages`): configuración, versiones, vista previa de destinatarios, deduplicación, confirmación idempotente y reintento de fallidos.
 

@@ -208,7 +208,8 @@ export async function createRequest(
       .where(
         and(
           eq(condominiumUnits.id, unitId),
-          eq(condominiumUnits.condominiumId, condominiumId)
+          eq(condominiumUnits.condominiumId, condominiumId),
+          eq(condominiumUnits.status, "active")
         )
       )
       .limit(1)

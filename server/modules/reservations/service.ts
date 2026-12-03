@@ -17,14 +17,13 @@ import { getCondominiumMembership } from "@server/modules/condominiums/access"
 import { getDatabase } from "@server/db"
 import {
   condominiumHolidays,
-  condominiumUnits,
   reservableSpaceBlocks,
   reservableSpacePolicies,
   reservableSpaces,
   reservableSpaceSchedules,
   reservations,
 } from "@server/db/schema/reservations"
-import { unitMemberships } from "@server/db/schema/units"
+import { condominiumUnits, unitMemberships } from "@server/db/schema/units"
 import type {
   AvailabilityQuery,
   CreateHolidayInput,
@@ -696,6 +695,7 @@ export async function createReservation(
         and(
           eq(condominiumUnits.id, input.unitId),
           eq(condominiumUnits.condominiumId, condominiumId),
+          eq(condominiumUnits.status, "active"),
           eq(unitMemberships.condominiumMembershipId, activeMembership.id),
           isNull(unitMemberships.revokedAt),
           lte(unitMemberships.validFrom, now),

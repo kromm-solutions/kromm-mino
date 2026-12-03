@@ -2,6 +2,7 @@ import { relations } from "drizzle-orm"
 import {
   index,
   integer,
+  numeric,
   pgEnum,
   pgTable,
   timestamp,
@@ -19,6 +20,11 @@ export const unitMemberRole = pgEnum("unit_member_role", [
   "tenant",
 ])
 
+export const condominiumUnitStatus = pgEnum("condominium_unit_status", [
+  "active",
+  "inactive",
+])
+
 export const condominiumUnits = pgTable(
   "condominium_unit",
   {
@@ -30,6 +36,14 @@ export const condominiumUnits = pgTable(
       .notNull()
       .default("Principal"),
     number: varchar("number", { length: 40 }).notNull(),
+    code: varchar("code", { length: 120 }).notNull(),
+    area: numeric("area", { precision: 12, scale: 2 })
+      .notNull()
+      .default("0.00"),
+    coefficient: numeric("coefficient", { precision: 13, scale: 10 })
+      .notNull()
+      .default("0"),
+    status: condominiumUnitStatus("status").notNull().default("active"),
     floor: integer("floor"),
     createdAt: timestamp("created_at", { withTimezone: true })
       .defaultNow()
@@ -43,6 +57,10 @@ export const condominiumUnits = pgTable(
       table.condominiumId,
       table.building,
       table.number
+    ),
+    uniqueIndex("condominium_unit_code_unique_idx").on(
+      table.condominiumId,
+      table.code
     ),
     index("condominium_unit_condominium_idx").on(table.condominiumId),
   ]
