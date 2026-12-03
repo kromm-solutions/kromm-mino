@@ -108,18 +108,7 @@ export function AppSidebar() {
 
   return (
     <>
-      <SidebarHeader className="gap-4 px-3 py-3">
-        <Link
-          to="/"
-          onClick={closeMobileMenu}
-          className="flex items-center gap-2.5 px-2 py-1 text-sm font-semibold tracking-tight text-sidebar-foreground"
-        >
-          <span className="flex size-8 items-center justify-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground">
-            <Building2 aria-hidden="true" className="size-4" />
-          </span>
-          <span>Krommmino</span>
-        </Link>
-
+      <SidebarHeader className="px-3 py-3">
         <DropdownMenu>
           <DropdownMenuTrigger
             render={
