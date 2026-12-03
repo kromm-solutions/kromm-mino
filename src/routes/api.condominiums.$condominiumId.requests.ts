@@ -37,13 +37,25 @@ export const Route = createFileRoute(
           )
         }
 
-        const createdRequest = await createRequest(
+        const result = await createRequest(
           params.condominiumId,
           session.user.id,
           body.data
         )
-        if (!createdRequest) return jsonError("Condominium not found.", 404)
-        return Response.json({ data: createdRequest }, { status: 201 })
+        if (!result) return jsonError("Condominium not found.", 404)
+        if (result.kind === "unit-not-found") {
+          return jsonError("Unit not found in this condominium.", 404)
+        }
+        if (result.kind === "unit-required") {
+          return jsonError("Assign a unit before creating a request.", 422)
+        }
+        if (result.kind === "unit-not-assigned") {
+          return jsonError(
+            "You can only request service for your assigned units.",
+            403
+          )
+        }
+        return Response.json({ data: result.request }, { status: 201 })
       },
     },
   },

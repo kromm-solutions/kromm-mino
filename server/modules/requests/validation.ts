@@ -12,6 +12,7 @@ export const createRequestSchema = z.object({
   title: z.string().trim().min(3).max(160),
   description: z.string().trim().min(5).max(5000),
   category: z.enum(requestCategories),
+  unitId: z.uuid().nullable().optional(),
 })
 
 export const updateRequestSchema = z.object({

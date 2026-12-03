@@ -13,6 +13,7 @@ Krommmino necesita cuentas, sesiones y datos compartidos entre miembros de condo
 - Usar Better Auth con adaptador Drizzle para cuentas y sesiones por correo y contraseña. Su handler HTTP se conecta desde la capa de rutas de la aplicación.
 - Guardar reglas y consultas en módulos bajo `server/modules`; mantener las rutas TanStack Start como adaptadores HTTP fuera de `server/`.
 - Exigir membership para acceder a recursos de un condominio. El rol `owner` se asigna al creador; `owner` y `manager` pueden cambiar estados de solicitudes.
+- Separar membership de condominio y asignación a unidad. Los residentes consultan solo unidades asignadas y deben reportar solicitudes para una unidad asignada.
 
 ## Consecuencias
 
@@ -20,4 +21,5 @@ Krommmino necesita cuentas, sesiones y datos compartidos entre miembros de condo
 - El registro abierto permite crear una cuenta; la cuenta no obtiene acceso a un condominio hasta crearlo o recibir una membership.
 - Los propietarios y administradores pueden agregar cuentas ya registradas al condominio; entrega de invitaciones por email queda pendiente de configurar un proveedor de correo.
 - Residentes solo consultan sus propias solicitudes; propietarios y administradores consultan las solicitudes del condominio.
+- La unidad de una solicitud puede quedar vacía al eliminarse la unidad, conservando el historial del caso.
 - Las migraciones deben generarse y aplicarse con los scripts de Drizzle antes de usar los endpoints de dominio.

@@ -1,0 +1,95 @@
+import { relations } from "drizzle-orm"
+import {
+  index,
+  integer,
+  pgEnum,
+  pgTable,
+  timestamp,
+  uniqueIndex,
+  uuid,
+  varchar,
+} from "drizzle-orm/pg-core"
+import { condominiumMemberships, condominiums } from "./condominiums"
+
+export const unitMemberRole = pgEnum("unit_member_role", [
+  "owner",
+  "resident",
+  "tenant",
+])
+
+export const condominiumUnits = pgTable(
+  "condominium_unit",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    condominiumId: uuid("condominium_id")
+      .notNull()
+      .references(() => condominiums.id, { onDelete: "cascade" }),
+    building: varchar("building", { length: 80 })
+      .notNull()
+      .default("Principal"),
+    number: varchar("number", { length: 40 }).notNull(),
+    floor: integer("floor"),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (table) => [
+    uniqueIndex("condominium_unit_location_unique_idx").on(
+      table.condominiumId,
+      table.building,
+      table.number
+    ),
+    index("condominium_unit_condominium_idx").on(table.condominiumId),
+  ]
+)
+
+export const unitMemberships = pgTable(
+  "unit_membership",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    unitId: uuid("unit_id")
+      .notNull()
+      .references(() => condominiumUnits.id, { onDelete: "cascade" }),
+    condominiumMembershipId: uuid("condominium_membership_id")
+      .notNull()
+      .references(() => condominiumMemberships.id, { onDelete: "cascade" }),
+    role: unitMemberRole("role").notNull().default("resident"),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (table) => [
+    uniqueIndex("unit_membership_unique_idx").on(
+      table.unitId,
+      table.condominiumMembershipId
+    ),
+    index("unit_membership_condominium_membership_idx").on(
+      table.condominiumMembershipId
+    ),
+  ]
+)
+
+export const unitRelations = relations(condominiumUnits, ({ one, many }) => ({
+  condominium: one(condominiums, {
+    fields: [condominiumUnits.condominiumId],
+    references: [condominiums.id],
+  }),
+  memberships: many(unitMemberships),
+}))
+
+export const unitMembershipRelations = relations(
+  unitMemberships,
+  ({ one }) => ({
+    unit: one(condominiumUnits, {
+      fields: [unitMemberships.unitId],
+      references: [condominiumUnits.id],
+    }),
+    condominiumMembership: one(condominiumMemberships, {
+      fields: [unitMemberships.condominiumMembershipId],
+      references: [condominiumMemberships.id],
+    }),
+  })
+)

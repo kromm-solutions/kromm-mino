@@ -26,23 +26,27 @@ Better Auth gestiona cuentas de correo y contraseña, sesiones y sus tablas auxi
 
 Todas las rutas de dominio requieren una sesión. Los errores usan `{ "error": "..." }`; los errores de validación incluyen `issues` de Zod.
 
-| Método  | Ruta                                        | Acceso              | Resultado                                                                                        |
-| ------- | ------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------ |
-| `GET`   | `/api/condominiums`                         | Cuenta autenticada  | Condominios de la cuenta y su rol                                                                |
-| `POST`  | `/api/condominiums`                         | Cuenta autenticada  | Crea condominio y membership `owner`                                                             |
-| `GET`   | `/api/condominiums/:id/members`             | `owner` o `manager` | Lista integrantes del condominio                                                                 |
-| `POST`  | `/api/condominiums/:id/members`             | `owner` o `manager` | Agrega una cuenta existente como `manager` o `resident`; managers solo pueden agregar residentes |
-| `GET`   | `/api/condominiums/:id/requests`            | Integrante          | Solicitudes del condominio; residentes solo ven las propias                                      |
-| `POST`  | `/api/condominiums/:id/requests`            | Integrante          | Crea una solicitud para ese condominio                                                           |
-| `PATCH` | `/api/condominiums/:id/requests/:requestId` | `owner` o `manager` | Cambia el estado de una solicitud                                                                |
+| Método  | Ruta                                          | Acceso              | Resultado                                                                                        |
+| ------- | --------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------ |
+| `GET`   | `/api/condominiums`                           | Cuenta autenticada  | Condominios de la cuenta y su rol                                                                |
+| `POST`  | `/api/condominiums`                           | Cuenta autenticada  | Crea condominio y membership `owner`                                                             |
+| `GET`   | `/api/condominiums/:id/members`               | `owner` o `manager` | Lista integrantes del condominio                                                                 |
+| `POST`  | `/api/condominiums/:id/members`               | `owner` o `manager` | Agrega una cuenta existente como `manager` o `resident`; managers solo pueden agregar residentes |
+| `GET`   | `/api/condominiums/:id/units`                 | Integrante          | `owner` y `manager` ven todas; residentes ven las asignadas                                      |
+| `POST`  | `/api/condominiums/:id/units`                 | `owner` o `manager` | Crea una unidad                                                                                  |
+| `GET`   | `/api/condominiums/:id/units/:unitId/members` | `owner` o `manager` | Lista integrantes de la unidad                                                                   |
+| `POST`  | `/api/condominiums/:id/units/:unitId/members` | `owner` o `manager` | Asigna un miembro del condominio como propietario, residente o inquilino                         |
+| `GET`   | `/api/condominiums/:id/requests`              | Integrante          | Solicitudes del condominio; residentes solo ven las propias                                      |
+| `POST`  | `/api/condominiums/:id/requests`              | Integrante          | Crea una solicitud; residentes deben indicar una unidad asignada                                 |
+| `PATCH` | `/api/condominiums/:id/requests/:requestId`   | `owner` o `manager` | Cambia el estado de una solicitud                                                                |
 
 Las categorías admitidas son `maintenance`, `security`, `cleaning`, `common_area` y `other`. Los estados son `new`, `in_progress`, `resolved` y `closed`.
 
-La asignación de membership busca una cuenta ya registrada por correo y no envía invitaciones por email todavía.
+Las unidades se identifican por edificio y número. Si se omite el edificio, se usa `Principal`. La asignación de un miembro de unidad requiere que esa cuenta ya pertenezca al condominio. La asignación de membership busca una cuenta ya registrada por correo y no envía invitaciones por email todavía.
 
 ## Decisiones actuales
 
 - PostgreSQL con Drizzle ORM; las migraciones versionadas viven en `drizzle/`.
-- Better Auth guarda sesiones en PostgreSQL y entrega cookies seguras mediante la integración de TanStack Start.
+- Better Auth guarda sesiones en PostgreSQL; su handler devuelve las cookies de sesión mediante el adaptador HTTP.
 - Los accesos se filtran por membership del usuario. La creación de condominio y el rol de propietario se guardan en la misma transacción.
 - La comprobación `/api/health` confirma que el servidor responde; no es una comprobación de PostgreSQL.

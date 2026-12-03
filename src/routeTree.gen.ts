@@ -17,7 +17,9 @@ import { Route as ApiHealthRouteImport } from './routes/api.health'
 import { Route as ApiAuthSplatRouteImport } from './routes/api.auth.$'
 import { Route as ApiCondominiumsCondominiumIdMembersRouteImport } from './routes/api.condominiums.$condominiumId.members'
 import { Route as ApiCondominiumsCondominiumIdRequestsRouteImport } from './routes/api.condominiums.$condominiumId.requests'
+import { Route as ApiCondominiumsCondominiumIdUnitsRouteImport } from './routes/api.condominiums.$condominiumId.units'
 import { Route as ApiCondominiumsCondominiumIdRequestsRequestIdRouteImport } from './routes/api.condominiums.$condominiumId.requests.$requestId'
+import { Route as ApiCondominiumsCondominiumIdUnitsUnitIdMembersRouteImport } from './routes/api.condominiums.$condominiumId.units.$unitId.members'
 
 const LayoutRoute = LayoutRouteImport.update({
   id: '/_layout',
@@ -60,11 +62,23 @@ const ApiCondominiumsCondominiumIdRequestsRoute =
     path: '/$condominiumId/requests',
     getParentRoute: () => ApiCondominiumsRoute,
   } as any)
+const ApiCondominiumsCondominiumIdUnitsRoute =
+  ApiCondominiumsCondominiumIdUnitsRouteImport.update({
+    id: '/$condominiumId/units',
+    path: '/$condominiumId/units',
+    getParentRoute: () => ApiCondominiumsRoute,
+  } as any)
 const ApiCondominiumsCondominiumIdRequestsRequestIdRoute =
   ApiCondominiumsCondominiumIdRequestsRequestIdRouteImport.update({
     id: '/$requestId',
     path: '/$requestId',
     getParentRoute: () => ApiCondominiumsCondominiumIdRequestsRoute,
+  } as any)
+const ApiCondominiumsCondominiumIdUnitsUnitIdMembersRoute =
+  ApiCondominiumsCondominiumIdUnitsUnitIdMembersRouteImport.update({
+    id: '/$unitId/members',
+    path: '/$unitId/members',
+    getParentRoute: () => ApiCondominiumsCondominiumIdUnitsRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -75,7 +89,9 @@ export interface FileRoutesByFullPath {
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/condominiums/$condominiumId/members': typeof ApiCondominiumsCondominiumIdMembersRoute
   '/api/condominiums/$condominiumId/requests': typeof ApiCondominiumsCondominiumIdRequestsRouteWithChildren
+  '/api/condominiums/$condominiumId/units': typeof ApiCondominiumsCondominiumIdUnitsRouteWithChildren
   '/api/condominiums/$condominiumId/requests/$requestId': typeof ApiCondominiumsCondominiumIdRequestsRequestIdRoute
+  '/api/condominiums/$condominiumId/units/$unitId/members': typeof ApiCondominiumsCondominiumIdUnitsUnitIdMembersRoute
 }
 export interface FileRoutesByTo {
   '/about': typeof LayoutAboutRoute
@@ -85,7 +101,9 @@ export interface FileRoutesByTo {
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/condominiums/$condominiumId/members': typeof ApiCondominiumsCondominiumIdMembersRoute
   '/api/condominiums/$condominiumId/requests': typeof ApiCondominiumsCondominiumIdRequestsRouteWithChildren
+  '/api/condominiums/$condominiumId/units': typeof ApiCondominiumsCondominiumIdUnitsRouteWithChildren
   '/api/condominiums/$condominiumId/requests/$requestId': typeof ApiCondominiumsCondominiumIdRequestsRequestIdRoute
+  '/api/condominiums/$condominiumId/units/$unitId/members': typeof ApiCondominiumsCondominiumIdUnitsUnitIdMembersRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -97,7 +115,9 @@ export interface FileRoutesById {
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/condominiums/$condominiumId/members': typeof ApiCondominiumsCondominiumIdMembersRoute
   '/api/condominiums/$condominiumId/requests': typeof ApiCondominiumsCondominiumIdRequestsRouteWithChildren
+  '/api/condominiums/$condominiumId/units': typeof ApiCondominiumsCondominiumIdUnitsRouteWithChildren
   '/api/condominiums/$condominiumId/requests/$requestId': typeof ApiCondominiumsCondominiumIdRequestsRequestIdRoute
+  '/api/condominiums/$condominiumId/units/$unitId/members': typeof ApiCondominiumsCondominiumIdUnitsUnitIdMembersRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -109,7 +129,9 @@ export interface FileRouteTypes {
     | '/api/auth/$'
     | '/api/condominiums/$condominiumId/members'
     | '/api/condominiums/$condominiumId/requests'
+    | '/api/condominiums/$condominiumId/units'
     | '/api/condominiums/$condominiumId/requests/$requestId'
+    | '/api/condominiums/$condominiumId/units/$unitId/members'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/about'
@@ -119,7 +141,9 @@ export interface FileRouteTypes {
     | '/api/auth/$'
     | '/api/condominiums/$condominiumId/members'
     | '/api/condominiums/$condominiumId/requests'
+    | '/api/condominiums/$condominiumId/units'
     | '/api/condominiums/$condominiumId/requests/$requestId'
+    | '/api/condominiums/$condominiumId/units/$unitId/members'
   id:
     | '__root__'
     | '/_layout'
@@ -130,7 +154,9 @@ export interface FileRouteTypes {
     | '/api/auth/$'
     | '/api/condominiums/$condominiumId/members'
     | '/api/condominiums/$condominiumId/requests'
+    | '/api/condominiums/$condominiumId/units'
     | '/api/condominiums/$condominiumId/requests/$requestId'
+    | '/api/condominiums/$condominiumId/units/$unitId/members'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -198,12 +224,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCondominiumsCondominiumIdRequestsRouteImport
       parentRoute: typeof ApiCondominiumsRoute
     }
+    '/api/condominiums/$condominiumId/units': {
+      id: '/api/condominiums/$condominiumId/units'
+      path: '/$condominiumId/units'
+      fullPath: '/api/condominiums/$condominiumId/units'
+      preLoaderRoute: typeof ApiCondominiumsCondominiumIdUnitsRouteImport
+      parentRoute: typeof ApiCondominiumsRoute
+    }
     '/api/condominiums/$condominiumId/requests/$requestId': {
       id: '/api/condominiums/$condominiumId/requests/$requestId'
       path: '/$requestId'
       fullPath: '/api/condominiums/$condominiumId/requests/$requestId'
       preLoaderRoute: typeof ApiCondominiumsCondominiumIdRequestsRequestIdRouteImport
       parentRoute: typeof ApiCondominiumsCondominiumIdRequestsRoute
+    }
+    '/api/condominiums/$condominiumId/units/$unitId/members': {
+      id: '/api/condominiums/$condominiumId/units/$unitId/members'
+      path: '/$unitId/members'
+      fullPath: '/api/condominiums/$condominiumId/units/$unitId/members'
+      preLoaderRoute: typeof ApiCondominiumsCondominiumIdUnitsUnitIdMembersRouteImport
+      parentRoute: typeof ApiCondominiumsCondominiumIdUnitsRoute
     }
   }
 }
@@ -236,9 +276,25 @@ const ApiCondominiumsCondominiumIdRequestsRouteWithChildren =
     ApiCondominiumsCondominiumIdRequestsRouteChildren,
   )
 
+interface ApiCondominiumsCondominiumIdUnitsRouteChildren {
+  ApiCondominiumsCondominiumIdUnitsUnitIdMembersRoute: typeof ApiCondominiumsCondominiumIdUnitsUnitIdMembersRoute
+}
+
+const ApiCondominiumsCondominiumIdUnitsRouteChildren: ApiCondominiumsCondominiumIdUnitsRouteChildren =
+  {
+    ApiCondominiumsCondominiumIdUnitsUnitIdMembersRoute:
+      ApiCondominiumsCondominiumIdUnitsUnitIdMembersRoute,
+  }
+
+const ApiCondominiumsCondominiumIdUnitsRouteWithChildren =
+  ApiCondominiumsCondominiumIdUnitsRoute._addFileChildren(
+    ApiCondominiumsCondominiumIdUnitsRouteChildren,
+  )
+
 interface ApiCondominiumsRouteChildren {
   ApiCondominiumsCondominiumIdMembersRoute: typeof ApiCondominiumsCondominiumIdMembersRoute
   ApiCondominiumsCondominiumIdRequestsRoute: typeof ApiCondominiumsCondominiumIdRequestsRouteWithChildren
+  ApiCondominiumsCondominiumIdUnitsRoute: typeof ApiCondominiumsCondominiumIdUnitsRouteWithChildren
 }
 
 const ApiCondominiumsRouteChildren: ApiCondominiumsRouteChildren = {
@@ -246,6 +302,8 @@ const ApiCondominiumsRouteChildren: ApiCondominiumsRouteChildren = {
     ApiCondominiumsCondominiumIdMembersRoute,
   ApiCondominiumsCondominiumIdRequestsRoute:
     ApiCondominiumsCondominiumIdRequestsRouteWithChildren,
+  ApiCondominiumsCondominiumIdUnitsRoute:
+    ApiCondominiumsCondominiumIdUnitsRouteWithChildren,
 }
 
 const ApiCondominiumsRouteWithChildren = ApiCondominiumsRoute._addFileChildren(

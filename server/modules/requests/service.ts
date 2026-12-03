@@ -1,7 +1,7 @@
 import { and, desc, eq } from "drizzle-orm"
 import { getCondominiumMembership } from "@server/modules/condominiums/access"
 import { getDatabase } from "@server/db"
-import { requests } from "@server/db/schema"
+import { condominiumUnits, requests, unitMemberships } from "@server/db/schema"
 import type { CreateRequestInput, UpdateRequestInput } from "./validation"
 
 export async function listRequests(condominiumId: string, userId: string) {
@@ -28,12 +28,48 @@ export async function createRequest(
   const membership = await getCondominiumMembership(condominiumId, userId)
   if (!membership) return null
 
+  const unitId = input.unitId ?? null
+  if (unitId) {
+    const [unit] = await getDatabase()
+      .select({ id: condominiumUnits.id })
+      .from(condominiumUnits)
+      .where(
+        and(
+          eq(condominiumUnits.id, unitId),
+          eq(condominiumUnits.condominiumId, condominiumId)
+        )
+      )
+      .limit(1)
+    if (!unit) return { kind: "unit-not-found" as const }
+  }
+
+  if (membership.role === "resident") {
+    if (!unitId) return { kind: "unit-required" as const }
+
+    const [unitMembership] = await getDatabase()
+      .select({ id: unitMemberships.id })
+      .from(unitMemberships)
+      .where(
+        and(
+          eq(unitMemberships.unitId, unitId),
+          eq(unitMemberships.condominiumMembershipId, membership.id)
+        )
+      )
+      .limit(1)
+    if (!unitMembership) return { kind: "unit-not-assigned" as const }
+  }
+
   const [createdRequest] = await getDatabase()
     .insert(requests)
-    .values({ ...input, condominiumId, createdByUserId: userId })
+    .values({
+      ...input,
+      unitId,
+      condominiumId,
+      createdByUserId: userId,
+    })
     .returning()
 
-  return createdRequest
+  return { kind: "ok" as const, request: createdRequest }
 }
 
 export async function updateRequestStatus(
