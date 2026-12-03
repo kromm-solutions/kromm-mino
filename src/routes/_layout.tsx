@@ -8,11 +8,10 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react"
 import { cn } from "cn"
+import { AppHeader } from "@/components/app-shell/app-header"
+import { AppSidebar } from "@/components/app-shell/app-sidebar"
 import {
   Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarHeader,
   SidebarInset,
   SidebarProvider,
   SidebarRail,
@@ -128,9 +127,7 @@ function SidebarPanels({
         onPointerEnter={preview.cancelClose}
         onPointerLeave={preview.leavePreview}
       >
-        <SidebarHeader className="h-12 shrink-0 justify-center px-3 py-0" />
-        <SidebarContent />
-        <SidebarFooter className="h-11 shrink-0 border-t" />
+        <AppSidebar />
         <SidebarRail
           role="separator"
           aria-orientation="vertical"
@@ -149,7 +146,10 @@ function SidebarPanels({
           }}
           onPointerMove={(event) => {
             const start = drag.current
-            if (!start || !event.currentTarget.hasPointerCapture(event.pointerId))
+            if (
+              !start ||
+              !event.currentTarget.hasPointerCapture(event.pointerId)
+            )
               return
             resize(start.width + event.clientX - start.x)
           }}
@@ -167,15 +167,16 @@ function SidebarPanels({
           onClick={(event) => event.preventDefault()}
         />
       </Sidebar>
-      <header className="pointer-events-none absolute inset-x-0 top-0 z-20 flex h-12 items-center px-3">
-        <SidebarTrigger
-          className="pointer-events-auto"
-          aria-label="Alternar barra lateral"
-          onPointerEnter={preview.enterTrigger}
-          onPointerLeave={preview.leavePreview}
-        />
-      </header>
       <SidebarInset className="pt-12">
+        <header className="pointer-events-none absolute inset-x-0 top-0 z-20 flex h-12 items-center border-b px-3">
+          <SidebarTrigger
+            className="pointer-events-auto"
+            aria-label="Alternar barra lateral"
+            onPointerEnter={preview.enterTrigger}
+            onPointerLeave={preview.leavePreview}
+          />
+          <AppHeader />
+        </header>
         <div className="min-h-0 flex-1 overflow-y-auto">
           <Outlet />
         </div>
