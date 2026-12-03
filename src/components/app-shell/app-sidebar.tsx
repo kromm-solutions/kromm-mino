@@ -3,7 +3,6 @@ import {
   Building2,
   CalendarDays,
   CheckSquare,
-  ChevronDown,
   ClipboardList,
   LayoutDashboard,
   Mail,
@@ -108,44 +107,7 @@ export function AppSidebar() {
 
   return (
     <>
-      <SidebarHeader className="px-3 py-3">
-        <DropdownMenu>
-          <DropdownMenuTrigger
-            render={
-              <button
-                type="button"
-                className="flex min-w-0 items-center gap-2 rounded-md border border-sidebar-border bg-sidebar p-2 text-left transition-colors hover:bg-sidebar-accent"
-              />
-            }
-          >
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-sidebar-accent text-sidebar-accent-foreground">
-              <Building2 aria-hidden="true" className="size-4" />
-            </span>
-            <span className="grid min-w-0 flex-1 leading-tight">
-              <span className="truncate text-sm font-medium">
-                Condominio Mirador
-              </span>
-              <span className="truncate text-xs text-muted-foreground">
-                Datos de demostración
-              </span>
-            </span>
-            <ChevronDown
-              aria-hidden="true"
-              className="size-4 shrink-0 text-muted-foreground"
-            />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="start" className="w-64">
-            <DropdownMenuGroup>
-              <DropdownMenuLabel>Condominio activo</DropdownMenuLabel>
-              <DropdownMenuItem disabled>
-                <Building2 aria-hidden="true" />
-                Condominio Mirador
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </SidebarHeader>
+      <SidebarHeader className="h-12 shrink-0" />
 
       <SidebarContent className="gap-1 px-2 py-2">
         {groups.map((group) => (
