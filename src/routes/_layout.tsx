@@ -168,7 +168,7 @@ function SidebarPanels({
         />
       </Sidebar>
       <SidebarTrigger
-        className="absolute top-3 left-3 z-20"
+        className="absolute top-2.5 left-3 z-20"
         aria-label="Alternar barra lateral"
         onPointerEnter={preview.enterTrigger}
         onPointerLeave={preview.leavePreview}
