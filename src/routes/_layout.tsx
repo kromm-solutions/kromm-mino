@@ -167,14 +167,14 @@ function SidebarPanels({
           onClick={(event) => event.preventDefault()}
         />
       </Sidebar>
-      <SidebarInset className="pt-12">
-        <header className="pointer-events-none absolute inset-x-0 top-0 z-20 flex h-12 items-center border-b px-3">
-          <SidebarTrigger
-            className="pointer-events-auto"
-            aria-label="Alternar barra lateral"
-            onPointerEnter={preview.enterTrigger}
-            onPointerLeave={preview.leavePreview}
-          />
+      <SidebarTrigger
+        className="absolute top-3 left-3 z-20"
+        aria-label="Alternar barra lateral"
+        onPointerEnter={preview.enterTrigger}
+        onPointerLeave={preview.leavePreview}
+      />
+      <SidebarInset>
+        <header className="flex h-12 shrink-0 items-center border-b px-3">
           <AppHeader />
         </header>
         <div className="min-h-0 flex-1 overflow-y-auto">
