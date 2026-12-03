@@ -14,6 +14,8 @@ Krommmino necesita cuentas, sesiones y datos compartidos entre miembros de condo
 - Guardar reglas y consultas en módulos bajo `server/modules`; mantener las rutas TanStack Start como adaptadores HTTP fuera de `server/`.
 - Exigir membership para acceder a recursos de un condominio. El rol `owner` se asigna al creador; `owner` y `manager` pueden cambiar estados de solicitudes.
 - Separar membership de condominio y asignación a unidad. Los residentes consultan solo unidades asignadas y deben reportar solicitudes para una unidad asignada.
+- Usar roles de membership `owner`, `manager`, `finance`, `security` y `resident`; las categorías de casos asignan grupos responsables y limitan los casos de cada perfil.
+- Conservar membresías revocadas en el historial. Solo se evalúan memberships activas; no se permite revocar al último propietario del condominio.
 
 ## Consecuencias
 

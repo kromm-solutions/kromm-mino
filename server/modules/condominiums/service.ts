@@ -1,7 +1,12 @@
-import { desc, eq } from "drizzle-orm"
+import { and, count, desc, eq, isNull, sql } from "drizzle-orm"
 import { getDatabase } from "@server/db"
-import { condominiumMemberships, condominiums, user } from "@server/db/schema"
-import { getCondominiumMembership } from "./access"
+import {
+  condominiumMemberships,
+  condominiums,
+  requestCategories,
+  user,
+} from "@server/db/schema"
+import { canManageCondominium, getCondominiumMembership } from "./access"
 import type {
   AddCondominiumMemberInput,
   CreateCondominiumInput,
@@ -20,7 +25,12 @@ export async function listCondominiumsForUser(userId: string) {
       condominiums,
       eq(condominiumMemberships.condominiumId, condominiums.id)
     )
-    .where(eq(condominiumMemberships.userId, userId))
+    .where(
+      and(
+        eq(condominiumMemberships.userId, userId),
+        isNull(condominiumMemberships.revokedAt)
+      )
+    )
     .orderBy(desc(condominiums.createdAt))
 }
 
@@ -40,6 +50,22 @@ export async function createCondominiumForUser(
       role: "owner",
     })
 
+    await transaction.insert(requestCategories).values([
+      {
+        condominiumId: condominium.id,
+        name: "Mantenimiento",
+        group: "administration",
+      },
+      { condominiumId: condominium.id, name: "Seguridad", group: "security" },
+      { condominiumId: condominium.id, name: "Finanzas", group: "finance" },
+      {
+        condominiumId: condominium.id,
+        name: "Áreas comunes",
+        group: "administration",
+      },
+      { condominiumId: condominium.id, name: "Otros", group: "all" },
+    ])
+
     return { ...condominium, role: "owner" as const }
   })
 }
@@ -50,7 +76,9 @@ export async function listCondominiumMembers(
 ) {
   const actor = await getCondominiumMembership(condominiumId, actorUserId)
   if (!actor) return { kind: "not-found" as const }
-  if (actor.role === "resident") return { kind: "forbidden" as const }
+  if (!canManageCondominium(actor.role)) {
+    return { kind: "forbidden" as const }
+  }
 
   const members = await getDatabase()
     .select({
@@ -63,7 +91,12 @@ export async function listCondominiumMembers(
     })
     .from(condominiumMemberships)
     .innerJoin(user, eq(condominiumMemberships.userId, user.id))
-    .where(eq(condominiumMemberships.condominiumId, condominiumId))
+    .where(
+      and(
+        eq(condominiumMemberships.condominiumId, condominiumId),
+        isNull(condominiumMemberships.revokedAt)
+      )
+    )
     .orderBy(desc(condominiumMemberships.createdAt))
 
   return { kind: "ok" as const, members }
@@ -76,8 +109,13 @@ export async function addCondominiumMember(
 ) {
   const actor = await getCondominiumMembership(condominiumId, actorUserId)
   if (!actor) return { kind: "not-found" as const }
-  if (actor.role === "resident") return { kind: "forbidden" as const }
-  if (actor.role === "manager" && input.role !== "resident") {
+  if (!canManageCondominium(actor.role)) {
+    return { kind: "forbidden" as const }
+  }
+  if (
+    actor.role === "manager" &&
+    (input.role === "owner" || input.role === "manager")
+  ) {
     return { kind: "forbidden" as const }
   }
 
@@ -100,4 +138,63 @@ export async function addCondominiumMember(
 
   if (!membership) return { kind: "already-member" as const }
   return { kind: "ok" as const, membership }
+}
+
+export async function revokeCondominiumMember(
+  condominiumId: string,
+  membershipId: string,
+  actorUserId: string
+) {
+  const actor = await getCondominiumMembership(condominiumId, actorUserId)
+  if (!actor) return { kind: "not-found" as const }
+  if (!canManageCondominium(actor.role)) {
+    return { kind: "forbidden" as const }
+  }
+
+  return getDatabase().transaction(async (transaction) => {
+    await transaction.execute(
+      sql`select pg_advisory_xact_lock(hashtextextended(${condominiumId}, 0))`
+    )
+
+    const [target] = await transaction
+      .select({ role: condominiumMemberships.role })
+      .from(condominiumMemberships)
+      .where(
+        and(
+          eq(condominiumMemberships.id, membershipId),
+          eq(condominiumMemberships.condominiumId, condominiumId),
+          isNull(condominiumMemberships.revokedAt)
+        )
+      )
+      .limit(1)
+    if (!target) return { kind: "not-found" as const }
+
+    if (
+      actor.role === "manager" &&
+      (target.role === "owner" || target.role === "manager")
+    ) {
+      return { kind: "forbidden" as const }
+    }
+
+    if (target.role === "owner") {
+      const [ownerCount] = await transaction
+        .select({ count: count() })
+        .from(condominiumMemberships)
+        .where(
+          and(
+            eq(condominiumMemberships.condominiumId, condominiumId),
+            eq(condominiumMemberships.role, "owner"),
+            isNull(condominiumMemberships.revokedAt)
+          )
+        )
+      if (ownerCount.count < 2) return { kind: "last-owner" as const }
+    }
+
+    await transaction
+      .update(condominiumMemberships)
+      .set({ revokedAt: new Date(), revokedByUserId: actorUserId })
+      .where(eq(condominiumMemberships.id, membershipId))
+
+    return { kind: "ok" as const }
+  })
 }

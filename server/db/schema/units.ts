@@ -7,9 +7,11 @@ import {
   timestamp,
   uniqueIndex,
   uuid,
+  text,
   varchar,
 } from "drizzle-orm/pg-core"
 import { condominiumMemberships, condominiums } from "./condominiums"
+import { user } from "./auth"
 
 export const unitMemberRole = pgEnum("unit_member_role", [
   "owner",
@@ -57,12 +59,20 @@ export const unitMemberships = pgTable(
       .notNull()
       .references(() => condominiumMemberships.id, { onDelete: "cascade" }),
     role: unitMemberRole("role").notNull().default("resident"),
+    validFrom: timestamp("valid_from", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+    validUntil: timestamp("valid_until", { withTimezone: true }),
+    revokedAt: timestamp("revoked_at", { withTimezone: true }),
+    revokedByUserId: text("revoked_by_user_id").references(() => user.id, {
+      onDelete: "set null",
+    }),
     createdAt: timestamp("created_at", { withTimezone: true })
       .defaultNow()
       .notNull(),
   },
   (table) => [
-    uniqueIndex("unit_membership_unique_idx").on(
+    index("unit_membership_unit_condominium_membership_idx").on(
       table.unitId,
       table.condominiumMembershipId
     ),

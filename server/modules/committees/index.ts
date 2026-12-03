@@ -1,0 +1,1 @@
+export { getEffectiveCommitteeReportAccess } from "./service"

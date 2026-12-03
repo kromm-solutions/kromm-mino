@@ -43,6 +43,12 @@ export const Route = createFileRoute(
           body.data
         )
         if (!result) return jsonError("Condominium not found.", 404)
+        if (result.kind === "category-not-found") {
+          return jsonError("Request category not found or archived.", 404)
+        }
+        if (result.kind === "category-forbidden") {
+          return jsonError("You cannot use this request category.", 403)
+        }
         if (result.kind === "unit-not-found") {
           return jsonError("Unit not found in this condominium.", 404)
         }

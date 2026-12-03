@@ -1,4 +1,4 @@
-import { relations } from "drizzle-orm"
+import { relations, sql } from "drizzle-orm"
 import {
   index,
   pgEnum,
@@ -14,6 +14,8 @@ import { user } from "./auth"
 export const membershipRole = pgEnum("membership_role", [
   "owner",
   "manager",
+  "finance",
+  "security",
   "resident",
 ])
 
@@ -42,12 +44,15 @@ export const condominiumMemberships = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true })
       .defaultNow()
       .notNull(),
+    revokedAt: timestamp("revoked_at", { withTimezone: true }),
+    revokedByUserId: text("revoked_by_user_id").references(() => user.id, {
+      onDelete: "set null",
+    }),
   },
   (table) => [
-    uniqueIndex("condominium_membership_unique_idx").on(
-      table.condominiumId,
-      table.userId
-    ),
+    uniqueIndex("condominium_membership_active_unique_idx")
+      .on(table.condominiumId, table.userId)
+      .where(sql`${table.revokedAt} IS NULL`),
     index("condominium_membership_user_idx").on(table.userId),
   ]
 )
