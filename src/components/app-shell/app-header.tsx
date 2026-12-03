@@ -5,7 +5,6 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
 } from "@/components/ui/breadcrumb"
-import { Separator } from "@/components/ui/separator"
 
 const pageNames: Record<string, string> = {
   "/": "Panel",
@@ -26,8 +25,7 @@ export function AppHeader() {
   const title = pageNames[pathname] ?? "Panel"
 
   return (
-    <div className="pointer-events-auto flex min-w-0 items-center gap-3 pl-3">
-      <Separator orientation="vertical" className="h-4" />
+    <div className="flex min-w-0 items-center">
       <Breadcrumb>
         <BreadcrumbList className="flex-nowrap">
           <BreadcrumbItem>

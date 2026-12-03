@@ -174,8 +174,10 @@ function SidebarPanels({
         onPointerLeave={preview.leavePreview}
       />
       <SidebarInset>
-        <header className="flex h-12 shrink-0 items-center border-b px-3">
-          <AppHeader />
+        <header className="h-12 shrink-0 border-b">
+          <div className="mx-auto flex h-full w-full max-w-6xl items-center px-4 sm:px-6 lg:px-8">
+            <AppHeader />
+          </div>
         </header>
         <div className="min-h-0 flex-1 overflow-y-auto">
           <Outlet />
