@@ -1,0 +1,23 @@
+# ADR-0002: PostgreSQL y persistencia del backend
+
+- Estado: Aceptado
+- Fecha: 2026-12-02
+
+## Contexto
+
+Krommmino necesita cuentas, sesiones y datos compartidos entre miembros de condominios. La persistencia debe soportar relaciones y límites entre condominios desde el primer flujo de negocio.
+
+## Decisión
+
+- Usar PostgreSQL para persistencia y Drizzle ORM para esquemas, consultas y migraciones.
+- Usar Better Auth con adaptador Drizzle para cuentas y sesiones por correo y contraseña.
+- Guardar reglas y consultas en módulos de negocio; mantener las rutas TanStack Start como adaptadores HTTP.
+- Exigir membership para acceder a recursos de un condominio. El rol `owner` se asigna al creador; `owner` y `manager` pueden cambiar estados de solicitudes.
+
+## Consecuencias
+
+- El desarrollo local requiere Docker con PostgreSQL y variables `DATABASE_URL`, `BETTER_AUTH_URL` y `BETTER_AUTH_SECRET`.
+- El registro abierto permite crear una cuenta; la cuenta no obtiene acceso a un condominio hasta crearlo o recibir una membership.
+- Los propietarios y administradores pueden agregar cuentas ya registradas al condominio; entrega de invitaciones por email queda pendiente de configurar un proveedor de correo.
+- Residentes solo consultan sus propias solicitudes; propietarios y administradores consultan las solicitudes del condominio.
+- Las migraciones deben generarse y aplicarse con los scripts de Drizzle antes de usar los endpoints de dominio.

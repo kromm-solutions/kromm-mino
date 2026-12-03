@@ -12,7 +12,7 @@ Krommmino se organizará como un monolito modular en una sola aplicación TanSta
 - Usar rutas de servidor de TanStack Start para endpoints HTTP consumidos fuera de la aplicación.
 - Mantener cada endpoint como adaptador delgado que delega al módulo de negocio correspondiente bajo `src/modules/<módulo>/server/`.
 - Reservar las funciones de servidor de TanStack para operaciones invocadas desde la propia aplicación.
-- Elegir persistencia y autenticación al implementar el primer flujo de negocio que las necesite; esta base no asume una base de datos.
+- La primera implementación de persistencia y autenticación se define en ADR-0002.
 
 ## Consecuencias
 
