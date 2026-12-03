@@ -2,9 +2,8 @@ import "dotenv/config"
 import { env } from "node:process"
 import { drizzleAdapter } from "@better-auth/drizzle-adapter"
 import { betterAuth } from "better-auth"
-import { tanstackStartCookies } from "better-auth/tanstack-start"
-import { account, session, user, verification } from "@/server/db/schema/auth"
-import { getDatabase } from "@/server/db"
+import { account, session, user, verification } from "@server/db/schema/auth"
+import { getDatabase } from "@server/db"
 
 const secret = env.BETTER_AUTH_SECRET
 if (!secret || secret.length < 32) {
@@ -24,5 +23,4 @@ export const auth = betterAuth({
     minPasswordLength: 12,
     maxPasswordLength: 128,
   },
-  plugins: [tanstackStartCookies()],
 })

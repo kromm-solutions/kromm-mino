@@ -1,6 +1,6 @@
 import { desc, eq } from "drizzle-orm"
-import { getDatabase } from "@/server/db"
-import { condominiumMemberships, condominiums, user } from "@/server/db/schema"
+import { getDatabase } from "@server/db"
+import { condominiumMemberships, condominiums, user } from "@server/db/schema"
 import { getCondominiumMembership } from "./access"
 import type {
   AddCondominiumMemberInput,

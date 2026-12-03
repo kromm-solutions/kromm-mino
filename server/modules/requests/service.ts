@@ -1,7 +1,7 @@
 import { and, desc, eq } from "drizzle-orm"
-import { getCondominiumMembership } from "@/modules/condominiums/server/access"
-import { getDatabase } from "@/server/db"
-import { requests } from "@/server/db/schema"
+import { getCondominiumMembership } from "@server/modules/condominiums/access"
+import { getDatabase } from "@server/db"
+import { requests } from "@server/db/schema"
 import type { CreateRequestInput, UpdateRequestInput } from "./validation"
 
 export async function listRequests(condominiumId: string, userId: string) {

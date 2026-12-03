@@ -1,6 +1,6 @@
 import { and, eq } from "drizzle-orm"
-import { getDatabase } from "@/server/db"
-import { condominiumMemberships } from "@/server/db/schema"
+import { getDatabase } from "@server/db"
+import { condominiumMemberships } from "@server/db/schema"
 
 export async function getCondominiumMembership(
   condominiumId: string,

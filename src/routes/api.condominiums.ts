@@ -1,11 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router"
-import { getSession } from "@/modules/auth/server/get-session"
+import { getSession } from "@/api/auth-session"
 import {
   createCondominiumForUser,
   listCondominiumsForUser,
-} from "@/modules/condominiums/server/service"
-import { createCondominiumSchema } from "@/modules/condominiums/server/validation"
-import { jsonError, parseJsonBody } from "@/server/http"
+} from "@server/modules/condominiums/service"
+import { createCondominiumSchema } from "@server/modules/condominiums/validation"
+import { jsonError, parseJsonBody } from "@/api/http"
 
 export const Route = createFileRoute("/api/condominiums")({
   server: {

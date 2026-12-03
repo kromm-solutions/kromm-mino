@@ -10,8 +10,8 @@ Krommmino necesita cuentas, sesiones y datos compartidos entre miembros de condo
 ## Decisión
 
 - Usar PostgreSQL para persistencia y Drizzle ORM para esquemas, consultas y migraciones.
-- Usar Better Auth con adaptador Drizzle para cuentas y sesiones por correo y contraseña.
-- Guardar reglas y consultas en módulos de negocio; mantener las rutas TanStack Start como adaptadores HTTP.
+- Usar Better Auth con adaptador Drizzle para cuentas y sesiones por correo y contraseña. Su handler HTTP se conecta desde la capa de rutas de la aplicación.
+- Guardar reglas y consultas en módulos bajo `server/modules`; mantener las rutas TanStack Start como adaptadores HTTP fuera de `server/`.
 - Exigir membership para acceder a recursos de un condominio. El rol `owner` se asigna al creador; `owner` y `manager` pueden cambiar estados de solicitudes.
 
 ## Consecuencias

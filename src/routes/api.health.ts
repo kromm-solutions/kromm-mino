@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router"
-import { getHealthStatus } from "@/modules/system/server/get-health"
+import { getHealthStatus } from "@server/modules/system/get-health"
 
 export const Route = createFileRoute("/api/health")({
   server: {

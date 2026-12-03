@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { z } from "zod"
-import { getSession } from "@/modules/auth/server/get-session"
-import { updateRequestStatus } from "@/modules/requests/server/service"
-import { updateRequestSchema } from "@/modules/requests/server/validation"
-import { jsonError, parseJsonBody } from "@/server/http"
+import { getSession } from "@/api/auth-session"
+import { updateRequestStatus } from "@server/modules/requests/service"
+import { updateRequestSchema } from "@server/modules/requests/validation"
+import { jsonError, parseJsonBody } from "@/api/http"
 
 export const Route = createFileRoute(
   "/api/condominiums/$condominiumId/requests/$requestId"

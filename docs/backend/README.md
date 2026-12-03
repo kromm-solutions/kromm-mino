@@ -1,6 +1,6 @@
 # Backend de Krommmino
 
-El backend vive dentro de TanStack Start como monolito modular. Las rutas HTTP adaptan solicitudes y respuestas; las reglas y consultas pertenecen a `src/modules/<módulo>/server`. La conexión, el esquema y utilidades HTTP compartidas están en `src/server`.
+El backend del monolito modular vive en la carpeta raíz `server/`. Los módulos y sus reglas están en `server/modules/<módulo>`; PostgreSQL y su esquema, en `server/db`. El backend no importa TanStack Start ni componentes de interfaz. Las rutas HTTP permanecen en `src/routes` como adaptadores; `src/api` aloja helpers pequeños que conocen HTTP.
 
 ## Preparar desarrollo local
 
