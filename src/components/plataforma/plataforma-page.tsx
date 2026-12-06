@@ -6,17 +6,15 @@ import {
   type FormEvent,
 } from "react"
 import {
-  AlertTriangle,
   Building2,
   CircleAlert,
   LoaderCircle,
   Plus,
   RefreshCw,
   ShieldCheck,
-  UserCheck,
-  Users,
 } from "lucide-react"
 import { authClient } from "@/api/auth-client"
+import { KpiStrip } from "@/components/app-shell/kpi-strip"
 import { SeatUsageBar } from "@/components/app-shell/seat-usage-bar"
 import { SearchInput } from "@/components/input-search"
 import { PageEmpty } from "@/components/app-shell/page-empty"
@@ -585,86 +583,39 @@ function PlatformSummary({ overview }: { overview: PlatformOverview }) {
   ).length
 
   return (
-    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
-      <Frame spacing="sm">
-        <FramePanel className="flex items-start gap-3">
-          <IconTile size="sm" aria-hidden="true">
-            <Building2 />
-          </IconTile>
-          <div className="grid gap-1">
-            <span className="text-xs font-medium text-muted-foreground">
-              Condominios
-            </span>
-            <span className="text-2xl leading-none font-semibold tracking-tight tabular-nums">
-              {overview.condominiums.length}
-            </span>
-          </div>
-        </FramePanel>
-      </Frame>
-
-      <Frame spacing="sm">
-        <FramePanel className="flex items-start gap-3">
-          <IconTile size="sm" aria-hidden="true">
-            <Users />
-          </IconTile>
-          <div className="grid gap-1">
-            <span className="text-xs font-medium text-muted-foreground">
-              Cuentas registradas
-            </span>
-            <span className="text-2xl leading-none font-semibold tracking-tight tabular-nums">
-              {overview.users.length}
-            </span>
-            <span className="text-xs text-muted-foreground">
-              {adminCount}{" "}
-              {adminCount === 1
-                ? "admin de plataforma"
-                : "admins de plataforma"}
-            </span>
-          </div>
-        </FramePanel>
-      </Frame>
-
-      <Frame spacing="sm">
-        <FramePanel className="flex items-start gap-3">
-          <IconTile size="sm" aria-hidden="true">
-            <UserCheck />
-          </IconTile>
-          <div className="grid gap-1">
-            <span className="text-xs font-medium text-muted-foreground">
-              Asientos ocupados
-            </span>
-            <span className="text-2xl leading-none font-semibold tracking-tight tabular-nums">
-              {totalUsedSeats}
-            </span>
-          </div>
-        </FramePanel>
-      </Frame>
-
-      <Frame spacing="sm">
-        <FramePanel className="flex items-start gap-3">
-          <IconTile
-            size="sm"
-            variant={atLimitCount > 0 ? "soft" : "outline"}
-            className={
-              atLimitCount > 0
-                ? "text-amber-600 dark:text-amber-400"
-                : undefined
-            }
-            aria-hidden="true"
-          >
-            <AlertTriangle />
-          </IconTile>
-          <div className="grid gap-1">
-            <span className="text-xs font-medium text-muted-foreground">
-              En el límite
-            </span>
-            <span className="text-2xl leading-none font-semibold tracking-tight tabular-nums">
-              {atLimitCount}
-            </span>
-          </div>
-        </FramePanel>
-      </Frame>
-    </div>
+    <KpiStrip
+      columns={4}
+      ariaLabel="Resumen de plataforma"
+      items={[
+        {
+          label: "Condominios",
+          value: overview.condominiums.length,
+          detail: `${overview.plans.length} planes activos`,
+        },
+        {
+          label: "Cuentas registradas",
+          value: overview.users.length,
+          detail: `${adminCount} ${
+            adminCount === 1 ? "admin de plataforma" : "admins de plataforma"
+          }`,
+        },
+        {
+          label: "Asientos ocupados",
+          value: totalUsedSeats,
+          detail: "Entre todos los condominios",
+          tone: "info",
+        },
+        {
+          label: "En el límite",
+          value: atLimitCount,
+          detail:
+            atLimitCount > 0
+              ? "Requieren ampliar asientos"
+              : "Capacidad holgada",
+          tone: atLimitCount > 0 ? "warning" : "success",
+        },
+      ]}
+    />
   )
 }
 

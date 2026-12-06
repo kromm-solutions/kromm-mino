@@ -41,11 +41,16 @@ export function PageBreadcrumb() {
   } = useCondominium()
   const title = pageNames[pathname] ?? "Panel"
 
+  const activeCondominiumName =
+    condominiums.find((c) => c.id === activeCondominiumId)?.name ??
+    condominiums.at(0)?.name ??
+    "Seleccionar condominio"
+
   return (
-    <Breadcrumb>
+    <Breadcrumb className="min-w-0">
       <BreadcrumbList className="flex-nowrap">
-        <BreadcrumbItem>
-          {condominiums.length > 0 ? (
+        <BreadcrumbItem className="min-w-0">
+          {condominiums.length > 1 ? (
             <Select
               value={activeCondominiumId ?? ""}
               onValueChange={(value) => {
@@ -54,14 +59,16 @@ export function PageBreadcrumb() {
             >
               <SelectTrigger
                 size="sm"
-                className="h-auto w-auto min-w-max shrink-0 gap-1 border-0 bg-transparent px-0 py-0 font-normal shadow-none focus-visible:ring-0 dark:bg-transparent dark:hover:bg-transparent"
+                className="-mx-1.5 h-7 w-auto max-w-44 shrink-0 gap-1 rounded-md border-0 bg-transparent px-1.5 py-0 font-normal text-muted-foreground shadow-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60 sm:max-w-64 dark:bg-transparent dark:hover:bg-accent"
                 aria-label="Seleccionar condominio"
               >
                 <SelectValue>
-                  {(value) =>
-                    condominiums.find((c) => c.id === value)?.name ??
-                    "Seleccionar condominio"
-                  }
+                  {(value) => (
+                    <span className="truncate">
+                      {condominiums.find((c) => c.id === value)?.name ??
+                        "Seleccionar condominio"}
+                    </span>
+                  )}
                 </SelectValue>
               </SelectTrigger>
               <SelectContent
@@ -75,15 +82,19 @@ export function PageBreadcrumb() {
                 ))}
               </SelectContent>
             </Select>
+          ) : condominiums.length === 1 ? (
+            <BreadcrumbPage className="max-w-44 truncate text-muted-foreground sm:max-w-64">
+              {activeCondominiumName}
+            </BreadcrumbPage>
           ) : (
-            <BreadcrumbPage className="text-muted-foreground">
+            <BreadcrumbPage className="max-w-44 truncate text-muted-foreground sm:max-w-64">
               {isLoading ? "Cargando…" : (error ?? "Sin condominio")}
             </BreadcrumbPage>
           )}
         </BreadcrumbItem>
         <BreadcrumbSeparator />
-        <BreadcrumbItem>
-          <BreadcrumbPage>{title}</BreadcrumbPage>
+        <BreadcrumbItem className="min-w-0">
+          <BreadcrumbPage className="truncate">{title}</BreadcrumbPage>
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>

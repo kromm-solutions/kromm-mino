@@ -1,12 +1,11 @@
 import {
   CheckSquare,
   CircleAlert,
-  ClipboardCheck,
-  History,
   LoaderCircle,
   Plus,
   RefreshCw,
 } from "lucide-react"
+import { KpiStrip } from "@/components/app-shell/kpi-strip"
 import {
   Frame,
   FrameDescription,
@@ -19,7 +18,6 @@ import { ChecklistArchiveDialog } from "./checklist-archive-dialog"
 import { ChecklistEditorDialog } from "./checklist-editor-dialog"
 import { ChecklistListSection } from "./checklist-list-section"
 import { ChecklistRunDialog } from "./checklist-run-dialog"
-import { ChecklistSummaryTile } from "./checklist-summary-tile"
 import { RecentChecklistRunsSection } from "./recent-checklist-runs-section"
 import { useChecklistsController } from "./use-checklists-controller"
 
@@ -98,28 +96,39 @@ export function ChecklistsPage() {
         </Frame>
       ) : (
         <>
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            <ChecklistSummaryTile
-              icon={<CheckSquare aria-hidden="true" />}
-              label="Listas activas"
-              value={`${controller.counts.ready} / ${controller.counts.lists}`}
-            />
-            <ChecklistSummaryTile
-              icon={<ClipboardCheck aria-hidden="true" />}
-              label="Tareas en listas"
-              value={controller.counts.tasks.toLocaleString("es-CR")}
-            />
-            <ChecklistSummaryTile
-              icon={<History aria-hidden="true" />}
-              label="Rondas en curso"
-              value={controller.counts.inProgress.toLocaleString("es-CR")}
-            />
-            <ChecklistSummaryTile
-              icon={<CircleAlert aria-hidden="true" />}
-              label="Tu acceso"
-              value={controller.canManage ? "Administración" : "Seguridad"}
-            />
-          </div>
+          <KpiStrip
+            columns={4}
+            ariaLabel="Resumen de checklists"
+            items={[
+              {
+                label: "Listas activas",
+                value: `${controller.counts.ready} / ${controller.counts.lists}`,
+                detail: "Versiones listas para operar",
+                tone: "success",
+              },
+              {
+                label: "Tareas en listas",
+                value: controller.counts.tasks.toLocaleString("es-CR"),
+                detail: "Puntos configurados",
+              },
+              {
+                label: "Rondas en curso",
+                value: controller.counts.inProgress.toLocaleString("es-CR"),
+                detail:
+                  controller.counts.inProgress > 0
+                    ? "Ejecuciones activas"
+                    : "Sin rondas abiertas",
+                tone: controller.counts.inProgress > 0 ? "warning" : "default",
+              },
+              {
+                label: "Perfil operativo",
+                value: controller.canManage ? "Administración" : "Seguridad",
+                detail: controller.canOperate
+                  ? "Puede ejecutar rondas"
+                  : "Solo lectura",
+              },
+            ]}
+          />
 
           {controller.error && (
             <p role="alert" className="text-sm text-destructive">

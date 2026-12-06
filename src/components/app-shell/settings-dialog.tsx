@@ -81,7 +81,7 @@ export function SettingsDialog({
               </SidebarGroup>
             </SidebarContent>
           </Sidebar>
-          <main className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+          <div className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
             <Tabs
               value={activeSection}
               onValueChange={(value) =>
@@ -152,7 +152,7 @@ export function SettingsDialog({
                 />
               </div>
             </Tabs>
-          </main>
+          </div>
         </SidebarProvider>
       </DialogContent>
     </Dialog>

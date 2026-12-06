@@ -1,14 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import {
   Building2,
-  CarFront,
   CircleAlert,
   LoaderCircle,
   Plus,
   ShieldCheck,
-  Users,
 } from "lucide-react"
 import { useCondominium } from "@/components/app-shell/condominium-context"
+import { KpiStrip } from "@/components/app-shell/kpi-strip"
 import {
   Frame,
   FrameDescription,
@@ -19,7 +18,6 @@ import { IconTile } from "@/components/reui/icon-tile"
 import { Button } from "@/components/ui/button"
 import { ParkingAssignmentDialog } from "./parking-assignment-dialog"
 import { ParkingDirectory } from "./parking-directory"
-import { ParkingSummaryCard } from "./parking-summary-card"
 import {
   listParkingBuildings,
   listParkingDirectory,
@@ -212,26 +210,29 @@ export function EstacionamientosPage() {
         </div>
       )}
 
-      <section
-        aria-label="Resumen de estacionamientos"
-        className="grid gap-3 sm:grid-cols-3"
-      >
-        <ParkingSummaryCard
-          label="Espacios registrados"
-          value={counts.total}
-          icon={<CarFront aria-hidden="true" />}
-        />
-        <ParkingSummaryCard
-          label="Asignados"
-          value={counts.assigned}
-          icon={<Users aria-hidden="true" />}
-        />
-        <ParkingSummaryCard
-          label="Disponibles"
-          value={counts.available}
-          icon={<ShieldCheck aria-hidden="true" />}
-        />
-      </section>
+      <KpiStrip
+        columns={3}
+        ariaLabel="Resumen de estacionamientos"
+        items={[
+          {
+            label: "Espacios registrados",
+            value: counts.total,
+            detail: `${buildings.length} edificios`,
+          },
+          {
+            label: "Asignados",
+            value: counts.assigned,
+            detail: "Con filial vinculada",
+            tone: "info",
+          },
+          {
+            label: "Disponibles",
+            value: counts.available,
+            detail: "Operativos sin asignar",
+            tone: "success",
+          },
+        ]}
+      />
 
       <ParkingDirectory
         buildings={buildings}

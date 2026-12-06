@@ -201,7 +201,6 @@ export function AccountMenu({
                   <DropdownMenuItem onClick={() => setInfo("shortcuts")}>
                     <Keyboard aria-hidden="true" />
                     Atajos de teclado
-                    <DropdownMenuShortcut>D</DropdownMenuShortcut>
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => setInfo("about")}>
                     <Info aria-hidden="true" />
@@ -264,14 +263,6 @@ export function AccountMenu({
                 <dd>
                   <kbd className="rounded border bg-muted px-1.5 py-0.5 text-xs font-medium">
                     Ctrl+Mayús+,
-                  </kbd>
-                </dd>
-              </div>
-              <div className="flex items-center justify-between gap-4">
-                <dt>Cambiar tema claro/oscuro</dt>
-                <dd>
-                  <kbd className="rounded border bg-muted px-1.5 py-0.5 text-xs font-medium">
-                    D
                   </kbd>
                 </dd>
               </div>

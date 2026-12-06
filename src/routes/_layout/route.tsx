@@ -19,6 +19,7 @@ import {
   Sidebar,
   SidebarInset,
   SidebarProvider,
+  SidebarTrigger,
   useSidebar,
 } from "@/components/ui/sidebar"
 import { ScrollArea } from "@/components/ui/scroll-area"
@@ -142,7 +143,12 @@ function SidebarPanels({
       </Sidebar>
       <SidebarInset>
         <header className="h-12 shrink-0 border-b">
-          <div className={cn("flex h-full w-full items-center pr-2 pl-4")}>
+          <div
+            className={cn(
+              "flex h-full w-full items-center gap-2 pr-2 pl-3 sm:pl-4"
+            )}
+          >
+            <SidebarTrigger className="md:hidden" />
             <AppHeader />
           </div>
         </header>

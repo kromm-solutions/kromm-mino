@@ -6,21 +6,31 @@ import {
   LoaderCircle,
   Plus,
 } from "lucide-react"
+import { KpiStrip } from "@/components/app-shell/kpi-strip"
+import { PageEmpty } from "@/components/app-shell/page-empty"
+import {
+  PageHeader,
+  PageHeaderActions,
+  PageHeaderContent,
+  PageHeaderDescription,
+  PageHeaderTitle,
+} from "@/components/app-shell/page-header"
+import { PageLayout } from "@/components/app-shell/page-layout"
+import { PageLoading } from "@/components/app-shell/page-loading"
 import {
   createFilterQuery,
   Filters,
   type FilterField,
   type FilterQuery,
 } from "@/components/reui/filters/filters"
-import {
-  Frame,
-  FrameDescription,
-  FrameHeader,
-  FramePanel,
-  FrameTitle,
-} from "@/components/reui/frame"
+import { Frame, FramePanel } from "@/components/reui/frame"
 import { IconTile } from "@/components/reui/icon-tile"
 import { Button } from "@/components/ui/button"
+import {
+  EmptyDescription,
+  EmptyHeader,
+  EmptyTitle,
+} from "@/components/ui/empty"
 import { toast } from "@/components/ui/toast"
 import {
   filterLabelsEs,
@@ -155,38 +165,28 @@ export function SolicitudesPage() {
 
   if (condominiumsLoading) {
     return (
-      <div className="mx-auto grid min-h-64 w-full max-w-6xl place-items-center p-4 sm:p-6 lg:p-8">
-        <p
-          role="status"
-          className="flex items-center gap-2 text-sm text-muted-foreground"
-        >
-          <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
-          Cargando tu espacio…
-        </p>
-      </div>
+      <PageLayout>
+        <PageLoading>Cargando tu espacio…</PageLoading>
+      </PageLayout>
     )
   }
 
   if (!activeCondominiumId) {
     return (
-      <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 lg:p-8">
-        <Frame>
-          <FramePanel className="grid justify-items-start gap-4">
+      <PageLayout>
+        <PageEmpty>
+          <EmptyHeader className="items-start">
             <IconTile variant="frame" size="lg" aria-hidden="true">
               <ClipboardList />
             </IconTile>
-            <div className="grid gap-1">
-              <h1 className="text-xl font-semibold tracking-tight">
-                Aún no hay un condominio seleccionado
-              </h1>
-              <p className="text-sm text-muted-foreground">
-                {condominiumError ??
-                  "Selecciona un condominio para revisar las solicitudes."}
-              </p>
-            </div>
-          </FramePanel>
-        </Frame>
-      </div>
+            <EmptyTitle>Aún no hay un condominio seleccionado</EmptyTitle>
+            <EmptyDescription>
+              {condominiumError ??
+                "Selecciona un condominio para revisar las solicitudes."}
+            </EmptyDescription>
+          </EmptyHeader>
+        </PageEmpty>
+      </PageLayout>
     )
   }
 
@@ -195,117 +195,94 @@ export function SolicitudesPage() {
 
   return (
     <>
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 sm:p-6 lg:p-8">
-        <Frame spacing="sm">
-          <FrameHeader className="flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex min-w-0 items-center gap-3">
-              <IconTile variant="elevated" size="lg" aria-hidden="true">
-                <ClipboardList />
-              </IconTile>
-              <div className="min-w-0">
-                <FrameTitle className="truncate text-base">
-                  Solicitudes
-                </FrameTitle>
-                <FrameDescription className="flex flex-wrap items-center gap-x-1.5">
-                  <span className="tabular-nums">{counts.all} solicitudes</span>
-                  <span
-                    aria-hidden="true"
-                    className="size-1 shrink-0 rounded-full bg-muted-foreground/40"
-                  />
-                  <span className="tabular-nums">{openCount} abiertas</span>
-                  <span
-                    aria-hidden="true"
-                    className="size-1 shrink-0 rounded-full bg-muted-foreground/40"
-                  />
-                  <span className="truncate">
-                    {resident
-                      ? "Seguimiento personal"
-                      : activeCondominium?.name}
-                  </span>
-                </FrameDescription>
-              </div>
-            </div>
-            <div className="flex shrink-0 flex-wrap items-center gap-2">
-              <div
-                role="group"
-                aria-label="Modo de vista"
-                className="inline-flex items-center rounded-lg border bg-muted/40 p-0.5"
-              >
-                <Button
-                  type="button"
-                  size="sm"
-                  variant={viewMode === "kanban" ? "secondary" : "ghost"}
-                  aria-pressed={viewMode === "kanban"}
-                  onClick={() => setViewMode("kanban")}
-                >
-                  <KanbanIcon aria-hidden="true" />
-                  Tablero
-                </Button>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant={viewMode === "list" ? "secondary" : "ghost"}
-                  aria-pressed={viewMode === "list"}
-                  onClick={() => setViewMode("list")}
-                >
-                  <LayoutList aria-hidden="true" />
-                  Lista
-                </Button>
-              </div>
+      <PageLayout>
+        <PageHeader>
+          <PageHeaderContent>
+            <PageHeaderTitle>Solicitudes</PageHeaderTitle>
+            <PageHeaderDescription className="flex flex-wrap items-center gap-x-1.5">
+              <span className="tabular-nums">{counts.all} solicitudes</span>
+              <span
+                aria-hidden="true"
+                className="size-1 shrink-0 rounded-full bg-muted-foreground/40"
+              />
+              <span className="tabular-nums">{openCount} abiertas</span>
+              <span
+                aria-hidden="true"
+                className="size-1 shrink-0 rounded-full bg-muted-foreground/40"
+              />
+              <span className="truncate">
+                {resident ? "Seguimiento personal" : activeCondominium?.name}
+              </span>
+            </PageHeaderDescription>
+          </PageHeaderContent>
+          <PageHeaderActions>
+            <div
+              role="group"
+              aria-label="Modo de vista"
+              className="inline-flex items-center rounded-lg border bg-muted/40 p-0.5"
+            >
               <Button
-                onClick={() => setFormOpen(true)}
-                disabled={activeCategories.length === 0}
+                type="button"
+                size="sm"
+                variant={viewMode === "kanban" ? "secondary" : "ghost"}
+                aria-pressed={viewMode === "kanban"}
+                onClick={() => setViewMode("kanban")}
               >
-                <Plus aria-hidden="true" />
-                Nueva solicitud
+                <KanbanIcon aria-hidden="true" />
+                Tablero
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                variant={viewMode === "list" ? "secondary" : "ghost"}
+                aria-pressed={viewMode === "list"}
+                onClick={() => setViewMode("list")}
+              >
+                <LayoutList aria-hidden="true" />
+                Lista
               </Button>
             </div>
-          </FrameHeader>
+            <Button
+              onClick={() => setFormOpen(true)}
+              disabled={activeCategories.length === 0}
+            >
+              <Plus aria-hidden="true" />
+              Nueva solicitud
+            </Button>
+          </PageHeaderActions>
+        </PageHeader>
 
+        <KpiStrip
+          ariaLabel="Resumen de solicitudes"
+          items={[
+            {
+              label: "Total",
+              value: counts.all,
+              detail: `${filteredByRules.length} en vista`,
+            },
+            {
+              label: "Nuevas",
+              value: counts.new,
+              detail: "Sin asignar o recientes",
+              tone: counts.new > 0 ? "info" : "default",
+            },
+            {
+              label: "En proceso",
+              value: counts.in_progress,
+              detail: "En atención activa",
+              tone: counts.in_progress > 0 ? "warning" : "default",
+            },
+            {
+              label: "Resueltas y cerradas",
+              value: resolvedAndClosedCount,
+              detail: `${counts.resolved} resueltas · ${counts.closed} cerradas`,
+              tone: resolvedAndClosedCount > 0 ? "success" : "default",
+            },
+          ]}
+        />
+
+        <Frame spacing="sm">
           <FramePanel className="overflow-hidden p-0">
-            <div className="@container/kpis border-b">
-              <dl className="grid grid-cols-2 gap-px bg-border @xl/kpis:grid-cols-4">
-                <div className="flex min-w-0 flex-col gap-1 bg-card px-4 py-3">
-                  <dt className="text-xs text-muted-foreground">Total</dt>
-                  <dd className="text-xl font-semibold tracking-tight text-foreground tabular-nums">
-                    {counts.all}
-                  </dd>
-                  <dd className="truncate text-xs text-muted-foreground tabular-nums">
-                    {filteredByRules.length} en vista
-                  </dd>
-                </div>
-                <div className="flex min-w-0 flex-col gap-1 bg-card px-4 py-3">
-                  <dt className="text-xs text-muted-foreground">Nuevas</dt>
-                  <dd className="text-xl font-semibold tracking-tight text-foreground tabular-nums">
-                    {counts.new}
-                  </dd>
-                  <dd className="truncate text-xs text-blue-600 tabular-nums dark:text-blue-400">
-                    Sin asignar o recientes
-                  </dd>
-                </div>
-                <div className="flex min-w-0 flex-col gap-1 bg-card px-4 py-3">
-                  <dt className="text-xs text-muted-foreground">En proceso</dt>
-                  <dd className="text-xl font-semibold tracking-tight text-foreground tabular-nums">
-                    {counts.in_progress}
-                  </dd>
-                  <dd className="truncate text-xs text-amber-600 tabular-nums dark:text-amber-400">
-                    En atención activa
-                  </dd>
-                </div>
-                <div className="flex min-w-0 flex-col gap-1 bg-card px-4 py-3">
-                  <dt className="text-xs text-muted-foreground">
-                    Resueltas y cerradas
-                  </dt>
-                  <dd className="text-xl font-semibold tracking-tight text-foreground tabular-nums">
-                    {resolvedAndClosedCount}
-                  </dd>
-                  <dd className="truncate text-xs text-emerald-600 tabular-nums dark:text-emerald-400">
-                    {counts.resolved} resueltas · {counts.closed} cerradas
-                  </dd>
-                </div>
-              </dl>
-            </div>
-
             <div className="flex flex-wrap items-center gap-2 border-b px-4 py-3">
               <Filters
                 fields={filterFields}
@@ -364,7 +341,7 @@ export function SolicitudesPage() {
             )}
           </FramePanel>
         </Frame>
-      </div>
+      </PageLayout>
 
       <RequestFormDialog
         open={formOpen}
