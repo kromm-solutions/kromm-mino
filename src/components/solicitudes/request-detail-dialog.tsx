@@ -193,7 +193,7 @@ export function RequestDetailDialog({
             {request ? ` · Creada ${formatRequestDate(request.createdAt)}` : ""}
           </DialogDescription>
         </DialogHeader>
-        <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-5 sm:p-6">
+        <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-5 sm:p-6">
           <section className="grid gap-2">
             <h3 className="text-sm font-semibold">Descripción</h3>
             <p className="text-sm leading-6 whitespace-pre-wrap text-muted-foreground">

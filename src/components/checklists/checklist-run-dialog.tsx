@@ -133,7 +133,7 @@ export function ChecklistRunDialog({
           </div>
         </DialogHeader>
 
-        <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-5 sm:p-6">
+        <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-5 sm:p-6">
           {loading && !run ? (
             <div className="flex min-h-40 items-center justify-center gap-2 text-sm text-muted-foreground">
               <LoaderCircle

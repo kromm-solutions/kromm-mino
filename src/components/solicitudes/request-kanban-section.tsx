@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react"
 import { GripVertical } from "lucide-react"
 import { Badge } from "@/components/reui/badge"
+import { toast } from "@/components/ui/toast"
 import {
   Kanban,
   KanbanBoard,
@@ -29,6 +30,13 @@ const BOARD_STATUSES: RequestStatus[] = [
   "resolved",
   "closed",
 ]
+
+const ALLOWED_TRANSITIONS: Record<RequestStatus, RequestStatus[]> = {
+  new: ["in_progress", "closed"],
+  in_progress: ["new", "resolved", "closed"],
+  resolved: ["in_progress", "closed"],
+  closed: ["in_progress"],
+}
 
 function groupRequestsByStatus(
   requests: ServiceRequest[]
@@ -102,7 +110,20 @@ export function RequestKanbanSection({
     const movedItem = targetColumn?.[meta.overIndex]
     if (!movedItem) return
 
+    const fromStatus = meta.activeContainer as RequestStatus
     const nextStatus = meta.overContainer as RequestStatus
+    if (!ALLOWED_TRANSITIONS[fromStatus].includes(nextStatus)) {
+      setColumns(meta.previousValue)
+      const allowedNames = ALLOWED_TRANSITIONS[fromStatus]
+        .map((status) => statusLabels[status])
+        .join(" o ")
+      toast.add({
+        title: "Transición no permitida",
+        description: `Desde ${statusLabels[fromStatus]} solo puedes pasar a ${allowedNames}.`,
+        type: "info",
+      })
+      return
+    }
     try {
       await onMoveStatus(movedItem.id, nextStatus)
     } catch {
