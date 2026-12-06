@@ -177,7 +177,10 @@ export function ParkingSettings({ active }: { active: boolean }) {
             </p>
           ) : (
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-              <span>{buildings.length} edificios</span>
+              <span>
+                {buildings.length}{" "}
+                {buildings.length === 1 ? "edificio" : "edificios"}
+              </span>
               <span>{spaces.length} espacios</span>
               <span>{assignedCount} asignados</span>
             </div>

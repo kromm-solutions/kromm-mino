@@ -59,7 +59,7 @@ export function PageBreadcrumb() {
             >
               <SelectTrigger
                 size="sm"
-                className="-mx-1.5 h-7 w-auto max-w-44 shrink-0 gap-1 rounded-md border-0 bg-transparent px-1.5 py-0 font-normal text-muted-foreground shadow-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60 sm:max-w-64 dark:bg-transparent dark:hover:bg-accent"
+                className="h-7 w-auto max-w-36 min-w-0 gap-1 rounded-md border-0 bg-transparent px-1.5 py-0 font-normal text-muted-foreground shadow-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60 sm:max-w-64 dark:bg-transparent dark:hover:bg-accent"
                 aria-label="Seleccionar condominio"
               >
                 <SelectValue>
@@ -83,11 +83,11 @@ export function PageBreadcrumb() {
               </SelectContent>
             </Select>
           ) : condominiums.length === 1 ? (
-            <BreadcrumbPage className="max-w-44 truncate text-muted-foreground sm:max-w-64">
+            <BreadcrumbPage className="max-w-36 truncate text-muted-foreground sm:max-w-64">
               {activeCondominiumName}
             </BreadcrumbPage>
           ) : (
-            <BreadcrumbPage className="max-w-44 truncate text-muted-foreground sm:max-w-64">
+            <BreadcrumbPage className="max-w-36 truncate text-muted-foreground sm:max-w-64">
               {isLoading ? "Cargando…" : (error ?? "Sin condominio")}
             </BreadcrumbPage>
           )}

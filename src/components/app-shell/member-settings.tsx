@@ -166,8 +166,8 @@ export function MemberSettings({ active }: { active: boolean }) {
                   {loading
                     ? "Actualizando miembros…"
                     : seats
-                      ? `${members.length} miembros en ${activeCondominium.name} · ${seats.usedSeats}/${seats.seatLimit ?? "∞"} asientos (${seats.planName})`
-                      : `${members.length} miembros en ${activeCondominium.name}`}
+                      ? `${members.length} ${members.length === 1 ? "miembro" : "miembros"} en ${activeCondominium.name} · ${seats.usedSeats}/${seats.seatLimit ?? "∞"} asientos (${seats.planName})`
+                      : `${members.length} ${members.length === 1 ? "miembro" : "miembros"} en ${activeCondominium.name}`}
                 </FrameDescription>
               </div>
               <div className="flex gap-2">
