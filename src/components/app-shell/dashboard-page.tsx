@@ -1,8 +1,18 @@
 import { Link } from "@tanstack/react-router"
-import { CalendarDays, ClipboardList } from "lucide-react"
+import { Building2, CalendarDays, ClipboardList } from "lucide-react"
 import { useCondominium } from "@/components/app-shell/condominium-context"
 import { CondominiumSetup } from "@/components/app-shell/condominium-setup"
 import { DashboardOverview } from "@/components/app-shell/dashboard-overview"
+import {
+  PageHeader,
+  PageHeaderActions,
+  PageHeaderContent,
+  PageHeaderDescription,
+  PageHeaderTitle,
+} from "@/components/app-shell/page-header"
+import { PageLayout } from "@/components/app-shell/page-layout"
+import { PageLoading } from "@/components/app-shell/page-loading"
+import { PageNotice } from "@/components/app-shell/page-notice"
 import { Badge } from "@/components/reui/badge"
 import { Button } from "@/components/ui/button"
 
@@ -20,26 +30,26 @@ export function DashboardPage() {
 
   if (isLoading) {
     return (
-      <div className="mx-auto flex min-h-64 w-full max-w-6xl items-center p-4 text-sm text-muted-foreground sm:p-6 lg:p-8">
-        Cargando tus espacios de trabajo…
-      </div>
+      <PageLayout>
+        <PageLoading>Cargando tus espacios de trabajo…</PageLoading>
+      </PageLayout>
     )
   }
 
   if (!activeCondominium) {
     return (
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 sm:p-6 lg:p-8">
-        <header className="flex flex-col gap-0.5">
-          <h1 className="text-2xl font-semibold tracking-tight">Panel</h1>
-          <p className="text-sm text-muted-foreground">
-            {error ?? "Tu espacio de trabajo empieza aquí."}
-          </p>
-        </header>
+      <PageLayout>
+        <PageHeader>
+          <PageHeaderContent>
+            <PageHeaderTitle>Panel</PageHeaderTitle>
+            <PageHeaderDescription>
+              {error ?? "Tu espacio de trabajo empieza aquí."}
+            </PageHeaderDescription>
+          </PageHeaderContent>
+        </PageHeader>
         {error ? (
-          <div className="grid justify-items-start gap-3 rounded-xl border p-4">
-            <p role="alert" className="text-sm text-destructive">
-              {error}
-            </p>
+          <div className="grid justify-items-start gap-3">
+            <PageNotice role="alert">{error}</PageNotice>
             <Button
               variant="outline"
               onClick={() => void refreshCondominiums()}
@@ -50,7 +60,7 @@ export function DashboardPage() {
         ) : (
           <CondominiumSetup />
         )}
-      </div>
+      </PageLayout>
     )
   }
 
@@ -58,22 +68,26 @@ export function DashboardPage() {
     activeCondominium.role === "owner" || activeCondominium.role === "manager"
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 sm:p-6 lg:p-8">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-2xl font-semibold tracking-tight">
+    <PageLayout>
+      <PageHeader>
+        <PageHeaderContent>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <PageHeaderTitle className="flex items-center gap-2">
+              <Building2
+                className="size-5 shrink-0 text-muted-foreground"
+                aria-hidden="true"
+              />
               {activeCondominium.name}
-            </h1>
+            </PageHeaderTitle>
             <Badge variant="secondary" radius="full">
               {roleLabels[activeCondominium.role]}
             </Badge>
           </div>
-          <p className="text-sm text-muted-foreground">
-            Resumen operativo y bandejas activas del condominio.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
+          <PageHeaderDescription>
+            Centro operativo, métricas de demanda y agenda del condominio.
+          </PageHeaderDescription>
+        </PageHeaderContent>
+        <PageHeaderActions>
           <Button variant="outline" render={<Link to="/reservas" />}>
             <CalendarDays aria-hidden="true" />
             Reservas
@@ -82,13 +96,14 @@ export function DashboardPage() {
             <ClipboardList aria-hidden="true" />
             Solicitudes
           </Button>
-        </div>
-      </header>
+        </PageHeaderActions>
+      </PageHeader>
 
       <DashboardOverview
         condominiumId={activeCondominium.id}
+        role={activeCondominium.role}
         canManageSeats={canManageSeats}
       />
-    </div>
+    </PageLayout>
   )
 }

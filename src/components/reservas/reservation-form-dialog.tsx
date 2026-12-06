@@ -132,7 +132,14 @@ export function ReservationFormDialog({
               value={spaceId || null}
             >
               <SelectTrigger className="w-full">
-                <SelectValue placeholder="Selecciona un espacio" />
+                <SelectValue placeholder="Selecciona un espacio">
+                  {(value: string | null) =>
+                    value
+                      ? (spaces.find((entry) => entry.id === value)?.name ??
+                        value)
+                      : "Selecciona un espacio"
+                  }
+                </SelectValue>
               </SelectTrigger>
               <SelectContent>
                 {spaces.map((item) => (
@@ -151,7 +158,13 @@ export function ReservationFormDialog({
               value={unitId || null}
             >
               <SelectTrigger className="w-full">
-                <SelectValue placeholder="Selecciona una filial" />
+                <SelectValue placeholder="Selecciona una filial">
+                  {(value: string | null) => {
+                    if (!value) return "Selecciona una filial"
+                    const unit = units.find((entry) => entry.id === value)
+                    return unit ? `${unit.building} · ${unit.number}` : value
+                  }}
+                </SelectValue>
               </SelectTrigger>
               <SelectContent>
                 {units.map((unit) => (

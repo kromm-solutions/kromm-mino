@@ -1,12 +1,7 @@
+import type { ReactNode } from "react"
 import { useMemo, useState } from "react"
 import { useTable } from "@tanstack/react-table"
-import {
-  CircleAlert,
-  LoaderCircle,
-  Plus,
-  RefreshCw,
-  Search,
-} from "lucide-react"
+import { CircleAlert, LoaderCircle, Plus, Search } from "lucide-react"
 import { Badge } from "@/components/reui/badge"
 import {
   DataGrid,
@@ -48,6 +43,7 @@ export function MemberDirectory({
   onAddMember,
   onManageUnits,
   onRequestRevoke,
+  tabsSlot,
 }: {
   members: CondominiumMember[]
   filteredMembers: CondominiumMember[]
@@ -61,6 +57,7 @@ export function MemberDirectory({
   onAddMember: () => void
   onManageUnits: (member: CondominiumMember) => void
   onRequestRevoke: (member: CondominiumMember) => void
+  tabsSlot?: ReactNode
 }) {
   const columns = useMemo(
     () =>
@@ -224,28 +221,21 @@ export function MemberDirectory({
             operatorLabels={filterOperatorLabelsEs}
             showClear
           />
-          <Button
-            variant="outline"
-            size="icon"
-            className="ms-auto"
-            aria-label="Actualizar miembros"
-            onClick={onRefresh}
-            disabled={loading}
-          >
-            <RefreshCw
-              aria-hidden="true"
-              className={loading ? "animate-spin" : undefined}
-            />
-          </Button>
+          {tabsSlot && <div className="ms-auto shrink-0">{tabsSlot}</div>}
         </div>
 
         {error && (
           <div
-            className="flex items-center gap-2 border-b px-4 py-3 text-sm text-destructive"
+            className="flex items-center justify-between gap-2 border-b px-4 py-3 text-sm text-destructive"
             role="alert"
           >
-            <CircleAlert aria-hidden="true" className="size-4 shrink-0" />
-            {error}
+            <span className="flex items-center gap-2">
+              <CircleAlert aria-hidden="true" className="size-4 shrink-0" />
+              {error}
+            </span>
+            <Button variant="outline" size="sm" onClick={onRefresh}>
+              Reintentar
+            </Button>
           </div>
         )}
 
@@ -286,7 +276,8 @@ export function MemberDirectory({
 
         <FrameFooter className="flex-row items-center justify-between border-t py-2.5 text-xs text-muted-foreground">
           <span className="tabular-nums">
-            Mostrando {visibleMembers.length} de {members.length} miembros
+            Mostrando {visibleMembers.length} de {members.length}{" "}
+            {members.length === 1 ? "miembro" : "miembros"}
           </span>
           {filterQuery.rules.length > 0 && (
             <button

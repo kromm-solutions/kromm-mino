@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react"
 import { es } from "date-fns/locale/es"
-import { CalendarClock, MapPin, UsersRound } from "lucide-react"
+import { CalendarClock } from "lucide-react"
 import { Badge } from "@/components/reui/badge"
 import { Gantt } from "@/components/reui/gantt/gantt"
 import { mergeGanttI18n } from "@/components/reui/gantt/gantt-i18n"
@@ -11,27 +11,14 @@ import type {
   GanttResource,
 } from "@/components/reui/gantt/gantt-types"
 import { GanttView } from "@/components/reui/gantt/gantt-view"
-import { Button } from "@/components/ui/button"
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog"
-import { ReservationActions } from "./reservation-actions"
+import { ReservationDetailDialog } from "./reservation-detail-dialog"
 import { ReservationEmptyState } from "./reservation-empty-state"
+import { reservationStatusLabels } from "./reservations-model"
 import type {
   ReservableSpace,
   ReservationItem,
   ReservationStatus,
 } from "./reservas-api"
-import {
-  formatReservationTime,
-  reservationStatusLabels,
-  reservationStatusVariants,
-} from "./reservations-model"
 
 interface ReservationsGanttProps {
   isLoading: boolean
@@ -285,92 +272,13 @@ export function ReservationsGantt({
         </span>
       </div>
 
-      <Dialog
-        open={selectedItem !== null}
-        onOpenChange={(open) => !open && setSelectedItem(null)}
-      >
-        <DialogContent>
-          {selectedItem && (
-            <>
-              <DialogHeader>
-                <div className="flex flex-wrap items-center gap-2">
-                  <DialogTitle>{selectedItem.spaceName}</DialogTitle>
-                  <Badge
-                    variant={
-                      reservationStatusVariants[selectedItem.reservation.status]
-                    }
-                  >
-                    {reservationStatusLabels[selectedItem.reservation.status]}
-                  </Badge>
-                </div>
-                <DialogDescription>
-                  Detalle de reserva programada en el cronograma.
-                </DialogDescription>
-              </DialogHeader>
-              <div className="grid gap-2.5 text-sm">
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <MapPin className="size-4 shrink-0" aria-hidden="true" />
-                  <span>Filial {selectedItem.unitNumber}</span>
-                </div>
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <CalendarClock
-                    className="size-4 shrink-0"
-                    aria-hidden="true"
-                  />
-                  <span>
-                    {formatReservationTime(
-                      selectedItem.reservation.startAt,
-                      selectedTimezone
-                    )}{" "}
-                    –{" "}
-                    {formatReservationTime(
-                      selectedItem.reservation.endAt,
-                      selectedTimezone
-                    )}
-                  </span>
-                </div>
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <UsersRound className="size-4 shrink-0" aria-hidden="true" />
-                  <span>
-                    {selectedItem.reservation.attendeeCount}{" "}
-                    {selectedItem.reservation.attendeeCount === 1
-                      ? "asistente"
-                      : "asistentes"}
-                  </span>
-                </div>
-                {selectedItem.reservation.note && (
-                  <p className="rounded-md border bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
-                    {selectedItem.reservation.note}
-                  </p>
-                )}
-                {selectedItem.reservation.reviewNote && (
-                  <p className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">
-                    Revisión: {selectedItem.reservation.reviewNote}
-                  </p>
-                )}
-              </div>
-              <DialogFooter className="flex flex-wrap items-center justify-between gap-2">
-                <ReservationActions
-                  reservation={selectedItem.reservation}
-                  canManage={canManage}
-                  onUpdate={async (id, status, reviewNote) => {
-                    await onUpdate(id, status, reviewNote)
-                    setSelectedItem(null)
-                  }}
-                />
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setSelectedItem(null)}
-                >
-                  Cerrar
-                </Button>
-              </DialogFooter>
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
+      <ReservationDetailDialog
+        item={selectedItem}
+        timeZone={selectedTimezone}
+        canManage={canManage}
+        onClose={() => setSelectedItem(null)}
+        onUpdate={onUpdate}
+      />
     </div>
   )
 }

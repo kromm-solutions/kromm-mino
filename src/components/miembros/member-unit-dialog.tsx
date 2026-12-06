@@ -171,7 +171,17 @@ export function MemberUnitDialog({
                     }
                   >
                     <SelectTrigger className="w-full">
-                      <SelectValue placeholder="Selecciona una unidad" />
+                      <SelectValue placeholder="Selecciona una unidad">
+                        {(value: string | null) => {
+                          if (!value) return "Selecciona una unidad"
+                          const unit = availableUnits.find(
+                            (entry) => entry.id === value
+                          )
+                          return unit
+                            ? `${unit.building} · ${unit.number}`
+                            : value
+                        }}
+                      </SelectValue>
                     </SelectTrigger>
                     <SelectContent>
                       {availableUnits.map((unit) => (

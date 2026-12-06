@@ -6,6 +6,7 @@ import {
   Dialog,
   DialogContent,
   DialogDescription,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
@@ -231,7 +232,13 @@ export function RequestDetailDialog({
                       <SelectTrigger className="w-full">
                         <SelectValue
                           placeholder={`Sin cambio · ${statusLabels[request.status]}`}
-                        />
+                        >
+                          {(value: string | null) =>
+                            value
+                              ? statusLabels[value as RequestStatus]
+                              : `Sin cambio · ${statusLabels[request.status]}`
+                          }
+                        </SelectValue>
                       </SelectTrigger>
                       <SelectContent>
                         {transitions[request.status].map((status) => (
@@ -252,7 +259,17 @@ export function RequestDetailDialog({
                         }
                       >
                         <SelectTrigger className="w-full">
-                          <SelectValue placeholder="Sin asignar" />
+                          <SelectValue placeholder="Sin asignar">
+                            {(value: string | null) => {
+                              if (!value) return "Sin asignar"
+                              const member = eligibleMembers.find(
+                                (entry) => entry.id === value
+                              )
+                              return member
+                                ? `${member.name} · ${member.email}`
+                                : value
+                            }}
+                          </SelectValue>
                         </SelectTrigger>
                         <SelectContent>
                           {eligibleMembers.map((member) => (
@@ -280,7 +297,15 @@ export function RequestDetailDialog({
                   }
                 />
               </label>
-              <div className="flex justify-end">
+              <DialogFooter className="mt-1">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => onOpenChange(false)}
+                  disabled={saving}
+                >
+                  Cerrar
+                </Button>
                 <Button type="submit" disabled={saving}>
                   {saving ? (
                     <LoaderCircle aria-hidden="true" className="animate-spin" />
@@ -291,7 +316,7 @@ export function RequestDetailDialog({
                   )}
                   {resident ? "Enviar comentario" : "Guardar cambios"}
                 </Button>
-              </div>
+              </DialogFooter>
             </form>
           )}
         </div>

@@ -27,3 +27,11 @@ export function formatRequestDate(value: string) {
     timeStyle: "short",
   }).format(new Date(value))
 }
+
+export function formatRequestShortDate(value: string) {
+  return new Intl.DateTimeFormat("es-CR", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(new Date(value))
+}

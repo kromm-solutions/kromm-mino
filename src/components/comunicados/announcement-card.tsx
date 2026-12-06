@@ -1,6 +1,5 @@
 import { Archive, CalendarClock, Megaphone, Pencil, Send } from "lucide-react"
 import { Badge } from "@/components/reui/badge"
-import { FramePanel } from "@/components/reui/frame"
 import { IconTile } from "@/components/reui/icon-tile"
 import { Button } from "@/components/ui/button"
 import type { Announcement } from "./comunicados-api"
@@ -62,7 +61,7 @@ export function AnnouncementCard({
         : announcement.publishedAt
 
   return (
-    <FramePanel className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+    <div className="flex flex-col justify-between gap-4 rounded-xl border bg-card p-4 transition-colors hover:border-foreground/20">
       <article className="flex min-w-0 gap-3">
         <IconTile className="text-primary" variant="soft">
           {status === "scheduled" ? (
@@ -71,7 +70,7 @@ export function AnnouncementCard({
             <Megaphone aria-hidden="true" />
           )}
         </IconTile>
-        <div className="grid min-w-0 gap-2">
+        <div className="grid min-w-0 flex-1 gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="font-medium">{announcement.title}</h3>
             <Badge radius="full" variant={badgeVariant[status]}>
@@ -100,7 +99,7 @@ export function AnnouncementCard({
         </div>
       </article>
       {canManage && status !== "archived" && (
-        <div className="flex shrink-0 flex-wrap gap-2 sm:justify-end">
+        <div className="flex flex-wrap items-center justify-end gap-2 border-t border-border/60 pt-3">
           <Button
             disabled={pending}
             onClick={onEdit}
@@ -132,7 +131,7 @@ export function AnnouncementCard({
           </Button>
         </div>
       )}
-    </FramePanel>
+    </div>
   )
 }
 

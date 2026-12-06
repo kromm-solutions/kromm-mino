@@ -44,7 +44,7 @@ export function ReservationsToolbar({
           </Button>
         ))}
       </div>
-      <InputGroup className="w-full lg:w-56">
+      <InputGroup className="w-full lg:w-44 xl:w-52">
         <InputGroupAddon align="inline-start">
           <Search aria-hidden="true" />
         </InputGroupAddon>

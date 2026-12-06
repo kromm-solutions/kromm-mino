@@ -110,7 +110,14 @@ export function RequestFormDialog({
               onValueChange={(value) => setCategoryId(String(value ?? ""))}
             >
               <SelectTrigger className="w-full">
-                <SelectValue placeholder="Selecciona una categoría" />
+                <SelectValue placeholder="Selecciona una categoría">
+                  {(value: string | null) =>
+                    value
+                      ? (activeCategories.find((entry) => entry.id === value)
+                          ?.name ?? value)
+                      : "Selecciona una categoría"
+                  }
+                </SelectValue>
               </SelectTrigger>
               <SelectContent>
                 {activeCategories.map((category) => (
@@ -129,7 +136,13 @@ export function RequestFormDialog({
               onValueChange={(value) => setUnitId(String(value ?? ""))}
             >
               <SelectTrigger className="w-full">
-                <SelectValue placeholder="Sin unidad asociada" />
+                <SelectValue placeholder="Sin unidad asociada">
+                  {(value: string | null) => {
+                    if (!value) return "Sin unidad asociada"
+                    const unit = activeUnits.find((entry) => entry.id === value)
+                    return unit ? `${unit.building} · ${unit.number}` : value
+                  }}
+                </SelectValue>
               </SelectTrigger>
               <SelectContent>
                 {activeUnits.map((unit) => (

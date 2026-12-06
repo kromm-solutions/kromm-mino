@@ -5,6 +5,7 @@ import {
   LayoutList,
   LoaderCircle,
   Plus,
+  Search,
 } from "lucide-react"
 import { KpiStrip } from "@/components/app-shell/kpi-strip"
 import { PageEmpty } from "@/components/app-shell/page-empty"
@@ -31,6 +32,11 @@ import {
   EmptyHeader,
   EmptyTitle,
 } from "@/components/ui/empty"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group"
 import { toast } from "@/components/ui/toast"
 import {
   filterLabelsEs,
@@ -192,6 +198,10 @@ export function SolicitudesPage() {
 
   const openCount = counts.new + counts.in_progress
   const resolvedAndClosedCount = counts.resolved + counts.closed
+  const totalRequestsLabel = counts.all === 1 ? "solicitud" : "solicitudes"
+  const openRequestsLabel = openCount === 1 ? "abierta" : "abiertas"
+  const resolvedLabel = counts.resolved === 1 ? "resuelta" : "resueltas"
+  const closedLabel = counts.closed === 1 ? "cerrada" : "cerradas"
 
   return (
     <>
@@ -200,12 +210,16 @@ export function SolicitudesPage() {
           <PageHeaderContent>
             <PageHeaderTitle>Solicitudes</PageHeaderTitle>
             <PageHeaderDescription className="flex flex-wrap items-center gap-x-1.5">
-              <span className="tabular-nums">{counts.all} solicitudes</span>
+              <span className="tabular-nums">
+                {counts.all} {totalRequestsLabel}
+              </span>
               <span
                 aria-hidden="true"
                 className="size-1 shrink-0 rounded-full bg-muted-foreground/40"
               />
-              <span className="tabular-nums">{openCount} abiertas</span>
+              <span className="tabular-nums">
+                {openCount} {openRequestsLabel}
+              </span>
               <span
                 aria-hidden="true"
                 className="size-1 shrink-0 rounded-full bg-muted-foreground/40"
@@ -275,7 +289,7 @@ export function SolicitudesPage() {
             {
               label: "Resueltas y cerradas",
               value: resolvedAndClosedCount,
-              detail: `${counts.resolved} resueltas · ${counts.closed} cerradas`,
+              detail: `${counts.resolved} ${resolvedLabel} · ${counts.closed} ${closedLabel}`,
               tone: resolvedAndClosedCount > 0 ? "success" : "default",
             },
           ]}
@@ -283,15 +297,30 @@ export function SolicitudesPage() {
 
         <Frame spacing="sm">
           <FramePanel className="overflow-hidden p-0">
-            <div className="flex flex-wrap items-center gap-2 border-b px-4 py-3">
-              <Filters
-                fields={filterFields}
-                query={filterQuery}
-                onQueryChange={setFilterQuery}
-                labels={filterLabelsEs}
-                operatorLabels={filterOperatorLabelsEs}
-                showClear
-              />
+            <div className="flex flex-wrap items-center justify-between gap-2.5 border-b px-4 py-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <Filters
+                  fields={filterFields}
+                  query={filterQuery}
+                  onQueryChange={setFilterQuery}
+                  labels={filterLabelsEs}
+                  operatorLabels={filterOperatorLabelsEs}
+                  showClear
+                />
+              </div>
+              <div className="flex w-full items-center gap-2 sm:w-auto">
+                <InputGroup className="min-w-0 flex-1 sm:w-56 sm:flex-none">
+                  <InputGroupAddon align="inline-start">
+                    <Search aria-hidden="true" className="size-3.5" />
+                  </InputGroupAddon>
+                  <InputGroupInput
+                    value={query}
+                    onChange={(event) => setQuery(event.currentTarget.value)}
+                    placeholder="Buscar solicitudes"
+                    aria-label="Buscar solicitudes"
+                  />
+                </InputGroup>
+              </div>
             </div>
 
             {viewMode === "kanban" ? (

@@ -1,17 +1,32 @@
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Link } from "@tanstack/react-router"
+import { es } from "date-fns/locale"
 import {
   ArrowRight,
+  Building,
   CalendarClock,
+  CarFront,
+  CheckSquare,
   ClipboardList,
-  LoaderCircle,
+  Mail,
   Megaphone,
-  RefreshCw,
+  Users,
 } from "lucide-react"
+import { Bar, BarChart, CartesianGrid, Cell, XAxis, YAxis } from "recharts"
+import type { Condominium } from "@/components/app-shell/condominium-context"
+import { KpiStrip } from "@/components/app-shell/kpi-strip"
+import { SeatUsageBar } from "@/components/app-shell/seat-usage-bar"
+import {
+  listChecklistRuns,
+  listChecklists,
+} from "@/components/checklists/checklists-api"
+import { getActiveVersion } from "@/components/checklists/checklists-formatters"
 import {
   listAnnouncements,
   type Announcement,
 } from "@/components/comunicados/comunicados-api"
+import { listParkingDirectory } from "@/components/estacionamientos/parking-api"
+import { listFiliales } from "@/components/filiales/filiales-api"
 import {
   getCondominiumSeats,
   type CondominiumSeatSummary,
@@ -25,15 +40,6 @@ import {
   reservationStatusLabels,
   reservationStatusVariants,
 } from "@/components/reservas/reservations-model"
-import {
-  listRequests,
-  type ServiceRequest,
-} from "@/components/solicitudes/solicitudes-api"
-import {
-  formatRequestDate,
-  statusLabels,
-  statusVariants,
-} from "@/components/solicitudes/solicitudes-model"
 import { Badge } from "@/components/reui/badge"
 import {
   Frame,
@@ -42,48 +48,147 @@ import {
   FramePanel,
   FrameTitle,
 } from "@/components/reui/frame"
+import {
+  Timeline,
+  TimelineContent,
+  TimelineDate,
+  TimelineHeader,
+  TimelineIndicator,
+  TimelineItem,
+  TimelineSeparator,
+  TimelineTitle,
+} from "@/components/reui/timeline"
+import {
+  listRequestCategories,
+  listRequests,
+  type RequestCategory,
+  type RequestStatus,
+  type ServiceRequest,
+} from "@/components/solicitudes/solicitudes-api"
+import {
+  formatRequestShortDate,
+  statusLabels,
+  statusVariants,
+} from "@/components/solicitudes/solicitudes-model"
 import { Button } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
+import { Calendar } from "@/components/ui/calendar"
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@/components/ui/chart"
+import { Progress } from "@/components/ui/progress"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 type OverviewData = {
-  openRequestsCount: number | null
-  newRequestsCount: number
-  inProgressRequestsCount: number
-  recentRequests: ServiceRequest[]
-  pendingReservationsCount: number | null
-  approvedReservationsCount: number
-  upcomingReservations: ReservationItem[]
+  requests: ServiceRequest[]
+  categories: RequestCategory[]
+  reservations: ReservationItem[]
   publishedAnnouncementsCount: number | null
   latestAnnouncement: Announcement | null
   seats: CondominiumSeatSummary | null
+  filiales: { total: number; active: number } | null
+  parking: { total: number; assigned: number; available: number } | null
+  checklists: { total: number; ready: number; inProgress: number } | null
+}
+
+const statusChartColors: Record<RequestStatus, string> = {
+  new: "var(--info)",
+  in_progress: "var(--warning)",
+  resolved: "var(--success)",
+  closed: "var(--muted-foreground)",
+}
+
+const statusChartConfig: ChartConfig = {
+  count: {
+    label: "Solicitudes",
+  },
+  new: {
+    label: "Nuevas",
+    color: "var(--info)",
+  },
+  in_progress: {
+    label: "En proceso",
+    color: "var(--warning)",
+  },
+  resolved: {
+    label: "Resueltas",
+    color: "var(--success)",
+  },
+  closed: {
+    label: "Cerradas",
+    color: "var(--muted-foreground)",
+  },
+}
+
+const categoryChartConfig: ChartConfig = {
+  count: {
+    label: "Solicitudes",
+    color: "var(--primary)",
+  },
+}
+
+function sameLocalDay(isoDate: string, target: Date) {
+  const date = new Date(isoDate)
+  return (
+    date.getFullYear() === target.getFullYear() &&
+    date.getMonth() === target.getMonth() &&
+    date.getDate() === target.getDate()
+  )
 }
 
 export function DashboardOverview({
   condominiumId,
+  role,
   canManageSeats,
 }: {
   condominiumId: string
+  role: Condominium["role"]
   canManageSeats: boolean
 }) {
   const [data, setData] = useState<OverviewData | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined)
   const requestSequence = useRef(0)
+
+  const canOperateSpaces =
+    role === "owner" || role === "manager" || role === "security"
+  const canReadFiliales = role === "owner" || role === "manager"
 
   const refresh = useCallback(async () => {
     const requestId = ++requestSequence.current
     setLoading(true)
     setError(null)
 
-    const [requests, reservations, announcements, seatInfo] =
-      await Promise.allSettled([
-        listRequests(condominiumId),
-        listReservations(condominiumId),
-        listAnnouncements(condominiumId),
-        canManageSeats
-          ? getCondominiumSeats(condominiumId)
-          : Promise.resolve(null),
-      ])
+    const [
+      requests,
+      categories,
+      reservations,
+      announcements,
+      seatInfo,
+      filialesInfo,
+      parkingInfo,
+      checklistsInfo,
+      checklistRunsInfo,
+    ] = await Promise.allSettled([
+      listRequests(condominiumId),
+      listRequestCategories(condominiumId),
+      listReservations(condominiumId),
+      listAnnouncements(condominiumId),
+      canManageSeats
+        ? getCondominiumSeats(condominiumId)
+        : Promise.resolve(null),
+      canReadFiliales ? listFiliales(condominiumId) : Promise.resolve(null),
+      canOperateSpaces
+        ? listParkingDirectory(condominiumId)
+        : Promise.resolve(null),
+      canOperateSpaces ? listChecklists(condominiumId) : Promise.resolve(null),
+      canOperateSpaces
+        ? listChecklistRuns(condominiumId)
+        : Promise.resolve(null),
+    ])
 
     if (requestId !== requestSequence.current) return
 
@@ -100,32 +205,10 @@ export function DashboardOverview({
 
     const now = Date.now()
     const requestList = requests.status === "fulfilled" ? requests.value : []
-    const openRequests = requestList.filter(
-      (item) => item.status === "new" || item.status === "in_progress"
-    )
-    const recentRequests = [...requestList]
-      .sort(
-        (a, b) =>
-          new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
-      )
-      .slice(0, 5)
-
+    const categoryList =
+      categories.status === "fulfilled" ? categories.value : []
     const reservationList =
       reservations.status === "fulfilled" ? reservations.value : []
-    const upcomingReservations = [...reservationList]
-      .filter(
-        ({ reservation }) =>
-          (reservation.status === "pending" ||
-            reservation.status === "approved") &&
-          new Date(reservation.endAt).getTime() >= now
-      )
-      .sort(
-        (a, b) =>
-          new Date(a.reservation.startAt).getTime() -
-          new Date(b.reservation.startAt).getTime()
-      )
-      .slice(0, 4)
-
     const announcementList =
       announcements.status === "fulfilled" ? announcements.value : []
     const publishedAnnouncements = announcementList.filter(
@@ -140,25 +223,27 @@ export function DashboardOverview({
           new Date(a.publishedAt ?? a.updatedAt).getTime()
       )[0] ?? null
 
+    const filialItems =
+      filialesInfo.status === "fulfilled" && filialesInfo.value
+        ? filialesInfo.value
+        : null
+    const parkingSpaces =
+      parkingInfo.status === "fulfilled" && parkingInfo.value
+        ? parkingInfo.value
+        : null
+    const checklistItems =
+      checklistsInfo.status === "fulfilled" && checklistsInfo.value
+        ? checklistsInfo.value
+        : null
+    const checklistRuns =
+      checklistRunsInfo.status === "fulfilled" && checklistRunsInfo.value
+        ? checklistRunsInfo.value
+        : []
+
     setData({
-      openRequestsCount:
-        requests.status === "fulfilled" ? openRequests.length : null,
-      newRequestsCount: openRequests.filter((item) => item.status === "new")
-        .length,
-      inProgressRequestsCount: openRequests.filter(
-        (item) => item.status === "in_progress"
-      ).length,
-      recentRequests,
-      pendingReservationsCount:
-        reservations.status === "fulfilled"
-          ? reservationList.filter(
-              ({ reservation }) => reservation.status === "pending"
-            ).length
-          : null,
-      approvedReservationsCount: reservationList.filter(
-        ({ reservation }) => reservation.status === "approved"
-      ).length,
-      upcomingReservations,
+      requests: requestList,
+      categories: categoryList,
+      reservations: reservationList,
       publishedAnnouncementsCount:
         announcements.status === "fulfilled"
           ? publishedAnnouncements.length
@@ -168,13 +253,41 @@ export function DashboardOverview({
         seatInfo.status === "fulfilled" && seatInfo.value
           ? seatInfo.value.seats
           : null,
+      filiales: filialItems
+        ? {
+            total: filialItems.length,
+            active: filialItems.filter((item) => item.status === "active")
+              .length,
+          }
+        : null,
+      parking: parkingSpaces
+        ? {
+            total: parkingSpaces.length,
+            assigned: parkingSpaces.filter((space) => space.filialId !== null)
+              .length,
+            available: parkingSpaces.filter(
+              (space) =>
+                space.filialId === null && space.status === "operational"
+            ).length,
+          }
+        : null,
+      checklists: checklistItems
+        ? {
+            total: checklistItems.length,
+            ready: checklistItems.filter((item) => getActiveVersion(item))
+              .length,
+            inProgress: checklistRuns.filter(
+              (entry) => entry.run.status === "in_progress"
+            ).length,
+          }
+        : null,
     })
 
     if (coreFailures > 0) {
       setError("Algunos indicadores no pudieron actualizarse.")
     }
     setLoading(false)
-  }, [canManageSeats, condominiumId])
+  }, [canManageSeats, canOperateSpaces, canReadFiliales, condominiumId])
 
   useEffect(() => {
     void refresh()
@@ -183,46 +296,155 @@ export function DashboardOverview({
     }
   }, [refresh])
 
+  const computed = useMemo(() => {
+    const requests = data?.requests ?? []
+    const categories = data?.categories ?? []
+    const reservations = data?.reservations ?? []
+    const now = Date.now()
+
+    const categoryMap = new Map(
+      categories.map((category) => [category.id, category.name])
+    )
+    const newCount = requests.filter((r) => r.status === "new").length
+    const inProgressCount = requests.filter(
+      (r) => r.status === "in_progress"
+    ).length
+    const resolvedCount = requests.filter((r) => r.status === "resolved").length
+    const closedCount = requests.filter((r) => r.status === "closed").length
+    const openCount = newCount + inProgressCount
+
+    const sortedRequests = [...requests].sort(
+      (a, b) =>
+        new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
+    )
+    const openRequests = sortedRequests
+      .filter((r) => r.status === "new" || r.status === "in_progress")
+      .slice(0, 6)
+    const recentRequests = sortedRequests.slice(0, 6)
+
+    const statusSeries = (
+      ["new", "in_progress", "resolved", "closed"] as RequestStatus[]
+    ).map((status) => ({
+      key: status,
+      label: statusLabels[status],
+      count:
+        status === "new"
+          ? newCount
+          : status === "in_progress"
+            ? inProgressCount
+            : status === "resolved"
+              ? resolvedCount
+              : closedCount,
+      fill: statusChartColors[status],
+    }))
+
+    const categoryCounts = new Map<string, number>()
+    for (const item of requests) {
+      const name = categoryMap.get(item.categoryId) ?? "General"
+      categoryCounts.set(name, (categoryCounts.get(name) ?? 0) + 1)
+    }
+    const categorySeries = [...categoryCounts.entries()]
+      .map(([name, count]) => ({ name, count }))
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 6)
+
+    const activeReservations = [...reservations]
+      .filter(
+        ({ reservation }) =>
+          reservation.status === "pending" || reservation.status === "approved"
+      )
+      .sort(
+        (a, b) =>
+          new Date(a.reservation.startAt).getTime() -
+          new Date(b.reservation.startAt).getTime()
+      )
+
+    const upcomingReservations = activeReservations.filter(
+      ({ reservation }) => new Date(reservation.endAt).getTime() >= now
+    )
+
+    const reservedDates = activeReservations.map(
+      ({ reservation }) => new Date(reservation.startAt)
+    )
+
+    const filteredReservations = selectedDate
+      ? activeReservations.filter(({ reservation }) =>
+          sameLocalDay(reservation.startAt, selectedDate)
+        )
+      : upcomingReservations
+
+    return {
+      categoryMap,
+      newCount,
+      inProgressCount,
+      openCount,
+      openRequests,
+      recentRequests,
+      statusSeries,
+      categorySeries,
+      pendingReservationsCount: reservations.filter(
+        ({ reservation }) => reservation.status === "pending"
+      ).length,
+      approvedReservationsCount: reservations.filter(
+        ({ reservation }) => reservation.status === "approved"
+      ).length,
+      upcomingReservations,
+      filteredReservations: filteredReservations.slice(0, 5),
+      reservedDates,
+    }
+  }, [data, selectedDate])
+
   const kpis = [
     {
       label: "Solicitudes abiertas",
-      value: loading && data === null ? "…" : (data?.openRequestsCount ?? "—"),
+      value: loading && data === null ? "…" : computed.openCount,
       detail: data
-        ? `${data.newRequestsCount} nuevas · ${data.inProgressRequestsCount} en proceso`
+        ? `${computed.newCount} ${computed.newCount === 1 ? "nueva" : "nuevas"} · ${computed.inProgressCount} en proceso`
         : "Casos activos",
       tone:
-        (data?.openRequestsCount ?? 0) > 0
-          ? ("warning" as const)
-          : ("default" as const),
+        computed.openCount > 0 ? ("warning" as const) : ("default" as const),
       to: "/solicitudes",
     },
     {
-      label: "Reservas pendientes",
+      label: "Reservas activas",
       value:
-        loading && data === null
-          ? "…"
-          : (data?.pendingReservationsCount ?? "—"),
+        loading && data === null ? "…" : computed.upcomingReservations.length,
       detail: data
-        ? `${data.approvedReservationsCount} aprobadas`
+        ? `${computed.pendingReservationsCount} ${computed.pendingReservationsCount === 1 ? "pendiente" : "pendientes"} · ${computed.approvedReservationsCount} ${computed.approvedReservationsCount === 1 ? "aprobada" : "aprobadas"}`
         : "Espacios comunes",
       tone:
-        (data?.pendingReservationsCount ?? 0) > 0
+        computed.pendingReservationsCount > 0
           ? ("info" as const)
           : ("default" as const),
       to: "/reservas",
     },
-    {
-      label: "Comunicados vigentes",
-      value:
-        loading && data === null
-          ? "…"
-          : (data?.publishedAnnouncementsCount ?? "—"),
-      detail: data?.latestAnnouncement
-        ? `Último: ${data.latestAnnouncement.title}`
-        : "Sin avisos vigentes",
-      tone: "default" as const,
-      to: "/comunicados",
-    },
+    ...(data?.filiales
+      ? [
+          {
+            label: "Filiales activas",
+            value: `${data.filiales.active} / ${data.filiales.total}`,
+            detail:
+              data.filiales.total === data.filiales.active
+                ? "Catálogo al día"
+                : `${data.filiales.total - data.filiales.active} inactivas`,
+            tone: "default" as const,
+            to: "/filiales",
+          },
+        ]
+      : [
+          {
+            label: "Comunicados vigentes",
+            value:
+              loading && data === null
+                ? "…"
+                : (data?.publishedAnnouncementsCount ?? "—"),
+            detail: data?.latestAnnouncement
+              ? `Último: ${data.latestAnnouncement.title}`
+              : "Sin avisos vigentes",
+            tone: "default" as const,
+            to: "/comunicados",
+          },
+        ]),
     ...(canManageSeats
       ? [
           {
@@ -235,9 +457,16 @@ export function DashboardOverview({
                     ? `${data.seats.usedSeats} / ∞`
                     : `${data.seats.usedSeats} / ${data.seats.seatLimit}`
                   : "—",
-            detail: data?.seats
-              ? `Plan ${data.seats.planName}`
-              : "Capacidad del espacio",
+            detail: data?.seats ? (
+              <SeatUsageBar
+                usedSeats={data.seats.usedSeats}
+                seatLimit={data.seats.seatLimit}
+                showBreakdown={false}
+                className="pt-1"
+              />
+            ) : (
+              "Capacidad del espacio"
+            ),
             tone: data?.seats?.isAtLimit
               ? ("warning" as const)
               : ("success" as const),
@@ -246,237 +475,521 @@ export function DashboardOverview({
         ]
       : [
           {
-            label: "Próximas reservas",
+            label: "Total de solicitudes",
             value:
-              loading && data === null
-                ? "…"
-                : (data?.upcomingReservations.length ?? 0),
-            detail: "Agenda próxima",
+              loading && data === null ? "…" : (data?.requests.length ?? 0),
+            detail: "Historial visible",
             tone: "default" as const,
-            to: "/reservas",
+            to: "/solicitudes",
           },
         ]),
   ]
 
+  const parkingPercent =
+    data?.parking && data.parking.total > 0
+      ? Math.round((data.parking.assigned / data.parking.total) * 100)
+      : 0
+  const checklistsPercent =
+    data?.checklists && data.checklists.total > 0
+      ? Math.round((data.checklists.ready / data.checklists.total) * 100)
+      : 0
+
   return (
-    <section aria-labelledby="overview-title">
-      <Frame spacing="sm">
-        <FrameHeader className="flex-row items-center justify-between gap-3">
-          <div className="min-w-0">
-            <FrameTitle id="overview-title">Pulso operativo</FrameTitle>
-            <FrameDescription>
-              Indicadores clave y actividad reciente del condominio.
-            </FrameDescription>
-          </div>
+    <div className="flex flex-col gap-6">
+      <KpiStrip ariaLabel="Indicadores clave del condominio" items={kpis} />
+
+      {error && (
+        <div
+          role="status"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-muted/30 px-4 py-2.5 text-xs text-muted-foreground"
+        >
+          <span>{error}</span>
           <Button
             variant="outline"
-            size="icon"
-            aria-label="Actualizar resumen"
+            size="sm"
             onClick={() => void refresh()}
             disabled={loading}
           >
-            {loading ? (
-              <LoaderCircle aria-hidden="true" className="animate-spin" />
-            ) : (
-              <RefreshCw aria-hidden="true" />
-            )}
+            Reintentar
           </Button>
-        </FrameHeader>
+        </div>
+      )}
 
-        <FramePanel className="overflow-hidden p-0">
-          <div className="@container/kpis border-b">
-            <dl className="grid grid-cols-2 gap-px bg-border @xl/kpis:grid-cols-4">
-              {kpis.map((item) => (
-                <Link
-                  key={item.label}
-                  to={item.to}
-                  className="flex min-w-0 flex-col gap-1 bg-card px-4 py-3 transition-colors outline-none hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
-                >
-                  <dt className="text-xs text-muted-foreground">
-                    {item.label}
-                  </dt>
-                  <dd className="text-xl font-semibold tracking-tight text-foreground tabular-nums">
-                    {item.value}
-                  </dd>
-                  <dd
-                    className={cn(
-                      "truncate text-xs tabular-nums",
-                      item.tone === "warning"
-                        ? "text-amber-600 dark:text-amber-400"
-                        : item.tone === "info"
-                          ? "text-blue-600 dark:text-blue-400"
-                          : item.tone === "success"
-                            ? "text-emerald-600 dark:text-emerald-400"
-                            : "text-muted-foreground"
-                    )}
-                  >
-                    {item.detail}
-                  </dd>
-                </Link>
-              ))}
-            </dl>
-          </div>
-
-          {error && (
-            <div
-              role="status"
-              className="flex flex-wrap items-center justify-between gap-3 border-b bg-muted/30 px-4 py-2.5 text-xs text-muted-foreground"
-            >
-              <span>{error}</span>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => void refresh()}
-                disabled={loading}
-              >
-                Reintentar
-              </Button>
-            </div>
-          )}
-
-          <div className="grid grid-cols-1 divide-y lg:grid-cols-2 lg:divide-x lg:divide-y-0">
-            <div className="flex min-w-0 flex-col">
-              <div className="flex items-center justify-between border-b px-4 py-2.5">
-                <span className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-                  <ClipboardList className="size-3.5" aria-hidden="true" />
-                  Solicitudes recientes
-                </span>
-                <Link
-                  to="/solicitudes"
-                  className="inline-flex items-center gap-1 text-xs font-medium text-foreground underline-offset-4 hover:underline"
-                >
-                  Ver todas
-                  <ArrowRight className="size-3" aria-hidden="true" />
-                </Link>
-              </div>
-              {loading && data === null ? (
-                <div className="flex flex-col gap-2 p-4">
-                  <div className="h-10 animate-pulse rounded bg-muted/60" />
-                  <div className="h-10 animate-pulse rounded bg-muted/60" />
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+        <div className="flex min-w-0 flex-col gap-6">
+          <Frame spacing="sm">
+            <Tabs defaultValue="status">
+              <FrameHeader className="flex-row items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <FrameTitle>Demanda de solicitudes</FrameTitle>
+                  <FrameDescription className="truncate">
+                    Distribución por estado y categoría operativa.
+                  </FrameDescription>
                 </div>
-              ) : !data || data.recentRequests.length === 0 ? (
-                <div className="flex flex-1 flex-col items-start justify-center gap-1 px-4 py-6 text-xs text-muted-foreground">
-                  <p className="font-medium text-foreground">
-                    Sin solicitudes recientes
-                  </p>
-                  <p>Los casos registrados aparecerán aquí al instante.</p>
-                </div>
-              ) : (
-                <ul className="divide-y">
-                  {data.recentRequests.map((item) => (
-                    <li key={item.id}>
-                      <Link
-                        to="/solicitudes"
-                        className="flex items-center justify-between gap-3 px-4 py-3 text-sm transition-colors hover:bg-muted/35"
+                <TabsList className="shrink-0">
+                  <TabsTrigger value="status">Estado</TabsTrigger>
+                  <TabsTrigger value="category">Categoría</TabsTrigger>
+                </TabsList>
+              </FrameHeader>
+
+              <FramePanel>
+                <TabsContent value="status" className="mt-0">
+                  {data && data.requests.length === 0 ? (
+                    <div className="flex h-48 flex-col items-center justify-center gap-1.5 text-center text-sm text-muted-foreground">
+                      <p className="font-medium text-foreground">
+                        Sin datos de solicitudes aún
+                      </p>
+                      <p className="text-xs">
+                        Las solicitudes registradas aparecerán agrupadas por
+                        estado aquí.
+                      </p>
+                    </div>
+                  ) : (
+                    <ChartContainer
+                      config={statusChartConfig}
+                      className="h-52 w-full"
+                    >
+                      <BarChart
+                        data={computed.statusSeries}
+                        margin={{ top: 8, right: 8, left: -16, bottom: 0 }}
                       >
-                        <div className="min-w-0 flex-1">
-                          <p className="truncate font-medium text-foreground">
-                            {item.title}
+                        <CartesianGrid vertical={false} />
+                        <XAxis
+                          dataKey="label"
+                          tickLine={false}
+                          axisLine={false}
+                          tickMargin={8}
+                        />
+                        <YAxis
+                          allowDecimals={false}
+                          tickLine={false}
+                          axisLine={false}
+                        />
+                        <ChartTooltip
+                          cursor={{ fill: "var(--muted)", opacity: 0.45 }}
+                          content={<ChartTooltipContent hideLabel />}
+                        />
+                        <Bar
+                          dataKey="count"
+                          isAnimationActive={false}
+                          radius={[6, 6, 0, 0]}
+                          maxBarSize={52}
+                        >
+                          {computed.statusSeries.map((entry) => (
+                            <Cell key={entry.key} fill={entry.fill} />
+                          ))}
+                        </Bar>
+                      </BarChart>
+                    </ChartContainer>
+                  )}
+                </TabsContent>
+
+                <TabsContent value="category" className="mt-0">
+                  {computed.categorySeries.length === 0 ? (
+                    <div className="flex h-48 flex-col items-center justify-center gap-1.5 text-center text-sm text-muted-foreground">
+                      <p className="font-medium text-foreground">
+                        Sin categorías con solicitudes
+                      </p>
+                      <p className="text-xs">
+                        Crea solicitudes para visualizar la carga por área.
+                      </p>
+                    </div>
+                  ) : (
+                    <ChartContainer
+                      config={categoryChartConfig}
+                      className="h-52 w-full"
+                    >
+                      <BarChart
+                        data={computed.categorySeries}
+                        layout="vertical"
+                        margin={{ top: 4, right: 16, left: 8, bottom: 0 }}
+                      >
+                        <CartesianGrid horizontal={false} />
+                        <XAxis
+                          type="number"
+                          allowDecimals={false}
+                          tickLine={false}
+                          axisLine={false}
+                        />
+                        <YAxis
+                          type="category"
+                          dataKey="name"
+                          width={110}
+                          tickLine={false}
+                          axisLine={false}
+                        />
+                        <ChartTooltip
+                          cursor={{ fill: "var(--muted)", opacity: 0.45 }}
+                          content={<ChartTooltipContent hideLabel />}
+                        />
+                        <Bar
+                          dataKey="count"
+                          isAnimationActive={false}
+                          fill="var(--primary)"
+                          radius={[0, 6, 6, 0]}
+                          maxBarSize={28}
+                        />
+                      </BarChart>
+                    </ChartContainer>
+                  )}
+                </TabsContent>
+              </FramePanel>
+            </Tabs>
+          </Frame>
+
+          <Frame spacing="sm">
+            <Tabs defaultValue="open">
+              <FrameHeader className="flex-row items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <FrameTitle className="flex items-center gap-2">
+                    <ClipboardList
+                      className="size-4 shrink-0 text-muted-foreground"
+                      aria-hidden="true"
+                    />
+                    <span className="truncate">Bandeja de solicitudes</span>
+                  </FrameTitle>
+                  <FrameDescription className="truncate">
+                    Casos prioritarios y actividad reciente.
+                  </FrameDescription>
+                </div>
+                <div className="flex shrink-0 items-center gap-3">
+                  <TabsList>
+                    <TabsTrigger value="open">
+                      Abiertas ({computed.openRequests.length})
+                    </TabsTrigger>
+                    <TabsTrigger value="all">Todas</TabsTrigger>
+                  </TabsList>
+                  <Link
+                    to="/solicitudes"
+                    className="hidden items-center gap-1 text-xs font-medium text-foreground underline-offset-4 hover:underline sm:inline-flex"
+                  >
+                    Ver tablero
+                    <ArrowRight className="size-3" aria-hidden="true" />
+                  </Link>
+                </div>
+              </FrameHeader>
+
+              <FramePanel className="overflow-hidden p-0">
+                {(["open", "all"] as const).map((tabKey) => {
+                  const rows =
+                    tabKey === "open"
+                      ? computed.openRequests
+                      : computed.recentRequests
+                  return (
+                    <TabsContent key={tabKey} value={tabKey} className="mt-0">
+                      {loading && data === null ? (
+                        <div className="flex flex-col gap-2 p-4">
+                          <div className="h-11 animate-pulse rounded bg-muted/60" />
+                          <div className="h-11 animate-pulse rounded bg-muted/60" />
+                        </div>
+                      ) : rows.length === 0 ? (
+                        <div className="flex flex-col items-start gap-1 px-4 py-8 text-xs text-muted-foreground">
+                          <p className="font-medium text-foreground">
+                            {tabKey === "open"
+                              ? "No hay solicitudes abiertas"
+                              : "Sin solicitudes recientes"}
                           </p>
-                          <p className="truncate text-xs text-muted-foreground">
-                            Actualizada {formatRequestDate(item.updatedAt)}
+                          <p>
+                            Los casos registrados se mostrarán aquí con su
+                            estado actual.
                           </p>
                         </div>
-                        <Badge
-                          variant={statusVariants[item.status]}
-                          radius="full"
-                          size="sm"
-                        >
-                          {statusLabels[item.status]}
-                        </Badge>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
+                      ) : (
+                        <ul className="divide-y">
+                          {rows.map((item) => {
+                            const categoryName =
+                              computed.categoryMap.get(item.categoryId) ??
+                              "General"
+                            return (
+                              <li key={item.id}>
+                                <Link
+                                  to="/solicitudes"
+                                  className="flex items-center justify-between gap-3 px-4 py-3 text-sm transition-colors hover:bg-muted/35"
+                                >
+                                  <div className="min-w-0 flex-1">
+                                    <p className="truncate font-medium text-foreground">
+                                      {item.title}
+                                    </p>
+                                    <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
+                                      <span>{categoryName}</span>
+                                      <span>·</span>
+                                      <span className="tabular-nums">
+                                        {formatRequestShortDate(item.updatedAt)}
+                                      </span>
+                                    </p>
+                                  </div>
+                                  <Badge
+                                    variant={statusVariants[item.status]}
+                                    radius="full"
+                                  >
+                                    {statusLabels[item.status]}
+                                  </Badge>
+                                </Link>
+                              </li>
+                            )
+                          })}
+                        </ul>
+                      )}
+                    </TabsContent>
+                  )
+                })}
+              </FramePanel>
+            </Tabs>
+          </Frame>
+        </div>
 
-            <div className="flex min-w-0 flex-col">
-              <div className="flex items-center justify-between border-b px-4 py-2.5">
-                <span className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-                  <CalendarClock className="size-3.5" aria-hidden="true" />
-                  Agenda de reservas
-                </span>
+        <div className="flex min-w-0 flex-col gap-6">
+          <Frame spacing="sm">
+            <FrameHeader className="flex-row items-center justify-between gap-3">
+              <div className="min-w-0">
+                <FrameTitle className="flex items-center gap-2">
+                  <CalendarClock
+                    className="size-4 shrink-0 text-muted-foreground"
+                    aria-hidden="true"
+                  />
+                  <span className="truncate">Calendario y agenda</span>
+                </FrameTitle>
+                <FrameDescription className="truncate">
+                  {selectedDate
+                    ? `Reservas del ${selectedDate.toLocaleDateString("es-CR", { dateStyle: "medium" })}`
+                    : "Próximos usos de espacios comunes."}
+                </FrameDescription>
+              </div>
+              <div className="flex shrink-0 items-center gap-2">
+                {selectedDate && (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => setSelectedDate(undefined)}
+                  >
+                    Ver todas
+                  </Button>
+                )}
                 <Link
                   to="/reservas"
                   className="inline-flex items-center gap-1 text-xs font-medium text-foreground underline-offset-4 hover:underline"
                 >
-                  Ver cronograma
+                  Cronograma
                   <ArrowRight className="size-3" aria-hidden="true" />
                 </Link>
               </div>
-              {loading && data === null ? (
-                <div className="flex flex-col gap-2 p-4">
-                  <div className="h-10 animate-pulse rounded bg-muted/60" />
-                  <div className="h-10 animate-pulse rounded bg-muted/60" />
-                </div>
-              ) : !data || data.upcomingReservations.length === 0 ? (
-                <div className="flex flex-1 flex-col items-start justify-center gap-1 px-4 py-6 text-xs text-muted-foreground">
-                  <p className="font-medium text-foreground">
-                    No hay reservas próximas
-                  </p>
-                  <p>
-                    Las solicitudes de espacios comunes pendientes o aprobadas
-                    se listarán aquí.
-                  </p>
-                </div>
-              ) : (
-                <ul className="divide-y">
-                  {data.upcomingReservations.map((entry) => (
-                    <li key={entry.reservation.id}>
-                      <Link
-                        to="/reservas"
-                        className="flex items-center justify-between gap-3 px-4 py-3 text-sm transition-colors hover:bg-muted/35"
+            </FrameHeader>
+
+            <FramePanel>
+              <div className="@container/agenda">
+                <div className="grid gap-5 @[350px]/agenda:grid-cols-[auto_minmax(0,1fr)] @[350px]/agenda:items-start">
+                  <div className="flex justify-center rounded-lg border bg-muted/15 p-1.5">
+                    <Calendar
+                      mode="single"
+                      locale={es}
+                      selected={selectedDate}
+                      onSelect={setSelectedDate}
+                      className="p-1 [--cell-size:--spacing(6.5)]"
+                      modifiers={{ reserved: computed.reservedDates }}
+                      modifiersClassNames={{
+                        reserved:
+                          "relative after:absolute after:bottom-0.5 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-primary",
+                      }}
+                    />
+                  </div>
+
+                  <div className="min-w-0">
+                    {loading && data === null ? (
+                      <div className="flex flex-col gap-2">
+                        <div className="h-12 animate-pulse rounded bg-muted/60" />
+                        <div className="h-12 animate-pulse rounded bg-muted/60" />
+                      </div>
+                    ) : computed.filteredReservations.length === 0 ? (
+                      <div className="flex min-h-40 flex-col items-start justify-center gap-1 rounded-lg bg-muted/20 p-4 text-xs text-muted-foreground">
+                        <p className="font-medium text-foreground">
+                          {selectedDate
+                            ? "Sin reservas en la fecha elegida"
+                            : "Sin reservas próximas"}
+                        </p>
+                        <p>
+                          {selectedDate
+                            ? "Elige otra fecha o limpia el filtro para ver toda la agenda."
+                            : "Las reservas aprobadas o pendientes se mostrarán aquí."}
+                        </p>
+                      </div>
+                    ) : (
+                      <Timeline
+                        defaultValue={computed.filteredReservations.length}
+                        className="ps-1"
                       >
-                        <div className="min-w-0 flex-1">
-                          <p className="truncate font-medium text-foreground">
-                            {entry.spaceName} · Filial {entry.unitNumber}
-                          </p>
-                          <p className="truncate text-xs text-muted-foreground">
-                            {formatReservationTime(
-                              entry.reservation.startAt,
-                              "UTC"
-                            )}
-                          </p>
-                        </div>
-                        <Badge
-                          variant={
-                            reservationStatusVariants[entry.reservation.status]
-                          }
-                          radius="full"
-                          size="sm"
-                        >
-                          {reservationStatusLabels[entry.reservation.status]}
-                        </Badge>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+                        {computed.filteredReservations.map((entry, index) => (
+                          <TimelineItem
+                            key={entry.reservation.id}
+                            step={index + 1}
+                          >
+                            <TimelineSeparator />
+                            <TimelineIndicator />
+                            <TimelineHeader className="flex flex-wrap items-center justify-between gap-2">
+                              <TimelineTitle className="truncate">
+                                {entry.spaceName}
+                              </TimelineTitle>
+                              <Badge
+                                variant={
+                                  reservationStatusVariants[
+                                    entry.reservation.status
+                                  ]
+                                }
+                                radius="full"
+                              >
+                                {
+                                  reservationStatusLabels[
+                                    entry.reservation.status
+                                  ]
+                                }
+                              </Badge>
+                            </TimelineHeader>
+                            <TimelineDate>
+                              {formatReservationTime(
+                                entry.reservation.startAt,
+                                "UTC"
+                              )}
+                            </TimelineDate>
+                            <TimelineContent className="text-xs">
+                              Filial {entry.unitNumber}
+                            </TimelineContent>
+                          </TimelineItem>
+                        ))}
+                      </Timeline>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </FramePanel>
+          </Frame>
+
+          <Frame spacing="sm">
+            <FrameHeader className="flex-row items-center justify-between gap-3">
+              <div className="min-w-0">
+                <FrameTitle>Estado operativo y avisos</FrameTitle>
+                <FrameDescription className="truncate">
+                  Capacidad de áreas, comunicado vigente y accesos rápidos.
+                </FrameDescription>
+              </div>
+            </FrameHeader>
+            <FramePanel className="grid gap-4">
+              {(data?.parking || data?.checklists) && (
+                <div className="grid gap-3">
+                  {data.parking && (
+                    <Link
+                      to="/estacionamientos"
+                      className="-mx-1.5 grid gap-1.5 rounded-lg p-1.5 transition-colors hover:bg-muted/35"
+                    >
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="flex items-center gap-1.5 font-medium text-foreground">
+                          <CarFront
+                            className="size-3.5 text-muted-foreground"
+                            aria-hidden="true"
+                          />
+                          Estacionamientos asignados
+                        </span>
+                        <span className="text-muted-foreground tabular-nums">
+                          {data.parking.assigned} de {data.parking.total} (
+                          {parkingPercent}%)
+                        </span>
+                      </div>
+                      <Progress value={parkingPercent} />
+                    </Link>
+                  )}
+
+                  {data.checklists && (
+                    <Link
+                      to="/checklists"
+                      className="-mx-1.5 grid gap-1.5 rounded-lg p-1.5 transition-colors hover:bg-muted/35"
+                    >
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="flex items-center gap-1.5 font-medium text-foreground">
+                          <CheckSquare
+                            className="size-3.5 text-muted-foreground"
+                            aria-hidden="true"
+                          />
+                          Checklists operativos activos
+                        </span>
+                        <span className="text-muted-foreground tabular-nums">
+                          {data.checklists.ready} de {data.checklists.total}
+                          {data.checklists.inProgress > 0
+                            ? ` · ${data.checklists.inProgress} en curso`
+                            : ""}
+                        </span>
+                      </div>
+                      <Progress value={checklistsPercent} />
+                    </Link>
+                  )}
+                </div>
               )}
 
-              {data?.latestAnnouncement && (
+              {data?.latestAnnouncement ? (
                 <Link
                   to="/comunicados"
-                  className="mt-auto flex items-start gap-2.5 border-t bg-muted/25 px-4 py-3 text-xs transition-colors hover:bg-muted/40"
+                  className="grid gap-1 rounded-lg border bg-muted/20 p-3.5 transition-colors hover:bg-muted/40"
                 >
-                  <Megaphone
-                    className="mt-0.5 size-3.5 shrink-0 text-muted-foreground"
-                    aria-hidden="true"
-                  />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate font-medium text-foreground">
-                      Último comunicado: {data.latestAnnouncement.title}
-                    </p>
-                    <p className="line-clamp-1 text-muted-foreground">
-                      {data.latestAnnouncement.body}
-                    </p>
+                  <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+                    <span className="flex items-center gap-1.5 font-medium text-foreground">
+                      <Megaphone className="size-3.5" aria-hidden="true" />
+                      Último comunicado
+                    </span>
+                    <ArrowRight className="size-3" aria-hidden="true" />
                   </div>
+                  <p className="text-sm font-medium text-foreground">
+                    {data.latestAnnouncement.title}
+                  </p>
+                  <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                    {data.latestAnnouncement.body}
+                  </p>
+                </Link>
+              ) : (
+                <Link
+                  to="/comunicados"
+                  className="flex items-center justify-between rounded-lg bg-muted/20 p-3.5 text-xs text-muted-foreground transition-colors hover:bg-muted/35"
+                >
+                  <span className="flex items-center gap-2">
+                    <Megaphone className="size-3.5" aria-hidden="true" />
+                    Sin comunicados vigentes en este momento.
+                  </span>
+                  <ArrowRight className="size-3" aria-hidden="true" />
                 </Link>
               )}
-            </div>
-          </div>
-        </FramePanel>
-      </Frame>
-    </section>
+
+              {canReadFiliales && (
+                <div className="grid grid-cols-2 gap-2 pt-1 sm:grid-cols-3">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="justify-start"
+                    render={<Link to="/filiales" />}
+                  >
+                    <Building aria-hidden="true" />
+                    Filiales
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="justify-start"
+                    render={<Link to="/miembros" />}
+                  >
+                    <Users aria-hidden="true" />
+                    Miembros
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="col-span-2 justify-start sm:col-span-1"
+                    render={<Link to="/mensajeria" />}
+                  >
+                    <Mail aria-hidden="true" />
+                    Mensajería
+                  </Button>
+                </div>
+              )}
+            </FramePanel>
+          </Frame>
+        </div>
+      </div>
+    </div>
   )
 }

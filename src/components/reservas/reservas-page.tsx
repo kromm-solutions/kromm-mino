@@ -1,12 +1,11 @@
 import { useMemo, useState } from "react"
 import {
   Building2,
+  CalendarDays,
   CalendarRange,
   CircleAlert,
   LayoutList,
-  LoaderCircle,
   Plus,
-  RefreshCw,
 } from "lucide-react"
 import { KpiStrip } from "@/components/app-shell/kpi-strip"
 import {
@@ -22,6 +21,7 @@ import { Button } from "@/components/ui/button"
 import { toast } from "@/components/ui/toast"
 import { ReservationEmptyState } from "./reservation-empty-state"
 import { ReservationFormDialog } from "./reservation-form-dialog"
+import { ReservationsCalendar } from "./reservations-calendar"
 import { ReservationsGantt } from "./reservations-gantt"
 import { ReservationsList } from "./reservations-list"
 import { ReservationsToolbar } from "./reservations-toolbar"
@@ -42,7 +42,6 @@ export function ReservasPage() {
     search,
     setSearch,
     isLoading,
-    isRefreshing,
     error,
     requestOpen,
     setRequestOpen,
@@ -55,7 +54,9 @@ export function ReservasPage() {
     reservations,
   } = controller
 
-  const [viewMode, setViewMode] = useState<"gantt" | "list">("gantt")
+  const [viewMode, setViewMode] = useState<"gantt" | "calendar" | "list">(
+    "gantt"
+  )
   const isResident = activeCondominium?.role === "resident"
 
   async function onUpdateWithFeedback(
@@ -107,19 +108,6 @@ export function ReservasPage() {
           </PageHeaderDescription>
         </PageHeaderContent>
         <PageHeaderActions>
-          <Button
-            aria-label="Actualizar reservas"
-            disabled={isLoading || isRefreshing || !activeCondominiumId}
-            onClick={() => void refresh(true)}
-            size="icon"
-            variant="outline"
-          >
-            {isRefreshing ? (
-              <LoaderCircle className="animate-spin" />
-            ) : (
-              <RefreshCw />
-            )}
-          </Button>
           {isResident && (
             <span title={newReservationDisabledReason}>
               <Button
@@ -226,6 +214,16 @@ export function ReservasPage() {
                   <Button
                     type="button"
                     size="sm"
+                    variant={viewMode === "calendar" ? "secondary" : "ghost"}
+                    aria-pressed={viewMode === "calendar"}
+                    onClick={() => setViewMode("calendar")}
+                  >
+                    <CalendarDays aria-hidden="true" />
+                    Calendario
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
                     variant={viewMode === "list" ? "secondary" : "ghost"}
                     aria-pressed={viewMode === "list"}
                     onClick={() => setViewMode("list")}
@@ -252,6 +250,16 @@ export function ReservasPage() {
                 </div>
               ) : viewMode === "gantt" ? (
                 <ReservationsGantt
+                  isLoading={isLoading}
+                  items={filtered}
+                  spaces={spaces}
+                  spacesById={spacesById}
+                  canManage={canManage}
+                  canRequest={bookableSpaces.length > 0}
+                  onUpdate={onUpdateWithFeedback}
+                />
+              ) : viewMode === "calendar" ? (
+                <ReservationsCalendar
                   isLoading={isLoading}
                   items={filtered}
                   spaces={spaces}

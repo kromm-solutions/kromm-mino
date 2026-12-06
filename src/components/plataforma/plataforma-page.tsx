@@ -10,7 +10,6 @@ import {
   CircleAlert,
   LoaderCircle,
   Plus,
-  RefreshCw,
   ShieldCheck,
 } from "lucide-react"
 import { authClient } from "@/api/auth-client"
@@ -839,18 +838,6 @@ export function PlataformaPage() {
           </PageHeaderDescription>
         </PageHeaderContent>
         <PageHeaderActions>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => void refresh()}
-            disabled={loading}
-          >
-            <RefreshCw
-              aria-hidden="true"
-              className={loading ? "animate-spin" : undefined}
-            />
-            Actualizar
-          </Button>
           <Button size="sm" onClick={() => setCreateOpen(true)}>
             <Plus aria-hidden="true" />
             Nuevo plan

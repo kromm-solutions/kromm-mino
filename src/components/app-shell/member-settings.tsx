@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react"
-import { LoaderCircle, Plus, RefreshCw, UserRound, Users } from "lucide-react"
+import { LoaderCircle, Plus, UserRound, Users } from "lucide-react"
 import { authClient } from "@/api/auth-client"
 import { useCondominium } from "@/components/app-shell/condominium-context"
 import { ConfirmActionDialog } from "@/components/app-shell/confirm-action-dialog"
@@ -171,18 +171,6 @@ export function MemberSettings({ active }: { active: boolean }) {
                 </FrameDescription>
               </div>
               <div className="flex gap-2">
-                <Button
-                  variant="outline"
-                  size="icon"
-                  aria-label="Actualizar miembros"
-                  onClick={() => void refresh()}
-                  disabled={loading}
-                >
-                  <RefreshCw
-                    aria-hidden="true"
-                    className={loading ? "animate-spin" : undefined}
-                  />
-                </Button>
                 <Button size="sm" onClick={() => setFormOpen(true)}>
                   <Plus aria-hidden="true" />
                   Agregar

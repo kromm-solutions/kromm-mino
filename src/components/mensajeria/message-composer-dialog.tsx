@@ -124,7 +124,17 @@ export function MessageComposerDialog({
                 }}
               >
                 <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Selecciona una plantilla" />
+                  <SelectValue placeholder="Selecciona una plantilla">
+                    {(value: string | null) => {
+                      if (!value) return "Selecciona una plantilla"
+                      const template = activeTemplates.find(
+                        (entry) => entry.id === value
+                      )
+                      return template
+                        ? `${template.name} · v${template.version}`
+                        : value
+                    }}
+                  </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   {activeTemplates.map((template) => (
@@ -145,7 +155,15 @@ export function MessageComposerDialog({
                 }}
               >
                 <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Selecciona una lista" />
+                  <SelectValue placeholder="Selecciona una lista">
+                    {(value: string | null) => {
+                      if (!value) return "Selecciona una lista"
+                      const list = activeLists.find(
+                        (entry) => entry.id === value
+                      )
+                      return list ? `${list.name} · v${list.version}` : value
+                    }}
+                  </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   {activeLists.map((list) => (
