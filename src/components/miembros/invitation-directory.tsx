@@ -230,10 +230,7 @@ export function InvitationDirectory({
                   variant="outline"
                 >
                   {working ? (
-                    <LoaderCircle
-                      aria-hidden="true"
-                      className="animate-spin"
-                    />
+                    <LoaderCircle aria-hidden="true" className="animate-spin" />
                   ) : (
                     <RotateCw aria-hidden="true" />
                   )}
@@ -264,8 +261,7 @@ export function InvitationDirectory({
     getRowId: (row: CondominiumInvitation) => row.id,
   } as any)
 
-  const totalLabel =
-    invitations.length === 1 ? "invitación" : "invitaciones"
+  const totalLabel = invitations.length === 1 ? "invitación" : "invitaciones"
 
   return (
     <>
