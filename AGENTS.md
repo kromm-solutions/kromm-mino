@@ -13,3 +13,7 @@ The five canonical triage labels, each label string equal to its role name: `nee
 ### Domain docs
 
 Single-context layout: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+
+## AI software factory
+
+Follow `docs/agents/software-factory.md` for issue readiness, isolated task work, verification, and human handoff. Run `pnpm factory:check` before handing off code changes. Agents may prepare branches and pull requests; a human owns merge and deployment decisions.

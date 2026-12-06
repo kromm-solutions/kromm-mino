@@ -1,21 +1,23 @@
-# TanStack Start + shadcn/ui
+# Krommino
 
-This is a template for a new TanStack Start project with React, TypeScript, and shadcn/ui.
+Condominium operations app built with React, TanStack Start, Vite, TypeScript, shadcn/ui, PostgreSQL, and a modular-monolith backend in `server/`.
 
-## Adding components
+## Local development
 
-To add components to your app, run the following command:
+Prerequisites: Node.js 24, pnpm 12.25.1, and Docker for the local PostgreSQL database.
 
-```bash
-npx shadcn@latest add button
-```
+1. Install dependencies with `pnpm install --frozen-lockfile`.
+2. Copy `.env.example` to `.env` and set a local `BETTER_AUTH_SECRET` of at least 32 characters.
+3. Start PostgreSQL with `pnpm db:start`, then apply migrations with `pnpm db:migrate`.
+4. Optional: set `FIRST_USER_NAME`, `FIRST_USER_EMAIL` and `FIRST_USER_PASSWORD` in `.env` and run `pnpm db:seed` to create the first account. The seed does nothing once that email exists.
+5. Start the app with `pnpm dev`.
 
-This will place the ui components in the `components` directory.
+Run `pnpm factory:check` before handing off a code change. It runs formatting, lint, type checks, and the production build. Pull requests run the same gate in GitHub Actions.
 
-## Using components
+## AI-assisted workflow
 
-To use the components in your app, import them as follows:
+Use GitHub Issues for intake and follow `docs/agents/software-factory.md` for task readiness, isolation, review, and learning. Keep tasks small and verifiable; agents prepare changes for human review and do not merge or deploy them.
 
-```tsx
-import { Button } from "@/components/ui/button";
-```
+## UI components
+
+Add shadcn/ui components with `pnpm dlx shadcn@latest add <component>`. Keep application UI in `src/components/` and reusable shadcn primitives in `src/components/ui/`.

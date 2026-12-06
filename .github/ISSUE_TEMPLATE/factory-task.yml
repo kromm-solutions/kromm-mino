@@ -1,0 +1,67 @@
+name: Factory task
+description: A small, verifiable task for the Krommino development workflow.
+title: "[Task] "
+labels: [needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Use one issue per outcome. Keep the task narrow enough to review quickly.
+        See `docs/agents/software-factory.md` for the workflow.
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: What should change for a resident, operator, or maintainer?
+      placeholder: As a ... I want ... so that ...
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: List observable conditions that make this task done.
+      placeholder: |-
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Primary area
+      options:
+        - UI
+        - Server
+        - Database
+        - Documentation
+        - Tooling and CI
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and constraints
+      description: Name relevant files or modules, non-goals, dependencies, and important design decisions.
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification
+      description: How can a reviewer confirm the acceptance criteria? Include UI states or manual steps if needed.
+      placeholder: "Automated: pnpm factory:check. Manual: ..."
+    validations:
+      required: true
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Risk
+      description: High-risk or judgment-heavy work should be routed to a human.
+      options:
+        - Low — isolated behavior with clear checks
+        - Medium — limited product or data impact
+        - High — auth, permissions, migrations, security, or architecture
+    validations:
+      required: true
