@@ -86,3 +86,5 @@ jobs:
         run: pnpm db:migrate
       - name: Verify idempotent seed
         run: pnpm db:seed && pnpm db:seed
+      - name: Run PostgreSQL domain integration tests
+        run: pnpm test:integration

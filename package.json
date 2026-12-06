@@ -7,6 +7,7 @@
     "dev": "vite dev --port 3000",
     "factory:check": "pnpm check && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
     "test": "vitest run",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
     "test:watch": "vitest",
     "worker:reservations": "tsx server/workers/reservation-lifecycle.ts",
     "worker:messaging": "tsx server/workers/messaging-dispatch.ts",
