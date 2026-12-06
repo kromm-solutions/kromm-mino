@@ -5,7 +5,9 @@
   "packageManager": "pnpm@12.26.0",
   "scripts": {
     "dev": "vite dev --port 3000",
-    "factory:check": "pnpm check && pnpm lint && pnpm typecheck && pnpm build",
+    "factory:check": "pnpm check && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "worker:reservations": "tsx server/workers/reservation-lifecycle.ts",
     "worker:messaging": "tsx server/workers/messaging-dispatch.ts",
     "generate-routes": "tsr generate",
@@ -80,6 +82,7 @@
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "typescript": "^6.0.2",
-    "vite": "^8"
+    "vite": "^8",
+    "vitest": "^5.1.2"
   }
 }

@@ -2,7 +2,7 @@ import { z } from "zod"
 import { membershipRole } from "@server/db/schema/condominiums"
 
 export const createInvitationSchema = z.object({
-  email: z.email().trim().toLowerCase(),
+  email: z.string().trim().toLowerCase().pipe(z.email()),
   role: z.enum(membershipRole.enumValues),
 })
 

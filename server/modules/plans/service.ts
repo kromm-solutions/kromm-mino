@@ -58,6 +58,35 @@ export async function isPlatformAdmin(userId: string) {
   return row?.isPlatformAdmin ?? false
 }
 
+export function resolveSeatLimit(input: {
+  seatLimitOverride: number | null
+  planMaxSeats: number | null
+  hasAssignedPlan: boolean
+  fallbackMaxSeats: number | null
+  hasFallbackPlan: boolean
+}): number | null {
+  if (input.seatLimitOverride !== null) return input.seatLimitOverride
+  if (input.hasAssignedPlan) return input.planMaxSeats
+  if (input.hasFallbackPlan) return input.fallbackMaxSeats
+  return DEFAULT_FALLBACK_SEATS
+}
+
+export function computeSeatMetrics(input: {
+  seatLimit: number | null
+  activeMembers: number
+  activeInvitations: number
+}) {
+  const usedSeats = input.activeMembers + input.activeInvitations
+  const availableSeats =
+    input.seatLimit === null ? null : Math.max(0, input.seatLimit - usedSeats)
+
+  return {
+    usedSeats,
+    availableSeats,
+    isAtLimit: input.seatLimit !== null && usedSeats >= input.seatLimit,
+  }
+}
+
 export async function getDefaultPlan(executor: QueryExecutor) {
   return executor
     .select({
@@ -102,14 +131,13 @@ export async function getCondominiumSeatSummary(
   const planId = condo.resolvedPlanId ?? fallbackPlan?.id ?? null
   const planCode = condo.planCode ?? fallbackPlan?.code ?? null
   const planName = condo.planName ?? fallbackPlan?.name ?? "Sin plan"
-  const seatLimit =
-    condo.seatLimitOverride !== null
-      ? condo.seatLimitOverride
-      : condo.resolvedPlanId
-        ? condo.planMaxSeats
-        : fallbackPlan
-          ? fallbackPlan.maxSeats
-          : DEFAULT_FALLBACK_SEATS
+  const seatLimit = resolveSeatLimit({
+    seatLimitOverride: condo.seatLimitOverride,
+    planMaxSeats: condo.planMaxSeats,
+    hasAssignedPlan: Boolean(condo.resolvedPlanId),
+    fallbackMaxSeats: fallbackPlan?.maxSeats ?? null,
+    hasFallbackPlan: Boolean(fallbackPlan),
+  })
 
   const [memberRow] = await executor
     .select({ count: count() })
@@ -134,9 +162,11 @@ export async function getCondominiumSeatSummary(
 
   const activeMembers = Number(memberRow.count)
   const activeInvitations = Number(invitationRow.count)
-  const usedSeats = activeMembers + activeInvitations
-  const availableSeats =
-    seatLimit === null ? null : Math.max(0, seatLimit - usedSeats)
+  const metrics = computeSeatMetrics({
+    seatLimit,
+    activeMembers,
+    activeInvitations,
+  })
 
   return {
     planId,
@@ -146,9 +176,7 @@ export async function getCondominiumSeatSummary(
     seatLimit,
     activeMembers,
     activeInvitations,
-    usedSeats,
-    availableSeats,
-    isAtLimit: seatLimit !== null && usedSeats >= seatLimit,
+    ...metrics,
   }
 }
 
