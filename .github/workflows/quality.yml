@@ -37,5 +37,7 @@ jobs:
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Audit production dependencies
+        run: pnpm audit --prod --audit-level=moderate
       - name: Run factory quality gate
         run: pnpm factory:check
