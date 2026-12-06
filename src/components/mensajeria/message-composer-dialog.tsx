@@ -104,15 +104,15 @@ export function MessageComposerDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex h-dvh max-h-dvh max-w-full flex-col gap-0 overflow-hidden rounded-none p-0 sm:h-auto sm:max-h-[min(90dvh,56rem)] sm:max-w-3xl sm:rounded-xl">
-        <DialogHeader className="shrink-0 border-b p-5 pr-12 sm:p-6 sm:pr-14">
+      <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-3xl">
+        <DialogHeader>
           <DialogTitle>Preparar campaña</DialogTitle>
           <DialogDescription>
             Elige una plantilla y una lista. Revisa el contenido y la cantidad
             de destinatarios antes de registrarla.
           </DialogDescription>
         </DialogHeader>
-        <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-5 sm:p-6">
+        <div className="grid gap-5">
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="grid gap-1.5 text-sm font-medium">
               Plantilla
@@ -263,7 +263,7 @@ export function MessageComposerDialog({
             </p>
           )}
         </div>
-        <DialogFooter className="shrink-0">
+        <DialogFooter>
           <Button
             type="button"
             variant="outline"

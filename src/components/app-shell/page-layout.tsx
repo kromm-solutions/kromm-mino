@@ -7,7 +7,10 @@ export function PageLayout({
 }: React.ComponentProps<"div">) {
   return (
     <div
-      className={cn("flex w-full flex-col gap-6 p-4 sm:p-6 lg:p-8", className)}
+      className={cn(
+        "mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 sm:p-6 lg:p-8",
+        className
+      )}
       {...props}
     />
   )
