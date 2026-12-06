@@ -155,8 +155,8 @@ export function CampaignDetailDialog({
                 className="mt-0.5 size-4 shrink-0 text-warning-foreground"
               />
               <p>
-                La campaña quedó registrada, pero el servidor aún no tiene un
-                adaptador conectado para entregar los correos.
+                La campaña quedó registrada. Configura el servicio de correo del
+                condominio para habilitar el envío.
               </p>
             </div>
           )}

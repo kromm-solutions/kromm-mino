@@ -120,7 +120,12 @@ function MemberRoleSelect({
       disabled={disabled}
     >
       <SelectTrigger aria-label="Rol del miembro">
-        <SelectValue placeholder="Seleccionar rol" />
+        <SelectValue>
+          {() =>
+            options.find((role) => role.value === value)?.label ??
+            "Seleccionar rol"
+          }
+        </SelectValue>
       </SelectTrigger>
 
       <SelectContent>

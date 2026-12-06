@@ -246,12 +246,11 @@ export function MessageComposerDialog({
               {preview.canConfirm && (
                 <div className="rounded-lg border border-warning/30 bg-warning/5 p-3 text-xs text-muted-foreground">
                   <p className="font-medium text-foreground">
-                    Entrega deshabilitada por ahora
+                    El envío de correo aún no está configurado
                   </p>
                   <p className="mt-1">
-                    El adaptador del servidor está sin configurar. Registrar la
-                    campaña no enviará correos; permitirá conservar la vista
-                    previa y su estado para seguimiento.
+                    Registrar la campaña conservará la vista previa para
+                    seguimiento y no enviará correos todavía.
                   </p>
                 </div>
               )}
