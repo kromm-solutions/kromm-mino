@@ -456,11 +456,7 @@ function createGanttStore<TData>(
   }
 
   type ControlledKey =
-    | "scale"
-    | "date"
-    | "events"
-    | "selection"
-    | "interactions"
+    "scale" | "date" | "events" | "selection" | "interactions"
 
   const setField = <K extends ControlledKey>(
     key: K,
@@ -1762,7 +1758,7 @@ function Gantt<TData = unknown>({
     // size, so one class here (or on the consumer's className) rescales the
     // whole component - e.g. className="text-sm" for a roomier grid
     className: cn(
-      "text-foreground flex min-h-0 min-w-0 flex-col text-xs",
+      "flex min-h-0 min-w-0 flex-col text-xs text-foreground",
       className
     ),
     children: (

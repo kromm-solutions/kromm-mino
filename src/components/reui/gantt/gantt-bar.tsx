@@ -166,11 +166,14 @@ function GanttBar<TData = unknown>({
   const defaultContent = (
     <>
       {occurrence.isRecurring && (
-        <RepeatIcon className="size-2.5 shrink-0 opacity-70" aria-hidden="true" />
+        <RepeatIcon
+          className="size-2.5 shrink-0 opacity-70"
+          aria-hidden="true"
+        />
       )}
       <span className="truncate font-medium">{event.title}</span>
       {!occurrence.allDay && segment.isStart && (
-        <span className="text-muted-foreground hidden truncate @[8rem]:inline">
+        <span className="hidden truncate text-muted-foreground @[8rem]:inline">
           {settings.i18n.functions.formatEventTime(
             toZoned(occurrence.start, settings.timeZone),
             toZoned(occurrence.end, settings.timeZone),
@@ -254,7 +257,7 @@ function GanttBar<TData = unknown>({
         >
           <span
             aria-hidden
-            className="bg-foreground/40 h-2.5 w-0.5 rounded-full"
+            className="h-2.5 w-0.5 rounded-full bg-foreground/40"
           />
         </span>
       )}
@@ -270,7 +273,7 @@ function GanttBar<TData = unknown>({
         >
           <span
             aria-hidden
-            className="bg-foreground/40 h-2.5 w-0.5 rounded-full"
+            className="h-2.5 w-0.5 rounded-full bg-foreground/40"
           />
         </span>
       )}
@@ -320,8 +323,8 @@ function GanttBar<TData = unknown>({
       settings.onEventDoubleClick?.(occurrence, e)
     },
     className: cn(
-      "group/gantt-bar-group text-foreground @container relative flex w-full min-w-0 cursor-pointer touch-none items-center gap-1.5 overflow-hidden rounded-sm px-1.5 py-0.5 text-start leading-normal select-none",
-      "focus-visible:ring-ring/50 outline-none focus-visible:ring-2",
+      "group/gantt-bar-group @container relative flex w-full min-w-0 cursor-pointer touch-none items-center gap-1.5 overflow-hidden rounded-sm px-1.5 py-0.5 text-start leading-normal text-foreground select-none",
+      "outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
       // the unfilled remainder has to be legible on its own - at /12 a bar
       // with a progress fill read as a floating segment with no basement
       "bg-(--gantt-event-color)/20 hover:bg-(--gantt-event-color)/30",
@@ -329,7 +332,7 @@ function GanttBar<TData = unknown>({
       "data-[drag-kind=move]:opacity-0",
       // resize: keep the original event exactly, just fade it to a soft
       // placeholder behind the dashed preview - no dramatic restyle
-      "data-[drag-kind=resize-start]:opacity-40 data-[drag-kind=resize-end]:opacity-40",
+      "data-[drag-kind=resize-end]:opacity-40 data-[drag-kind=resize-start]:opacity-40",
       "data-selected:bg-(--gantt-event-color)/30",
       /* the diamond is the milestone's body, so the shell sheds its own
          tinted fill and centers the glyph on the instant */
@@ -351,7 +354,7 @@ function GanttBar<TData = unknown>({
             data-slot="gantt-bar-milestone"
             className={cn(
               "size-2.5 shrink-0 rotate-45 rounded-[2px] border border-(--gantt-event-color) bg-(--gantt-event-color)/80",
-              isSelected && "ring-ring/50 ring-2"
+              isSelected && "ring-2 ring-ring/50"
             )}
           />
         )}
@@ -371,7 +374,10 @@ function GanttBar<TData = unknown>({
         {progress === 100 && !consumerOwnsContent && !milestone && (
           // done mark: completion chrome like the fill itself, so it shows
           // for outside-label bars too (where the inner content is empty)
-          <CheckIcon className="relative size-2.5 shrink-0 opacity-80" aria-hidden="true" />
+          <CheckIcon
+            className="relative size-2.5 shrink-0 opacity-80"
+            aria-hidden="true"
+          />
         )}
         {content}
         {resizeHandles}

@@ -358,7 +358,7 @@ function SortableItem({
         style,
         ...attributes,
         className: cn(
-          isSortableDragging && "opacity-50 z-50",
+          isSortableDragging && "z-50 opacity-50",
           disabled && "opacity-50",
           className
         ),

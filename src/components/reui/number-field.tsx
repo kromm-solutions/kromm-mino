@@ -14,7 +14,7 @@ const NumberFieldContext = createContext<{
 } | null>(null)
 
 const numberFieldGroupVariants = cva(
-  "relative flex w-full justify-between border border-input data-disabled:pointer-events-none data-disabled:opacity-50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive focus-within:has-aria-invalid:border-destructive focus-within:has-aria-invalid:ring-destructive/20 dark:focus-within:has-aria-invalid:ring-destructive/40 rounded-lg bg-transparent dark:bg-input/30 transition-colors focus-within:border-ring focus-within:ring-ring/50 focus-within:ring-3",
+  "relative flex w-full justify-between rounded-lg border border-input bg-transparent transition-colors focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 focus-within:has-aria-invalid:border-destructive focus-within:has-aria-invalid:ring-destructive/20 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:bg-input/30 dark:focus-within:has-aria-invalid:ring-destructive/40 dark:aria-invalid:ring-destructive/40 data-disabled:pointer-events-none data-disabled:opacity-50",
   {
     variants: {
       size: {
@@ -30,7 +30,7 @@ const numberFieldGroupVariants = cva(
 )
 
 const numberFieldButtonVariants = cva(
-  "relative flex shrink-0 cursor-pointer items-center justify-center transition-colors pointer-coarse:after:absolute pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11 hover:bg-accent",
+  "relative flex shrink-0 cursor-pointer items-center justify-center transition-colors hover:bg-accent pointer-coarse:after:absolute pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11",
   {
     variants: {
       // Ladders restored from the pre-rename source. Rhea was added after they
@@ -38,8 +38,7 @@ const numberFieldButtonVariants = cva(
       // shadcn Input is h-8 px-2.5 in both sheets, where luma is h-9 px-3.
       size: {
         sm: ["px-1.5", "[&_svg:not([class*='size-'])]:size-3.5"],
-        default:
-          ["px-2", "[&_svg:not([class*='size-'])]:size-4"],
+        default: ["px-2", "[&_svg:not([class*='size-'])]:size-4"],
         lg: ["px-2.5", "[&_svg:not([class*='size-'])]:size-4"],
       },
     },
@@ -139,10 +138,7 @@ function NumberFieldDecrement({
       data-slot="number-field-decrement"
       {...props}
     >
-      {children ?? (
-        <MinusIcon
-        />
-      )}
+      {children ?? <MinusIcon />}
     </NumberFieldPrimitive.Decrement>
   )
 }
@@ -174,10 +170,7 @@ function NumberFieldIncrement({
       data-slot="number-field-increment"
       {...props}
     >
-      {children ?? (
-        <PlusIcon
-        />
-      )}
+      {children ?? <PlusIcon />}
     </NumberFieldPrimitive.Increment>
   )
 }

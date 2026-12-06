@@ -36,7 +36,12 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
-import { ChevronLeftIcon, ChevronRightIcon, ChevronDownIcon, CalendarIcon } from "lucide-react"
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  ChevronDownIcon,
+  CalendarIcon,
+} from "lucide-react"
 
 /** Configured nav button variant/size (viewConfig.navButtonVariant/Size)
  *  plus the shared classNames.navButton hook, merged on every nav button. */
@@ -180,9 +185,7 @@ function EventCalendarNavPrev({
         render={render}
         {...props}
       >
-        {children ?? (
-          <ChevronLeftIcon className="size-4" aria-hidden="true" />
-        )}
+        {children ?? <ChevronLeftIcon className="size-4" aria-hidden="true" />}
       </Button>
     </NavTooltip>
   )
@@ -212,9 +215,7 @@ function EventCalendarNavNext({
         render={render}
         {...props}
       >
-        {children ?? (
-          <ChevronRightIcon className="size-4" aria-hidden="true" />
-        )}
+        {children ?? <ChevronRightIcon className="size-4" aria-hidden="true" />}
       </Button>
     </NavTooltip>
   )
@@ -330,7 +331,10 @@ function EventCalendarViewSwitcher({
           {children ?? (
             <>
               {viewLabel(view)}
-              <ChevronDownIcon className="size-4 opacity-60" aria-hidden="true" />
+              <ChevronDownIcon
+                className="size-4 opacity-60"
+                aria-hidden="true"
+              />
             </>
           )}
         </DropdownMenuTrigger>
@@ -348,7 +352,7 @@ function EventCalendarViewSwitcher({
         <DropdownMenuGroup>
           <DropdownMenuLabel
             className={cn(
-              "text-muted-foreground font-normal",
+              "font-normal text-muted-foreground",
               viewConfig.classNames?.viewSwitcherLabel
             )}
           >
@@ -401,7 +405,7 @@ function EventCalendarViewShortcut({ children }: { children: ReactNode }) {
     <kbd
       data-slot="event-calendar-view-shortcut"
       className={cn(
-        "text-muted-foreground ms-auto inline-flex size-5 shrink-0 items-center justify-center rounded-sm border font-sans text-xs",
+        "ms-auto inline-flex size-5 shrink-0 items-center justify-center rounded-sm border font-sans text-xs text-muted-foreground",
         viewConfig.classNames?.viewShortcut
       )}
     >
@@ -480,9 +484,7 @@ function EventCalendarDatePicker({
           }
           {...props}
         >
-          {children ?? (
-            <CalendarIcon className="size-4" aria-hidden="true" />
-          )}
+          {children ?? <CalendarIcon className="size-4" aria-hidden="true" />}
         </PopoverTrigger>
       </NavTooltip>
       <PopoverContent
@@ -568,7 +570,7 @@ function EventCalendarNav({
     "data-slot": "event-calendar-nav",
     className: cn(
       "flex min-w-0 flex-wrap items-center gap-1 px-2 py-2",
-      viewConfig.stickyNav && "bg-background sticky top-0 z-30",
+      viewConfig.stickyNav && "sticky top-0 z-30 bg-background",
       viewConfig.classNames?.nav,
       className
     ),

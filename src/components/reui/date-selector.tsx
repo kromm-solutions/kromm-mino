@@ -27,7 +27,13 @@ import { Calendar, CalendarDayButton } from "@/components/ui/calendar"
 import { Input } from "@/components/ui/input"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { CornerUpLeftIcon, CornerUpRightIcon, ChevronLeftIcon, ChevronRightIcon, XIcon } from "lucide-react"
+import {
+  CornerUpLeftIcon,
+  CornerUpRightIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  XIcon,
+} from "lucide-react"
 
 export interface DateSelectorI18nConfig {
   // Labels
@@ -130,11 +136,7 @@ export const DEFAULT_DATE_SELECTOR_I18N: DateSelectorI18nConfig = {
 }
 
 export type DateSelectorPeriodType =
-  | "day"
-  | "month"
-  | "quarter"
-  | "half-year"
-  | "year"
+  "day" | "month" | "quarter" | "half-year" | "year"
 export type DateSelectorFilterType = "is" | "before" | "after" | "between"
 
 export interface DateSelectorValue {
@@ -709,11 +711,9 @@ function DateSelectorPeriodTabs({
                 title={i18n.today}
               >
                 {monthPosition === "future" ? (
-                  <CornerUpLeftIcon
-                  />
+                  <CornerUpLeftIcon />
                 ) : (
-                  <CornerUpRightIcon
-                  />
+                  <CornerUpRightIcon />
                 )}
               </Button>
             )}
@@ -904,7 +904,7 @@ function DateSelectorPeriodGrid({
     <div className={cn("w-full space-y-6", className)}>
       {years.map((year) => (
         <div key={year}>
-          <div className="text-muted-foreground mb-3 text-sm font-medium">
+          <div className="mb-3 text-sm font-medium text-muted-foreground">
             {year}
           </div>
           <div
@@ -1243,11 +1243,11 @@ export function DateSelector({
                 onClick={clearSelection}
                 className={cn(
                   // Base Styles
-                  "rounded-xs absolute end-2.5 top-1/2 size-4 -translate-y-1/2 cursor-pointer",
+                  "absolute end-2.5 top-1/2 size-4 -translate-y-1/2 cursor-pointer rounded-xs",
                   // Visual States
                   "opacity-70 transition-opacity hover:opacity-100",
                   // Focus States
-                  "ring-offset-background focus:ring-ring focus:ring-2 focus:ring-offset-2 focus:outline-none"
+                  "ring-offset-background focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-none"
                 )}
               >
                 <XIcon className="size-4" />

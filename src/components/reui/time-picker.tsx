@@ -823,9 +823,7 @@ function parseSeconds(value: string | undefined) {
 /*                                  Triggers                                  */
 /* -------------------------------------------------------------------------- */
 
-const CLOCK_ICON = (
-  <ClockIcon aria-hidden="true" />
-)
+const CLOCK_ICON = <ClockIcon aria-hidden="true" />
 
 export type TimePickerValueProps = Omit<ComponentProps<"span">, "children"> & {
   placeholder?: ReactNode
@@ -900,7 +898,7 @@ export function TimePickerTrigger({
         <span
           data-icon="inline-end"
           aria-hidden="true"
-          className="text-muted-foreground flex"
+          className="flex text-muted-foreground"
         >
           {CLOCK_ICON}
         </span>
@@ -1650,8 +1648,7 @@ function findLast<T>(items: T[], test: (item: T) => boolean) {
 /* -------------------------------------------------------------------------- */
 
 /* Padding keeps the buttons clear of the popover's corner radius per style. */
-const FOOTER_CLASS =
-  "flex items-center justify-between gap-2 border-t p-1.5"
+const FOOTER_CLASS = "flex items-center justify-between gap-2 border-t p-1.5"
 
 export type TimePickerFooterProps = ComponentProps<"div">
 
