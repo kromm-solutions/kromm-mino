@@ -1,6 +1,5 @@
-import { Link, useLocation, useNavigate } from "@tanstack/react-router"
+import { Link, useLocation } from "@tanstack/react-router"
 import {
-  Building2,
   CalendarDays,
   CheckSquare,
   ClipboardList,
@@ -8,20 +7,12 @@ import {
   Mail,
   Megaphone,
   ParkingSquare,
-  Settings2,
+  ShieldCheck,
   UsersRound,
   Users,
+  Building2,
 } from "lucide-react"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+import { AccountMenu } from "@/components/app-shell/account-menu"
 import {
   SidebarContent,
   SidebarFooter,
@@ -32,6 +23,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarTrigger,
   useSidebar,
 } from "@/components/ui/sidebar"
 
@@ -46,7 +38,7 @@ type Destination =
   | "/mensajeria"
   | "/filiales"
   | "/miembros"
-  | "/configuracion"
+  | "/plataforma"
 
 const groups = [
   {
@@ -79,7 +71,6 @@ const groups = [
     items: [
       { label: "Filiales", to: "/filiales", icon: Building2 },
       { label: "Miembros", to: "/miembros", icon: Users },
-      { label: "Configuración", to: "/configuracion", icon: Settings2 },
     ],
   },
 ] satisfies Array<{
@@ -91,30 +82,52 @@ const groups = [
   }>
 }>
 
-export function AppSidebar() {
+export function AppSidebar({
+  onOpenSettings,
+  user,
+  isPlatformAdmin = false,
+}: {
+  onOpenSettings: () => void
+  user: { name: string; email: string }
+  isPlatformAdmin?: boolean
+}) {
   const { pathname } = useLocation()
   const { isMobile, setOpenMobile } = useSidebar()
-  const navigate = useNavigate()
+  const visibleGroups = isPlatformAdmin
+    ? [
+        ...groups,
+        {
+          label: "Plataforma",
+          items: [
+            {
+              label: "Planes y asientos",
+              to: "/plataforma" as Destination,
+              icon: ShieldCheck,
+            },
+          ],
+        },
+      ]
+    : groups
 
   function closeMobileMenu() {
     if (isMobile) setOpenMobile(false)
   }
 
-  function goTo(destination: Destination) {
-    closeMobileMenu()
-    void navigate({ to: destination })
-  }
-
   return (
     <>
-      <SidebarHeader className="h-12 shrink-0" />
+      <SidebarHeader className="h-12 flex-row items-center justify-between">
+        <span className="truncate font-heading text-base font-medium group-data-[collapsible=icon]:hidden">
+          Krommmino
+        </span>
+        <SidebarTrigger />
+      </SidebarHeader>
 
-      <SidebarContent className="gap-1 px-2 py-2">
-        {groups.map((group) => (
+      <SidebarContent className="gap-1">
+        {visibleGroups.map((group) => (
           <SidebarGroup key={group.label} className="py-1">
             <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
             <SidebarGroupContent>
-              <SidebarMenu>
+              <SidebarMenu className="gap-1">
                 {group.items.map((item) => {
                   const Icon = item.icon
                   const active =
@@ -133,6 +146,7 @@ export function AppSidebar() {
                           />
                         }
                         isActive={active}
+                        tooltip={item.label}
                       >
                         <Icon aria-hidden="true" />
                         <span>{item.label}</span>
@@ -146,43 +160,12 @@ export function AppSidebar() {
         ))}
       </SidebarContent>
 
-      <SidebarFooter className="px-3 py-2">
-        <DropdownMenu>
-          <DropdownMenuTrigger
-            render={
-              <button
-                type="button"
-                className="flex w-fit max-w-full items-center gap-2 rounded-md p-1.5 text-left transition-colors hover:bg-sidebar-accent"
-              />
-            }
-          >
-            <Avatar size="sm">
-              <AvatarFallback>CD</AvatarFallback>
-            </Avatar>
-            <span className="max-w-40 truncate text-sm font-medium">
-              Cuenta Demo
-            </span>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" side="top" className="w-60">
-            <DropdownMenuGroup>
-              <DropdownMenuLabel className="grid gap-0.5 font-normal">
-                <span className="text-sm font-medium text-foreground">
-                  Cuenta Demo
-                </span>
-                <span className="text-xs text-muted-foreground">
-                  demo@krommmino.test
-                </span>
-              </DropdownMenuLabel>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem onClick={() => goTo("/configuracion")}>
-                <Settings2 aria-hidden="true" />
-                Configuración
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-          </DropdownMenuContent>
-        </DropdownMenu>
+      <SidebarFooter className="px-3 py-2 group-data-[collapsible=icon]:px-2">
+        <AccountMenu
+          onOpenSettings={onOpenSettings}
+          user={user}
+          isPlatformAdmin={isPlatformAdmin}
+        />
       </SidebarFooter>
     </>
   )
