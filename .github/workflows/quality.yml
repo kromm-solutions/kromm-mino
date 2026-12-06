@@ -41,3 +41,48 @@ jobs:
         run: pnpm audit --prod --audit-level=moderate
       - name: Run factory quality gate
         run: pnpm factory:check
+
+  db-migration-smoke:
+    name: Verify migrations and seed
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: krommino
+          POSTGRES_USER: krommino
+          POSTGRES_PASSWORD: krommino-ci-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U krommino -d krommino"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      DATABASE_URL: postgres://krommino:krommino-ci-password@127.0.0.1:5432/krommino
+      BETTER_AUTH_URL: http://localhost:3000
+      BETTER_AUTH_SECRET: ci-migration-secret-only-not-for-real-users-or-production
+      FIRST_USER_NAME: Administrador CI
+      FIRST_USER_EMAIL: admin-ci@krommino.local
+      FIRST_USER_PASSWORD: CiMigrationPassword!123
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 12.26.0
+          run_install: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Apply Drizzle migrations
+        run: pnpm db:migrate
+      - name: Verify idempotent seed
+        run: pnpm db:seed && pnpm db:seed

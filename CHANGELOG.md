@@ -10,7 +10,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 - **Módulos operativos completos**: solicitudes (categorías, notas internas/públicas y tablero Kanban con validación de transiciones), reservas (espacios, políticas, horarios, feriados y cronograma Gantt en español), estacionamientos, checklists versionados, comités, comunicados, mensajería multicanal e importación masiva XLSX de filiales.
 - **Invitaciones seguras** ([ADR-0003](docs/adr/0003-member-invitations.md)): ciclo con tokens hasheados SHA-256, expiración, reenvío/revocación y aceptación autenticada.
 - **Componentes UI avanzados (`@reui` + Base UI)**: integración de `@reui/gantt`, `@reui/kanban`, `@reui/filters`, `@reui/frame` y `@reui/data-grid` con localización al español.
-- **Testing y CI**: suite `vitest` (`plans`, `reservations`, `filial-import`, `condominiums/access`, `reui-filters-es`, `security-audit`), puerta `pnpm factory:check` unificada y auditoría de dependencias en GitHub Actions.
+- **Testing y CI**: suite `vitest` con cobertura en todos los módulos (`announcements`, `checklists`, `committees`, `condominiums/access`, `filial-import`, `invitations`, `messaging`, `parking`, `plans`, `requests`, `reservations`, `system`, `units` y `reui-filters-es`), puerta `pnpm factory:check` unificada, Dependabot y validación en GitHub Actions con auditoría de dependencias y verificación de migraciones/seed en PostgreSQL.
+- **Operación y observabilidad**: endpoints de salud `GET /api/health` y readiness `GET /api/health?check=db`, `Dockerfile` reproducible y panel unificado con `<KpiStrip>` compartido y cabeceras limpias sin contenedores redundantes.
 - **Gobernanza Open Source**: `ARCHITECTURE.md`, `ROADMAP.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md` y plantillas de issues.
 
 ### Security
