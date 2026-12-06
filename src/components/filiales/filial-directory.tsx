@@ -15,7 +15,11 @@ import {
   FrameTitle,
 } from "@/components/reui/frame"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group"
 import type { Filial } from "./filiales-api"
 
 export function FilialDirectory({
@@ -56,19 +60,17 @@ export function FilialDirectory({
             </FrameDescription>
           </div>
           <div className="flex w-full items-center gap-2 sm:w-auto">
-            <div className="relative min-w-0 flex-1 sm:w-64 sm:flex-none">
-              <Search
-                aria-hidden="true"
-                className="absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"
-              />
-              <Input
+            <InputGroup className="min-w-0 flex-1 sm:w-64 sm:flex-none">
+              <InputGroupAddon align="inline-start">
+                <Search aria-hidden="true" />
+              </InputGroupAddon>
+              <InputGroupInput
                 value={query}
                 onChange={(event) => onQueryChange(event.currentTarget.value)}
                 placeholder="Buscar por código o edificio"
                 aria-label="Buscar filiales"
-                className="pl-8"
               />
-            </div>
+            </InputGroup>
             <Button
               variant="outline"
               size="icon"
