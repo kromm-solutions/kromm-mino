@@ -58,7 +58,7 @@ export function CampaignsSection({
   return (
     <Frame spacing="sm">
       <FramePanel>
-        <FrameHeader className="flex flex-wrap items-center justify-between gap-3 p-0">
+        <FrameHeader className="flex-row flex-wrap items-center justify-between gap-3 p-0">
           <div className="grid gap-0.5">
             <FrameTitle>Campañas recientes</FrameTitle>
             <FrameDescription>

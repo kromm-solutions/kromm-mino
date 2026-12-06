@@ -70,7 +70,7 @@ export function RequestListSection({
   const content = (
     <>
       <div className={embedded ? "border-b px-4 py-3" : undefined}>
-        <FrameHeader className="flex flex-wrap items-center justify-between gap-3 p-0">
+        <FrameHeader className="flex-row flex-wrap items-center justify-between gap-3 p-0">
           <div className="grid gap-0.5">
             <FrameTitle>
               {resident ? "Mis solicitudes" : "Cola de solicitudes"}

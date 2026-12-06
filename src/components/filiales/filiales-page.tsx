@@ -123,18 +123,11 @@ export function FilialesPage() {
     <>
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 sm:p-6 lg:p-8">
         <header className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex items-start gap-3">
-            <IconTile variant="frame" size="lg" aria-hidden="true">
-              <Building2 />
-            </IconTile>
-            <div className="grid gap-0.5">
-              <h1 className="text-2xl font-semibold tracking-tight">
-                Filiales
-              </h1>
-              <p className="text-sm text-muted-foreground">
-                Unidades residenciales de {activeCondominium?.name}.
-              </p>
-            </div>
+          <div className="grid gap-0.5">
+            <h1 className="text-2xl font-semibold tracking-tight">Filiales</h1>
+            <p className="text-sm text-muted-foreground">
+              Unidades residenciales de {activeCondominium?.name}.
+            </p>
           </div>
           {canManage && (
             <div className="flex flex-wrap gap-2">

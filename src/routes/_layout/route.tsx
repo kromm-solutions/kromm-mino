@@ -141,7 +141,7 @@ function SidebarPanels({
           isPlatformAdmin={isPlatformAdmin}
         />
       </Sidebar>
-      <SidebarInset>
+      <SidebarInset className="min-w-0">
         <header className="h-12 shrink-0 border-b">
           <div
             className={cn(

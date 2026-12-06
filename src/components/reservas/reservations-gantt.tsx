@@ -202,8 +202,8 @@ export function ReservationsGantt({
     : timeZone
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="overflow-hidden rounded-lg border bg-card">
+    <div className="flex min-w-0 flex-col gap-3">
+      <div className="max-w-full min-w-0 overflow-hidden rounded-lg border bg-card">
         <Gantt<ReservationItem>
           events={events}
           resources={resources}

@@ -169,16 +169,11 @@ export function ComitesPage() {
     <>
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 sm:p-6 lg:p-8">
         <header className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex items-start gap-3">
-            <IconTile variant="frame" size="lg" aria-hidden="true">
-              <Users />
-            </IconTile>
-            <div className="grid gap-0.5">
-              <h1 className="text-2xl font-semibold tracking-tight">Comités</h1>
-              <p className="text-sm text-muted-foreground">
-                Participación y acceso a informes de {activeCondominium?.name}.
-              </p>
-            </div>
+          <div className="grid gap-0.5">
+            <h1 className="text-2xl font-semibold tracking-tight">Comités</h1>
+            <p className="text-sm text-muted-foreground">
+              Participación y acceso a informes de {activeCondominium?.name}.
+            </p>
           </div>
           <Button
             onClick={() => setFormOpen(true)}

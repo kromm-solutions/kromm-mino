@@ -121,7 +121,7 @@ export function ParkingSettings({ active }: { active: boolean }) {
     <div className="grid gap-4">
       <Frame spacing="sm">
         <FramePanel>
-          <FrameHeader className="flex flex-wrap items-center justify-between gap-3 p-0">
+          <FrameHeader className="flex-row flex-wrap items-center justify-between gap-3 p-0">
             <div className="grid gap-0.5">
               <FrameTitle>Estacionamientos</FrameTitle>
               <FrameDescription>
@@ -204,7 +204,7 @@ export function ParkingSettings({ active }: { active: boolean }) {
             return (
               <Frame key={building.id} spacing="sm">
                 <FramePanel>
-                  <FrameHeader className="flex flex-wrap items-center justify-between gap-3 p-0">
+                  <FrameHeader className="flex-row flex-wrap items-center justify-between gap-3 p-0">
                     <div className="flex items-center gap-3">
                       <IconTile variant="soft" size="sm" aria-hidden="true">
                         <Building2 />

@@ -68,7 +68,7 @@ export function InvitationDirectory({
     <>
       <Frame spacing="sm">
         <FramePanel className="p-0">
-          <FrameHeader className="flex items-center gap-3 p-4">
+          <FrameHeader className="flex-row items-center gap-3 p-4">
             <IconTile variant="soft" size="sm" aria-hidden="true">
               <Mail />
             </IconTile>
