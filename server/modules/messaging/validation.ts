@@ -51,7 +51,7 @@ export const createMailSettingsSchema = z
   .object({
     provider: z.enum(["smtp", "sendgrid", "mailgun", "postmark"]),
     fromName: z.string().trim().min(1).max(120),
-    fromEmail: z.email().trim().max(254),
+    fromEmail: z.string().trim().max(254).pipe(z.email()),
     host: z.string().trim().min(1).max(255).nullable().optional(),
     port: z.number().int().min(1).max(65535).nullable().optional(),
     encryption: z.enum(["none", "ssl", "starttls"]).default("starttls"),
