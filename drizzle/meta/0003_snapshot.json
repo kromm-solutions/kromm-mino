@@ -3790,7 +3790,7 @@
             }
           ],
           "isUnique": true,
-          "where": "\"mailing_list_version\".\"is_current\" = $1",
+          "where": "\"mailing_list_version\".\"is_current\" = true",
           "concurrently": false,
           "method": "btree",
           "with": {}
@@ -4627,7 +4627,7 @@
             }
           ],
           "isUnique": true,
-          "where": "\"message_template_version\".\"is_current\" = $1",
+          "where": "\"message_template_version\".\"is_current\" = true",
           "concurrently": false,
           "method": "btree",
           "with": {}

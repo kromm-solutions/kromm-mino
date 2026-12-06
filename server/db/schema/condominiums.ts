@@ -1,6 +1,7 @@
 import { relations, sql } from "drizzle-orm"
 import {
   index,
+  integer,
   pgEnum,
   pgTable,
   text,
@@ -10,6 +11,7 @@ import {
   varchar,
 } from "drizzle-orm/pg-core"
 import { user } from "./auth"
+import { plans } from "./plans"
 
 export const membershipRole = pgEnum("membership_role", [
   "owner",
@@ -22,6 +24,8 @@ export const membershipRole = pgEnum("membership_role", [
 export const condominiums = pgTable("condominium", {
   id: uuid("id").defaultRandom().primaryKey(),
   name: varchar("name", { length: 120 }).notNull(),
+  planId: uuid("plan_id").references(() => plans.id, { onDelete: "set null" }),
+  seatLimitOverride: integer("seat_limit_override"),
   createdAt: timestamp("created_at", { withTimezone: true })
     .defaultNow()
     .notNull(),
@@ -57,9 +61,16 @@ export const condominiumMemberships = pgTable(
   ]
 )
 
-export const condominiumRelations = relations(condominiums, ({ many }) => ({
-  memberships: many(condominiumMemberships),
-}))
+export const condominiumRelations = relations(
+  condominiums,
+  ({ one, many }) => ({
+    plan: one(plans, {
+      fields: [condominiums.planId],
+      references: [plans.id],
+    }),
+    memberships: many(condominiumMemberships),
+  })
+)
 
 export const condominiumMembershipRelations = relations(
   condominiumMemberships,
