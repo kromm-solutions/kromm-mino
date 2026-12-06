@@ -65,7 +65,7 @@ export function ChatPanel({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex h-[min(600px,calc(100dvh-2rem))] w-[min(500px,calc(100vw-2rem))] flex-col gap-0 overflow-hidden p-0">
+      <DialogContent className="flex h-[min(600px,calc(100dvh-2rem))] w-[min(500px,calc(100%-2rem))] flex-col gap-0 overflow-hidden p-0">
         <DialogHeader className="flex flex-row items-center gap-2 border-b px-4 py-3 pr-12">
           <IconTile variant="frame" size="sm" aria-hidden="true">
             <Sparkles />

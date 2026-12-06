@@ -149,7 +149,7 @@ export function MemberUnitDialog({
             {member?.email} · Revisa y administra sus asignaciones.
           </DialogDescription>
         </DialogHeader>
-        <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-5 sm:p-6">
+        <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-5 sm:p-6">
           {error && (
             <p role="alert" className="text-sm text-destructive">
               {error}

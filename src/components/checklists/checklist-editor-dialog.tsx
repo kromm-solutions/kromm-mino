@@ -110,7 +110,7 @@ export function ChecklistEditorDialog({
             </DialogDescription>
           </DialogHeader>
 
-          <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-5 sm:p-6">
+          <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-5 sm:p-6">
             <div className="grid gap-2">
               <label htmlFor="checklist-name" className="text-sm font-medium">
                 Nombre

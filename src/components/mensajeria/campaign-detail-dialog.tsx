@@ -147,7 +147,7 @@ export function CampaignDetailDialog({
               : "Detalle de la campaña"}
           </DialogDescription>
         </DialogHeader>
-        <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-5 sm:p-6">
+        <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-5 sm:p-6">
           {campaign?.status === "provider_unconfigured" && (
             <div className="flex items-start gap-2 rounded-lg border border-warning/30 bg-warning/5 p-3 text-sm text-muted-foreground">
               <CircleAlert

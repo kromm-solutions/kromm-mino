@@ -205,7 +205,7 @@ export function CommitteeManagementDialog({
               Administra propietarios y accesos a informes.
             </DialogDescription>
           </DialogHeader>
-          <div className="min-h-0 flex-1 space-y-6 overflow-y-auto p-5 sm:p-6">
+          <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-5 sm:p-6">
             {error && (
               <p role="alert" className="text-sm text-destructive">
                 {error}
