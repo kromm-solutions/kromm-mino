@@ -140,6 +140,7 @@ export function ReservasPage() {
             >
               <Building2 aria-hidden="true" />
               <span className="hidden sm:inline">Espacios comunes</span>
+              <span className="sm:hidden">Espacios</span>
             </Button>
           )}
         </PageHeaderActions>
@@ -197,7 +198,7 @@ export function ReservasPage() {
 
           <Frame spacing="sm">
             <FramePanel className="flex flex-col gap-4 p-4">
-              <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+              <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                 <div className="min-w-0 flex-1">
                   <ReservationsToolbar
                     status={status}

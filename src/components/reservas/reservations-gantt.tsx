@@ -217,7 +217,7 @@ export function ReservationsGantt({
           summaryBars={false}
           baselineBars={false}
           dependencyLines={false}
-          treePanel={{ width: 220 }}
+          treePanel={{ width: 172 }}
           onEventClick={(occurrence: GanttOccurrence<ReservationItem>) => {
             if (occurrence.event.data) setSelectedItem(occurrence.event.data)
           }}
@@ -241,7 +241,7 @@ export function ReservationsGantt({
           )}
         >
           <GanttNav />
-          <GanttView className="max-h-[30rem] min-h-72" />
+          <GanttView className="max-h-[28rem] min-h-36" />
         </Gantt>
       </div>
 
