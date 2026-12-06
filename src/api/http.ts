@@ -1,13 +1,13 @@
-import { z } from "zod"
+import type { z } from "zod"
 
 export function jsonError(message: string, status: number) {
   return Response.json({ error: message }, { status })
 }
 
-export async function parseJsonBody<Schema extends z.ZodType>(
+export async function parseJsonBody<TSchema extends z.ZodType>(
   request: Request,
-  schema: Schema
-): Promise<z.ZodSafeParseResult<z.infer<Schema>> | null> {
+  schema: TSchema
+): Promise<z.ZodSafeParseResult<z.infer<TSchema>> | null> {
   try {
     return schema.safeParse(await request.json())
   } catch {

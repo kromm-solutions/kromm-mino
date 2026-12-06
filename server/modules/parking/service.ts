@@ -40,11 +40,12 @@ export async function createParkingBuilding(
   if (access.kind !== "ok") return access
 
   return getDatabase().transaction(async (transaction) => {
-    const [building] = await transaction
+    const building = await transaction
       .insert(parkingBuildings)
       .values({ condominiumId, name: input.name })
       .onConflictDoNothing()
       .returning()
+      .then((rows) => rows.at(0))
 
     if (!building) return { kind: "duplicate" as const }
 
@@ -67,7 +68,7 @@ export async function listBuildingSpaces(
   const access = await getManagerAccess(condominiumId, userId)
   if (access.kind !== "ok") return access
 
-  const [building] = await getDatabase()
+  const building = await getDatabase()
     .select({ id: parkingBuildings.id })
     .from(parkingBuildings)
     .where(
@@ -77,6 +78,7 @@ export async function listBuildingSpaces(
       )
     )
     .limit(1)
+    .then((rows) => rows.at(0))
   if (!building) return { kind: "not-found" as const }
 
   const spaces = await getDatabase()
@@ -102,7 +104,7 @@ export async function createParkingSpace(
   const access = await getManagerAccess(condominiumId, userId)
   if (access.kind !== "ok") return access
 
-  const [building] = await getDatabase()
+  const building = await getDatabase()
     .select({ id: parkingBuildings.id })
     .from(parkingBuildings)
     .where(
@@ -112,14 +114,16 @@ export async function createParkingSpace(
       )
     )
     .limit(1)
+    .then((rows) => rows.at(0))
   if (!building) return { kind: "not-found" as const }
 
   return getDatabase().transaction(async (transaction) => {
-    const [space] = await transaction
+    const space = await transaction
       .insert(parkingSpaces)
       .values({ condominiumId, buildingId, code: input.code })
       .onConflictDoNothing()
       .returning()
+      .then((rows) => rows.at(0))
 
     if (!space) return { kind: "duplicate" as const }
 
@@ -198,7 +202,7 @@ export async function updateParkingSpaceStatus(
       sql`select pg_advisory_xact_lock(hashtextextended(${spaceId}, 0))`
     )
 
-    const [space] = await transaction
+    const space = await transaction
       .select()
       .from(parkingSpaces)
       .where(
@@ -208,10 +212,11 @@ export async function updateParkingSpaceStatus(
         )
       )
       .limit(1)
+      .then((rows) => rows.at(0))
     if (!space) return { kind: "not-found" as const }
     if (space.status === input.status) return { kind: "ok" as const, space }
 
-    const [updatedSpace] = await transaction
+    const updatedSpace = await transaction
       .update(parkingSpaces)
       .set({ status: input.status, updatedAt: new Date() })
       .where(
@@ -221,6 +226,8 @@ export async function updateParkingSpaceStatus(
         )
       )
       .returning()
+      .then((rows) => rows.at(0))
+    if (!updatedSpace) return { kind: "not-found" as const }
 
     await transaction.insert(parkingAuditEvents).values({
       condominiumId,
@@ -242,7 +249,7 @@ export async function listParkingAssignments(
   const access = await getManagerAccess(condominiumId, userId)
   if (access.kind !== "ok") return access
 
-  const [space] = await getDatabase()
+  const space = await getDatabase()
     .select({ id: parkingSpaces.id })
     .from(parkingSpaces)
     .where(
@@ -252,6 +259,7 @@ export async function listParkingAssignments(
       )
     )
     .limit(1)
+    .then((rows) => rows.at(0))
   if (!space) return { kind: "not-found" as const }
 
   const assignments = await getDatabase()
@@ -309,7 +317,7 @@ export async function createParkingAssignment(
       sql`select pg_advisory_xact_lock(hashtextextended(${spaceId}, 0))`
     )
 
-    const [space] = await transaction
+    const space = await transaction
       .select()
       .from(parkingSpaces)
       .where(
@@ -319,12 +327,13 @@ export async function createParkingAssignment(
         )
       )
       .limit(1)
+      .then((rows) => rows.at(0))
     if (!space) return { kind: "not-found" as const }
     if (space.status !== "operational") {
       return { kind: "out-of-service" as const }
     }
 
-    const [filial] = await transaction
+    const filial = await transaction
       .select({ id: condominiumUnits.id })
       .from(condominiumUnits)
       .where(
@@ -335,6 +344,7 @@ export async function createParkingAssignment(
         )
       )
       .limit(1)
+      .then((rows) => rows.at(0))
     if (!filial) return { kind: "filial-not-found" as const }
 
     const currentCondition = and(
@@ -347,12 +357,13 @@ export async function createParkingAssignment(
       )
     )
 
-    const [currentAssignment] = await transaction
+    const currentAssignment = await transaction
       .select()
       .from(parkingAssignments)
       .where(currentCondition)
       .orderBy(desc(parkingAssignments.startsAt))
       .limit(1)
+      .then((rows) => rows.at(0))
 
     const overlapConditions = [
       eq(parkingAssignments.condominiumId, condominiumId),
@@ -367,11 +378,12 @@ export async function createParkingAssignment(
       overlapConditions.push(ne(parkingAssignments.id, currentAssignment.id))
     }
 
-    const [conflictingAssignment] = await transaction
+    const conflictingAssignment = await transaction
       .select({ id: parkingAssignments.id })
       .from(parkingAssignments)
       .where(and(...overlapConditions))
       .limit(1)
+      .then((rows) => rows.at(0))
     if (conflictingAssignment) return { kind: "conflict" as const }
 
     if (currentAssignment) {

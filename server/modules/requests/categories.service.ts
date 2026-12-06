@@ -49,11 +49,12 @@ export async function createRequestCategory(
     return { kind: "forbidden" as const }
   }
 
-  const [category] = await getDatabase()
+  const category = await getDatabase()
     .insert(requestCategories)
     .values({ condominiumId, ...input })
     .onConflictDoNothing()
     .returning()
+    .then((rows) => rows.at(0))
 
   if (!category) return { kind: "duplicate" as const }
   return { kind: "ok" as const, category }
@@ -71,7 +72,7 @@ export async function updateRequestCategory(
     return { kind: "forbidden" as const }
   }
 
-  const [category] = await getDatabase()
+  const category = await getDatabase()
     .update(requestCategories)
     .set({ ...input, updatedAt: new Date() })
     .where(
@@ -81,6 +82,7 @@ export async function updateRequestCategory(
       )
     )
     .returning()
+    .then((rows) => rows.at(0))
 
   if (!category) return { kind: "not-found" as const }
   return { kind: "ok" as const, category }

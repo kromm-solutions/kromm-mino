@@ -89,7 +89,7 @@ export async function updateMailingList(
   if (access.kind !== "ok") return access
 
   return getDatabase().transaction(async (transaction) => {
-    const [current] = await transaction
+    const current = await transaction
       .select()
       .from(mailingListVersions)
       .where(
@@ -101,6 +101,7 @@ export async function updateMailingList(
       )
       .for("update")
       .limit(1)
+      .then((rows) => rows.at(0))
 
     if (!current) return { kind: "not-found" as const }
     if (current.version !== input.expectedVersion) {

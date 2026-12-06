@@ -180,7 +180,7 @@ export async function getPreviewForConfirmation(
       )
     )
     .limit(1)
-    .then(([preview]) => preview ?? null)
+    .then((rows) => rows.at(0) ?? null)
 }
 
 async function preparePreview(
@@ -192,14 +192,15 @@ async function preparePreview(
   | { kind: "inactive-list" }
   | { kind: "inactive-template" }
 > {
-  const [condominium] = await getDatabase()
+  const condominium = await getDatabase()
     .select({ id: condominiums.id, name: condominiums.name })
     .from(condominiums)
     .where(eq(condominiums.id, condominiumId))
     .limit(1)
+    .then((rows) => rows.at(0))
   if (!condominium) return { kind: "not-found" }
 
-  const [templateVersion] = await getDatabase()
+  const templateVersion = await getDatabase()
     .select()
     .from(messageTemplateVersions)
     .where(
@@ -211,6 +212,7 @@ async function preparePreview(
       )
     )
     .limit(1)
+    .then((rows) => rows.at(0))
   if (!templateVersion) return { kind: "inactive-template" }
 
   let listVersionId: string | null = null
@@ -218,7 +220,7 @@ async function preparePreview(
   const issues: PreviewIssue[] = []
 
   if (input.selection.kind === "list") {
-    const [list] = await getDatabase()
+    const list = await getDatabase()
       .select({ id: mailingListVersions.id })
       .from(mailingListVersions)
       .where(
@@ -230,6 +232,7 @@ async function preparePreview(
         )
       )
       .limit(1)
+      .then((rows) => rows.at(0))
     if (!list) return { kind: "inactive-list" }
     listVersionId = list.id
     candidates = await resolveMailingList(listVersionId, condominiumId)
@@ -283,7 +286,7 @@ async function preparePreview(
       ) {
         return false
       }
-      return !variables[variable].trim()
+      return !variables[variable]?.trim()
     })
     if (missing.length) {
       missingIssues.push({
@@ -308,7 +311,7 @@ async function preparePreview(
 
   const selection: MessageSelectionSnapshot =
     input.selection.kind === "list"
-      ? { kind: "list", listVersionId }
+      ? { kind: "list", listVersionId: listVersionId ?? undefined }
       : {
           kind: "recipients",
           recipients: input.selection.recipients
@@ -528,7 +531,7 @@ function deduplicateCandidates(
 
   for (const [email, group] of groups) {
     if (group.length === 1) {
-      recipients.push(group[0]!)
+      recipients.push(group[0])
       if (resolutionByEmail.has(email)) {
         issues.push({ code: "invalid_resolution", email })
       }
@@ -538,9 +541,9 @@ function deduplicateCandidates(
     const sameRecipientData = group.every(
       (candidate) =>
         (!usedVariables.includes("recipientName") ||
-          candidate.recipientName === group[0]!.recipientName) &&
+          candidate.recipientName === group[0].recipientName) &&
         (!usedVariables.includes("filialCode") ||
-          candidate.filialCode === group[0]!.filialCode)
+          candidate.filialCode === group[0].filialCode)
     )
     if (sameRecipientData) {
       const selectedRef = resolutionByEmail.get(email)

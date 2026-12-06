@@ -1,8 +1,8 @@
 import { and, eq, isNull } from "drizzle-orm"
 import { getDatabase } from "@server/db"
 import { condominiumMemberships } from "@server/db/schema"
-import { membershipRole } from "@server/db/schema/condominiums"
-import { caseGroup } from "@server/db/schema/requests"
+import type { membershipRole } from "@server/db/schema/condominiums"
+import type { caseGroup } from "@server/db/schema/requests"
 
 export type CondominiumRole = (typeof membershipRole.enumValues)[number]
 export type CaseGroup = (typeof caseGroup.enumValues)[number]
@@ -27,6 +27,7 @@ export function canAccessCaseGroup(
   if (canManageCondominium(role)) return true
   if (role === "resident") return !isInternal
   if (role === "finance") return group === "finance" || group === "all"
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
   if (role === "security") return group === "security" || group === "all"
   return false
 }
@@ -43,7 +44,7 @@ export function eligibleCaseAssigneeRoles(group: CaseGroup): CondominiumRole[] {
 export async function getCondominiumMembership(
   condominiumId: string,
   userId: string
-) {
+): Promise<{ id: string; role: CondominiumRole } | null> {
   const [membership] = await getDatabase()
     .select({
       id: condominiumMemberships.id,
@@ -59,5 +60,6 @@ export async function getCondominiumMembership(
     )
     .limit(1)
 
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
   return membership ?? null
 }

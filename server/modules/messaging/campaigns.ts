@@ -64,7 +64,7 @@ export async function getMessageCampaign(
   const access = await getMessagingAccess(condominiumId, userId)
   if (access.kind !== "ok") return access
 
-  const [campaign] = await getDatabase()
+  const campaign = await getDatabase()
     .select()
     .from(messageCampaigns)
     .where(
@@ -74,6 +74,7 @@ export async function getMessageCampaign(
       )
     )
     .limit(1)
+    .then((rows) => rows.at(0))
   if (!campaign) return { kind: "not-found" as const }
 
   const recipients = await getDatabase()
@@ -128,7 +129,7 @@ export async function confirmMessageCampaign(
   if (validation.kind !== "ok") return validation
 
   return getDatabase().transaction(async (transaction) => {
-    const [existing] = await transaction
+    const existing = await transaction
       .select()
       .from(messageCampaigns)
       .where(
@@ -138,9 +139,10 @@ export async function confirmMessageCampaign(
         )
       )
       .limit(1)
+      .then((rows) => rows.at(0))
     if (existing) return idempotencyResult(existing, requestHash)
 
-    const [lockedPreview] = await transaction
+    const lockedPreview = await transaction
       .select()
       .from(messagePreviews)
       .where(
@@ -152,18 +154,20 @@ export async function confirmMessageCampaign(
       )
       .for("update")
       .limit(1)
+      .then((rows) => rows.at(0))
     if (!lockedPreview || lockedPreview.consumedAt) {
-      const [campaignForPreview] = await transaction
+      const campaignForPreview = await transaction
         .select()
         .from(messageCampaigns)
         .where(eq(messageCampaigns.previewId, input.previewId))
         .limit(1)
+        .then((rows) => rows.at(0))
       return campaignForPreview
         ? { kind: "preview-used" as const, campaign: campaignForPreview }
         : { kind: "stale-preview" as const }
     }
 
-    const [campaign] = await transaction
+    const campaign = await transaction
       .insert(messageCampaigns)
       .values({
         condominiumId,
@@ -174,14 +178,15 @@ export async function confirmMessageCampaign(
         templateVersion: validation.data.templateVersion.version,
         subjectTemplate: validation.data.templateVersion.subject,
         bodyTemplate: validation.data.templateVersion.body,
-        status: "provider_unconfigured",
+        status: "pending",
         idempotencyKey: input.idempotencyKey,
         requestHash,
       })
       .onConflictDoNothing()
       .returning()
+      .then((rows) => rows.at(0))
     if (!campaign) {
-      const [raceWinner] = await transaction
+      const raceWinner = await transaction
         .select()
         .from(messageCampaigns)
         .where(
@@ -191,6 +196,7 @@ export async function confirmMessageCampaign(
           )
         )
         .limit(1)
+        .then((rows) => rows.at(0))
       if (raceWinner) return idempotencyResult(raceWinner, requestHash)
       return { kind: "preview-used" as const }
     }
@@ -208,7 +214,7 @@ export async function confirmMessageCampaign(
       kind: "ok" as const,
       campaign,
       recipientCount: recipientRows.length,
-      providerStatus: "unconfigured" as const,
+      providerStatus: "queued" as const,
     }
   })
 }
@@ -230,7 +236,7 @@ export async function retryFailedRecipients(
   if (prior) return idempotencyResult(prior, requestHash)
 
   return getDatabase().transaction(async (transaction) => {
-    const [originalCampaign] = await transaction
+    const originalCampaign = await transaction
       .select()
       .from(messageCampaigns)
       .where(
@@ -241,9 +247,10 @@ export async function retryFailedRecipients(
       )
       .for("update")
       .limit(1)
+      .then((rows) => rows.at(0))
     if (!originalCampaign) return { kind: "not-found" as const }
 
-    const [existing] = await transaction
+    const existing = await transaction
       .select()
       .from(messageCampaigns)
       .where(
@@ -253,6 +260,7 @@ export async function retryFailedRecipients(
         )
       )
       .limit(1)
+      .then((rows) => rows.at(0))
     if (existing) return idempotencyResult(existing, requestHash)
 
     const failedRecipients = await transaction
@@ -285,7 +293,7 @@ export async function retryFailedRecipients(
     )
     if (!retryable.length) return { kind: "already-retried" as const }
 
-    const [campaign] = await transaction
+    const campaign = await transaction
       .insert(messageCampaigns)
       .values({
         condominiumId,
@@ -296,15 +304,16 @@ export async function retryFailedRecipients(
         templateVersion: originalCampaign.templateVersion,
         subjectTemplate: originalCampaign.subjectTemplate,
         bodyTemplate: originalCampaign.bodyTemplate,
-        status: "provider_unconfigured",
+        status: "pending",
         idempotencyKey,
         requestHash,
         retryOfCampaignId: originalCampaign.id,
       })
       .onConflictDoNothing()
       .returning()
+      .then((rows) => rows.at(0))
     if (!campaign) {
-      const [raceWinner] = await transaction
+      const raceWinner = await transaction
         .select()
         .from(messageCampaigns)
         .where(
@@ -314,6 +323,7 @@ export async function retryFailedRecipients(
           )
         )
         .limit(1)
+        .then((rows) => rows.at(0))
       if (raceWinner) return idempotencyResult(raceWinner, requestHash)
       return { kind: "retry-conflict" as const }
     }
@@ -340,13 +350,13 @@ export async function retryFailedRecipients(
       kind: "ok" as const,
       campaign,
       recipientCount: retryable.length,
-      providerStatus: "unconfigured" as const,
+      providerStatus: "queued" as const,
     }
   })
 }
 
 async function findByIdempotencyKey(condominiumId: string, key: string) {
-  const [campaign] = await getDatabase()
+  const campaign = await getDatabase()
     .select()
     .from(messageCampaigns)
     .where(
@@ -356,6 +366,7 @@ async function findByIdempotencyKey(condominiumId: string, key: string) {
       )
     )
     .limit(1)
+    .then((rows) => rows.at(0))
   return campaign ?? null
 }
 

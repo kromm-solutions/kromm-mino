@@ -28,7 +28,9 @@ export async function parseFilialImportWorkbook(
 
   const workbook = new ExcelJS.Workbook()
   try {
-    await workbook.xlsx.load(Buffer.from(bytes))
+    await workbook.xlsx.load(
+      Buffer.from(bytes) as unknown as Parameters<typeof workbook.xlsx.load>[0]
+    )
   } catch {
     return { kind: "invalid-file", message: "No se pudo leer el archivo XLSX." }
   }
@@ -57,7 +59,7 @@ export async function parseFilialImportWorkbook(
     const row = worksheet.getRow(rowNumber)
     const candidate = new Map<string, number>()
     row.eachCell({ includeEmpty: false }, (cell, columnNumber) => {
-      const header = normalizeHeader(String(cell.text ?? cell.value ?? ""))
+      const header = normalizeHeader(cell.text)
       if (header) candidate.set(header, columnNumber)
     })
     if (
@@ -121,7 +123,7 @@ export async function parseFilialImportWorkbook(
     condominiumColumn === undefined
       ? findCondominiumMetadata(worksheet, headerRow - 1)
       : null
-  if (condominiumColumn === undefined && !metadataCondominiumId) {
+  if (condominiumColumn === undefined && metadataCondominiumId === null) {
     return {
       kind: "invalid-file",
       message: "El reporte no incluye un identificador estable del condominio.",
@@ -147,7 +149,7 @@ export async function parseFilialImportWorkbook(
     const code = typeof rawCode === "string" ? rawCode.trim() : ""
     const condominiumId =
       condominiumColumn === undefined
-        ? metadataCondominiumId!
+        ? (metadataCondominiumId ?? "")
         : readText(row.getCell(condominiumColumn).value)
 
     rows.push({
@@ -190,13 +192,14 @@ function findCondominiumMetadata(
 ) {
   for (let rowNumber = 1; rowNumber <= beforeHeaderRows; rowNumber += 1) {
     const row = worksheet.getRow(rowNumber)
-    let id: string | null = null
+    const ids: string[] = []
     row.eachCell({ includeEmpty: false }, (cell, columnNumber) => {
       const key = normalizeHeader(readText(cell.value))
       if (["condominiumid", "idcondominio", "condominioid"].includes(key)) {
-        id = readText(row.getCell(columnNumber + 1).value)
+        ids.push(readText(row.getCell(columnNumber + 1).value))
       }
     })
+    const id = ids.find((candidate) => candidate.length > 0)
     if (id) return id
   }
   return null
@@ -218,10 +221,13 @@ function readDecimal(value: ExcelJS.CellValue): string | null {
 }
 
 function expandScientificNotation(value: string) {
-  const [mantissa, exponentText] = value.toLowerCase().split("e")
-  if (exponentText === undefined) return value
+  const normalizedValue = value.toLowerCase()
+  const exponentIndex = normalizedValue.indexOf("e")
+  if (exponentIndex < 0) return value
+  const mantissa = normalizedValue.slice(0, exponentIndex)
+  const exponentText = normalizedValue.slice(exponentIndex + 1)
   const exponent = Number(exponentText)
-  const [integer = "0", fraction = ""] = (mantissa ?? "0").split(".")
+  const [integer = "0", fraction = ""] = mantissa.split(".")
   const digits = `${integer}${fraction}`
   const decimalPosition = integer.length + exponent
   if (decimalPosition <= 0) return `0.${"0".repeat(-decimalPosition)}${digits}`
@@ -232,7 +238,7 @@ function expandScientificNotation(value: string) {
 }
 
 function isBlankRow(row: ExcelJS.Row) {
-  return row.values.every(
+  return Object.values(row.values).every(
     (value) => value === null || value === undefined || value === ""
   )
 }

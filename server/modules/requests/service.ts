@@ -1,18 +1,17 @@
 import { and, desc, eq, gt, inArray, isNull, lte, or } from "drizzle-orm"
 import {
   canAccessCaseGroup,
-  canManageCondominium,
   eligibleCaseAssigneeRoles,
   getCondominiumMembership,
 } from "@server/modules/condominiums/access"
 import { getDatabase } from "@server/db"
+import type { requestStatus } from "@server/db/schema"
 import {
   condominiumMemberships,
   condominiumUnits,
   requestActivities,
   requestCategories,
   requests,
-  requestStatus,
   unitMemberships,
   user,
 } from "@server/db/schema"
@@ -34,15 +33,6 @@ const allowedStatusTransitions: Record<RequestStatus, RequestStatus[]> = {
 export async function listRequests(condominiumId: string, userId: string) {
   const membership = await getCondominiumMembership(condominiumId, userId)
   if (!membership) return null
-  if (
-    !canManageCondominium(membership.role) &&
-    membership.role !== "resident" &&
-    membership.role !== "finance" &&
-    membership.role !== "security"
-  ) {
-    return null
-  }
-
   const filters = [eq(requests.condominiumId, condominiumId)]
   if (membership.role === "resident") {
     filters.push(eq(requests.createdByUserId, userId))
@@ -68,15 +58,6 @@ export async function getRequest(
 ) {
   const membership = await getCondominiumMembership(condominiumId, userId)
   if (!membership) return null
-  if (
-    !canManageCondominium(membership.role) &&
-    membership.role !== "resident" &&
-    membership.role !== "finance" &&
-    membership.role !== "security"
-  ) {
-    return null
-  }
-
   const filters = [
     eq(requests.id, requestId),
     eq(requests.condominiumId, condominiumId),
@@ -89,12 +70,13 @@ export async function getRequest(
     filters.push(inArray(requestCategories.group, ["security", "all"]))
   }
 
-  const [row] = await getDatabase()
+  const row = await getDatabase()
     .select({ request: requests })
     .from(requests)
     .innerJoin(requestCategories, eq(requests.categoryId, requestCategories.id))
     .where(and(...filters))
     .limit(1)
+    .then((rows) => rows.at(0))
 
   return row?.request ?? null
 }
@@ -148,7 +130,7 @@ export async function addRequestComment(
   const request = await getRequest(condominiumId, requestId, userId)
   if (!request) return null
 
-  const [comment] = await getDatabase()
+  const comment = await getDatabase()
     .insert(requestActivities)
     .values({
       condominiumId,
@@ -173,16 +155,7 @@ export async function createRequest(
 ) {
   const membership = await getCondominiumMembership(condominiumId, userId)
   if (!membership) return null
-  if (
-    !canManageCondominium(membership.role) &&
-    membership.role !== "resident" &&
-    membership.role !== "finance" &&
-    membership.role !== "security"
-  ) {
-    return null
-  }
-
-  const [category] = await getDatabase()
+  const category = await getDatabase()
     .select()
     .from(requestCategories)
     .where(
@@ -193,6 +166,7 @@ export async function createRequest(
       )
     )
     .limit(1)
+    .then((rows) => rows.at(0))
   if (!category) return { kind: "category-not-found" as const }
   if (
     !canAccessCaseGroup(membership.role, category.group, category.isInternal)
@@ -202,7 +176,7 @@ export async function createRequest(
 
   const unitId = input.unitId ?? null
   if (unitId) {
-    const [unit] = await getDatabase()
+    const unit = await getDatabase()
       .select({ id: condominiumUnits.id })
       .from(condominiumUnits)
       .where(
@@ -213,6 +187,7 @@ export async function createRequest(
         )
       )
       .limit(1)
+      .then((rows) => rows.at(0))
     if (!unit) return { kind: "unit-not-found" as const }
   }
 
@@ -220,7 +195,7 @@ export async function createRequest(
     if (!unitId) return { kind: "unit-required" as const }
 
     const now = new Date()
-    const [unitMembership] = await getDatabase()
+    const unitMembership = await getDatabase()
       .select({ id: unitMemberships.id })
       .from(unitMemberships)
       .where(
@@ -236,6 +211,7 @@ export async function createRequest(
         )
       )
       .limit(1)
+      .then((rows) => rows.at(0))
     if (!unitMembership) return { kind: "unit-not-assigned" as const }
   }
 
@@ -275,7 +251,7 @@ export async function updateRequest(
   }
 
   return getDatabase().transaction(async (transaction) => {
-    const [row] = await transaction
+    const row = await transaction
       .select({
         request: requests,
         group: requestCategories.group,
@@ -293,6 +269,7 @@ export async function updateRequest(
         )
       )
       .limit(1)
+      .then((rows) => rows.at(0))
     if (!row) return { kind: "not-found" as const }
     if (!canAccessCaseGroup(membership.role, row.group, row.isInternal)) {
       return { kind: "not-found" as const }
@@ -317,7 +294,7 @@ export async function updateRequest(
       if (input.assigneeEmail === null) {
         nextAssigneeMembershipId = null
       } else {
-        const [assignee] = await transaction
+        const assignee = await transaction
           .select({ id: condominiumMemberships.id })
           .from(condominiumMemberships)
           .innerJoin(user, eq(condominiumMemberships.userId, user.id))
@@ -333,6 +310,7 @@ export async function updateRequest(
             )
           )
           .limit(1)
+          .then((rows) => rows.at(0))
         if (!assignee) return { kind: "assignee-not-found" as const }
         nextAssigneeMembershipId = assignee.id
       }
@@ -354,7 +332,7 @@ export async function updateRequest(
       return { kind: "ok" as const, request: current }
     }
 
-    const [updatedRequest] = await transaction
+    const updatedRequest = await transaction
       .update(requests)
       .set({
         status: nextStatus,
@@ -363,6 +341,7 @@ export async function updateRequest(
       })
       .where(eq(requests.id, requestId))
       .returning()
+      .then((rows) => rows.at(0))
 
     if (statusChanged) {
       await transaction.insert(requestActivities).values({

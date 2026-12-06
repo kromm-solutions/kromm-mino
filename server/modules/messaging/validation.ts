@@ -8,7 +8,7 @@ const allowedVariables = new Set([
 
 function variablesIn(text: string) {
   return [...text.matchAll(/\{\{\s*([^{}]*?)\s*\}\}/g)].map((match) =>
-    match[1]!.trim()
+    match[1].trim()
   )
 }
 
@@ -70,6 +70,25 @@ export const createMailSettingsSchema = z
         code: "custom",
         path: ["host"],
         message: "SMTP requires both host and port.",
+      })
+    }
+    if (value.provider === "mailgun" && !value.host) {
+      context.addIssue({
+        code: "custom",
+        path: ["host"],
+        message: "Mailgun requires a sending domain.",
+      })
+    } else if (
+      value.provider === "mailgun" &&
+      value.host &&
+      !/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i.test(
+        value.host
+      )
+    ) {
+      context.addIssue({
+        code: "custom",
+        path: ["host"],
+        message: "Mailgun requires a valid sending domain.",
       })
     }
   })
