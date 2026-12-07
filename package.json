@@ -8,6 +8,7 @@
     "factory:check": "pnpm check && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
     "test": "vitest run",
     "test:integration": "vitest run --config vitest.integration.config.ts",
+    "test:e2e": "node scripts/verify-e2e.mjs",
     "test:watch": "vitest",
     "worker:reservations": "tsx server/workers/reservation-lifecycle.ts",
     "worker:messaging": "tsx server/workers/messaging-dispatch.ts",

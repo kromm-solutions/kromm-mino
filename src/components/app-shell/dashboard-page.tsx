@@ -1,5 +1,11 @@
+import { useState } from "react"
 import { Link } from "@tanstack/react-router"
-import { Building2, CalendarDays, ClipboardList } from "lucide-react"
+import {
+  Building2,
+  CalendarDays,
+  ClipboardList,
+  SlidersHorizontal,
+} from "lucide-react"
 import { useCondominium } from "@/components/app-shell/condominium-context"
 import { CondominiumSetup } from "@/components/app-shell/condominium-setup"
 import { DashboardOverview } from "@/components/app-shell/dashboard-overview"
@@ -27,6 +33,7 @@ const roleLabels = {
 export function DashboardPage() {
   const { activeCondominium, isLoading, error, refreshCondominiums } =
     useCondominium()
+  const [customizeOpen, setCustomizeOpen] = useState(false)
 
   if (isLoading) {
     return (
@@ -88,6 +95,10 @@ export function DashboardPage() {
           </PageHeaderDescription>
         </PageHeaderContent>
         <PageHeaderActions>
+          <Button variant="outline" onClick={() => setCustomizeOpen(true)}>
+            <SlidersHorizontal aria-hidden="true" />
+            Personalizar
+          </Button>
           <Button variant="outline" render={<Link to="/reservas" />}>
             <CalendarDays aria-hidden="true" />
             Reservas
@@ -103,6 +114,8 @@ export function DashboardPage() {
         condominiumId={activeCondominium.id}
         role={activeCondominium.role}
         canManageSeats={canManageSeats}
+        customizeOpen={customizeOpen}
+        onCustomizeOpenChange={setCustomizeOpen}
       />
     </PageLayout>
   )

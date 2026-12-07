@@ -1,4 +1,4 @@
-import { Moon, Sun } from "lucide-react"
+import { Moon, Search, Sun } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import {
@@ -12,7 +12,7 @@ import { useCondominium } from "@/components/app-shell/condominium-context"
 import { useTheme } from "@/components/theme-provider"
 import { useCondominiumMembers } from "@/lib/members.hook"
 
-export function AppHeader() {
+export function AppHeader({ onOpenSearch }: { onOpenSearch?: () => void }) {
   const { activeCondominiumId } = useCondominium()
   const { data: members = [] } = useCondominiumMembers(activeCondominiumId)
   const { theme, setTheme } = useTheme()
@@ -37,6 +37,25 @@ export function AppHeader() {
       <PageBreadcrumb />
 
       <div className="flex shrink-0 items-center gap-2">
+        {onOpenSearch && (
+          <Tooltip>
+            <TooltipTrigger
+              render={
+                <Button
+                  type="button"
+                  size="icon-sm"
+                  variant="ghost"
+                  className="md:hidden"
+                  aria-label="Buscar en Krommmino"
+                  onClick={onOpenSearch}
+                />
+              }
+            >
+              <Search aria-hidden="true" />
+            </TooltipTrigger>
+            <TooltipContent>Buscar (Ctrl+K)</TooltipContent>
+          </Tooltip>
+        )}
         {members.length > 0 && (
           <>
             <MemberAvatarGroup members={members} />

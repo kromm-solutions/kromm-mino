@@ -9,6 +9,7 @@ import { cn } from "cn"
 import { authClient } from "@/api/auth-client"
 import { AppHeader } from "@/components/app-shell/app-header"
 import { AppSidebar } from "@/components/app-shell/app-sidebar"
+import { CommandPalette } from "@/components/app-shell/command-palette"
 import { CondominiumProvider } from "@/components/app-shell/condominium-context"
 import { SettingsDialog } from "@/components/app-shell/settings-dialog"
 import {
@@ -114,6 +115,7 @@ function SidebarPanels({
   isPlatformAdmin: boolean
 }) {
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const [commandOpen, setCommandOpen] = useState(false)
   const { isMobile, setOpenMobile } = useSidebar()
   const { mode } = useSidebarDesign()
 
@@ -122,8 +124,19 @@ function SidebarPanels({
     setSettingsOpen(true)
   }, [isMobile, setOpenMobile])
 
+  const openCommand = useCallback(() => {
+    if (isMobile) setOpenMobile(false)
+    setCommandOpen(true)
+  }, [isMobile, setOpenMobile])
+
   return (
     <>
+      <CommandPalette
+        open={commandOpen}
+        onOpenChange={setCommandOpen}
+        onOpenSettings={openSettings}
+        isPlatformAdmin={isPlatformAdmin}
+      />
       <SettingsDialog
         open={settingsOpen}
         onOpenChange={(nextOpen) => {
@@ -136,6 +149,7 @@ function SidebarPanels({
         variant={mode === "modern" ? "inset" : "sidebar"}
       >
         <AppSidebar
+          onOpenSearch={openCommand}
           onOpenSettings={openSettings}
           user={user}
           isPlatformAdmin={isPlatformAdmin}
@@ -149,7 +163,7 @@ function SidebarPanels({
             )}
           >
             <SidebarTrigger className="md:hidden" />
-            <AppHeader />
+            <AppHeader onOpenSearch={openCommand} />
           </div>
         </header>
         <ScrollArea className="min-h-0 flex-1">

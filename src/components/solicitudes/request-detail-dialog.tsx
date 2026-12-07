@@ -3,20 +3,20 @@ import { CircleAlert, LoaderCircle, MessageSquare, Send } from "lucide-react"
 import { Badge } from "@/components/reui/badge"
 import { Button } from "@/components/ui/button"
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog"
-import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet"
 import { Textarea } from "@/components/ui/textarea"
 import type { CondominiumMember } from "@/components/miembros/miembros-api"
 import { RequestActivitySection } from "./request-activity-section"
@@ -175,25 +175,28 @@ export function RequestDetailDialog({
   }
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-3xl">
-        <DialogHeader>
+    <Sheet open={open} onOpenChange={onOpenChange}>
+      <SheetContent
+        side="right"
+        className="w-full overflow-y-auto p-6 sm:max-w-xl"
+      >
+        <SheetHeader className="p-0 pr-8">
           <div className="flex flex-wrap items-center gap-2">
-            <DialogTitle className="mr-1">
+            <SheetTitle className="mr-1">
               {request?.title ?? "Solicitud"}
-            </DialogTitle>
+            </SheetTitle>
             {request && (
               <Badge variant={statusVariants[request.status]} radius="full">
                 {statusLabels[request.status]}
               </Badge>
             )}
           </div>
-          <DialogDescription>
+          <SheetDescription>
             {category?.name ?? "Solicitud"}
             {unitLabel ? ` · ${unitLabel}` : ""}
             {request ? ` · Creada ${formatRequestDate(request.createdAt)}` : ""}
-          </DialogDescription>
-        </DialogHeader>
+          </SheetDescription>
+        </SheetHeader>
         <div className="grid gap-5">
           <section className="grid gap-2">
             <h3 className="text-sm font-semibold">Descripción</h3>
@@ -297,7 +300,7 @@ export function RequestDetailDialog({
                   }
                 />
               </label>
-              <DialogFooter className="mt-1">
+              <SheetFooter className="mt-2 flex-row justify-end gap-2 p-0">
                 <Button
                   type="button"
                   variant="outline"
@@ -316,11 +319,11 @@ export function RequestDetailDialog({
                   )}
                   {resident ? "Enviar comentario" : "Guardar cambios"}
                 </Button>
-              </DialogFooter>
+              </SheetFooter>
             </form>
           )}
         </div>
-      </DialogContent>
-    </Dialog>
+      </SheetContent>
+    </Sheet>
   )
 }
