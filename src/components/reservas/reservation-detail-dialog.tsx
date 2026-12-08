@@ -1,4 +1,4 @@
-import { CalendarClock, MapPin, UsersRound } from "lucide-react"
+import { MapPin, UsersRound } from "lucide-react"
 import { Badge } from "@/components/reui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -12,7 +12,6 @@ import {
 import { ReservationActions } from "./reservation-actions"
 import type { ReservationItem } from "./reservas-api"
 import {
-  formatReservationTime,
   reservationStatusLabels,
   reservationStatusVariants,
 } from "./reservations-model"
@@ -34,9 +33,34 @@ export function ReservationDetailDialog({
     reviewNote?: string
   ) => Promise<void>
 }) {
+  const startAt = item ? new Date(item.reservation.startAt) : null
+  const endAt = item ? new Date(item.reservation.endAt) : null
+  const dateFormatter = new Intl.DateTimeFormat("es", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone,
+  })
+  const timeFormatter = new Intl.DateTimeFormat("es", {
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone,
+  })
+  const dateLabel =
+    startAt && endAt
+      ? dateFormatter.format(startAt) === dateFormatter.format(endAt)
+        ? dateFormatter.format(startAt)
+        : `${dateFormatter.format(startAt)} – ${dateFormatter.format(endAt)}`
+      : ""
+  const timeLabel =
+    startAt && endAt
+      ? `${timeFormatter.format(startAt)} – ${timeFormatter.format(endAt)}`
+      : ""
+
   return (
     <Dialog open={item !== null} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent>
+      <DialogContent className="sm:max-w-md">
         {item && (
           <>
             <DialogHeader>
@@ -49,41 +73,68 @@ export function ReservationDetailDialog({
                 </Badge>
               </div>
               <DialogDescription>
-                Detalle de reserva programada del espacio común.
+                {canManage && item.reservation.status === "pending"
+                  ? "Revisa la solicitud y decide si aprobarla."
+                  : "Detalle de la reserva y su horario."}
               </DialogDescription>
             </DialogHeader>
-            <div className="grid gap-2.5 text-sm">
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <MapPin className="size-4 shrink-0" aria-hidden="true" />
-                <span>Filial {item.unitNumber}</span>
+
+            <section
+              aria-label="Fecha y horario"
+              className="grid gap-1 rounded-lg border bg-muted/30 p-3"
+            >
+              <p className="text-xs font-medium text-muted-foreground">
+                Fecha y horario
+              </p>
+              <p className="text-sm font-medium capitalize">{dateLabel}</p>
+              <p className="text-xl font-semibold tracking-tight tabular-nums">
+                {timeLabel}
+              </p>
+            </section>
+
+            <dl className="grid grid-cols-2 gap-2">
+              <div className="grid gap-1 rounded-lg border px-3 py-2">
+                <dt className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                  <MapPin className="size-3.5" aria-hidden="true" />
+                  Filial
+                </dt>
+                <dd className="text-sm font-medium">{item.unitNumber}</dd>
               </div>
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <CalendarClock className="size-4 shrink-0" aria-hidden="true" />
-                <span>
-                  {formatReservationTime(item.reservation.startAt, timeZone)} –{" "}
-                  {formatReservationTime(item.reservation.endAt, timeZone)}
-                </span>
-              </div>
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <UsersRound className="size-4 shrink-0" aria-hidden="true" />
-                <span>
+              <div className="grid gap-1 rounded-lg border px-3 py-2">
+                <dt className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                  <UsersRound className="size-3.5" aria-hidden="true" />
+                  Asistentes
+                </dt>
+                <dd className="text-sm font-medium">
                   {item.reservation.attendeeCount}{" "}
                   {item.reservation.attendeeCount === 1
                     ? "asistente"
                     : "asistentes"}
-                </span>
+                </dd>
               </div>
-              {item.reservation.note && (
-                <p className="rounded-md border bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
+            </dl>
+
+            {item.reservation.note && (
+              <section className="grid gap-1">
+                <h3 className="text-xs font-medium text-muted-foreground">
+                  Nota de la solicitud
+                </h3>
+                <p className="rounded-lg border bg-muted/30 px-3 py-2 text-sm leading-relaxed">
                   {item.reservation.note}
                 </p>
-              )}
-              {item.reservation.reviewNote && (
-                <p className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">
-                  Revisión: {item.reservation.reviewNote}
+              </section>
+            )}
+            {item.reservation.reviewNote && (
+              <section className="grid gap-1">
+                <h3 className="text-xs font-medium text-destructive">
+                  Nota de revisión
+                </h3>
+                <p className="rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm leading-relaxed text-destructive">
+                  {item.reservation.reviewNote}
                 </p>
-              )}
-            </div>
+              </section>
+            )}
+
             <DialogFooter className="flex flex-wrap items-center justify-between gap-2">
               <ReservationActions
                 reservation={item.reservation}
@@ -93,13 +144,8 @@ export function ReservationDetailDialog({
                   onClose()
                 }}
               />
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={onClose}
-              >
-                Cerrar
+              <Button type="button" variant="ghost" size="sm" onClick={onClose}>
+                Listo
               </Button>
             </DialogFooter>
           </>

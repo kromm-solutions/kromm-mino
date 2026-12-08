@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Building2, FileUp, LoaderCircle, Plus } from "lucide-react"
 import { useCondominium } from "@/components/app-shell/condominium-context"
+import { PageLayout } from "@/components/app-shell/page-layout"
 import { Button } from "@/components/ui/button"
 import { Frame, FramePanel } from "@/components/reui/frame"
 import { IconTile } from "@/components/reui/icon-tile"
@@ -84,7 +85,7 @@ export function FilialesPage() {
 
   if (condominiumsLoading) {
     return (
-      <div className="mx-auto grid min-h-64 w-full max-w-6xl place-items-center p-4 sm:p-6 lg:p-8">
+      <PageLayout className="min-h-64 items-center justify-center">
         <p
           role="status"
           className="flex items-center gap-2 text-sm text-muted-foreground"
@@ -92,13 +93,13 @@ export function FilialesPage() {
           <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
           Cargando tu espacio…
         </p>
-      </div>
+      </PageLayout>
     )
   }
 
   if (!activeCondominiumId) {
     return (
-      <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 lg:p-8">
+      <PageLayout>
         <Frame>
           <FramePanel className="grid justify-items-start gap-4">
             <IconTile variant="frame" size="lg" aria-hidden="true">
@@ -115,13 +116,13 @@ export function FilialesPage() {
             </div>
           </FramePanel>
         </Frame>
-      </div>
+      </PageLayout>
     )
   }
 
   return (
     <>
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 sm:p-6 lg:p-8">
+      <PageLayout>
         <header className="flex flex-wrap items-start justify-between gap-4">
           <div className="grid gap-0.5">
             <h1 className="text-2xl font-semibold tracking-tight">Filiales</h1>
@@ -158,7 +159,7 @@ export function FilialesPage() {
           onImport={() => setImportOpen(true)}
           onEdit={startEdit}
         />
-      </div>
+      </PageLayout>
 
       <UnitFormDialog
         condominiumId={activeCondominiumId}

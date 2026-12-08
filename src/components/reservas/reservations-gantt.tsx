@@ -148,10 +148,7 @@ export function ReservationsGantt({
     [spaces]
   )
 
-  const defaultDate = useMemo(() => {
-    const first = items[0]?.reservation.startAt
-    return first ? new Date(first) : new Date()
-  }, [items])
+  const [defaultDate] = useState(() => new Date())
 
   if (isLoading) {
     return (
@@ -189,8 +186,8 @@ export function ReservationsGantt({
     : timeZone
 
   return (
-    <div className="flex min-w-0 flex-col gap-3">
-      <div className="max-w-full min-w-0 overflow-hidden rounded-lg border bg-card">
+    <div className="flex min-w-0 flex-col">
+      <div className="max-w-full min-w-0 overflow-hidden bg-card">
         <Gantt<ReservationItem>
           events={events}
           resources={resources}
@@ -228,11 +225,11 @@ export function ReservationsGantt({
           )}
         >
           <GanttNav />
-          <GanttView className="max-h-[28rem] min-h-36" />
+          <GanttView className="max-h-[34rem] min-h-36" />
         </Gantt>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t px-4 py-3 text-xs text-muted-foreground sm:px-5">
         <div className="flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center gap-1.5">
             <span
@@ -265,6 +262,14 @@ export function ReservationsGantt({
               aria-hidden="true"
             />
             Rechazada
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span
+              className="size-2 rounded-full"
+              style={{ background: statusColors.cancelled }}
+              aria-hidden="true"
+            />
+            Cancelada o vencida
           </span>
         </div>
         <span>

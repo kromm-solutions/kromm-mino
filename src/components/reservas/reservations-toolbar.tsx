@@ -26,12 +26,14 @@ export function ReservationsToolbar({
   return (
     <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
       <div
+        role="group"
         className="flex flex-wrap items-center gap-1"
         aria-label="Filtrar reservas"
       >
         {reservationStatusFilters.map((filter) => (
           <Button
             key={filter.value}
+            type="button"
             aria-pressed={status === filter.value}
             onClick={() => onStatusChange(filter.value)}
             size="sm"

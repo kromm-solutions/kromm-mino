@@ -185,8 +185,18 @@ export function ReservasPage() {
           />
 
           <Frame spacing="sm">
-            <FramePanel className="flex flex-col gap-4 p-4">
-              <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <FramePanel
+              className={
+                viewMode === "gantt"
+                  ? "flex flex-col gap-0 overflow-hidden p-0"
+                  : "flex flex-col gap-4 p-4"
+              }
+            >
+              <div
+                className={`flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between ${
+                  viewMode === "gantt" ? "border-b px-4 py-3 sm:px-5" : ""
+                }`}
+              >
                 <div className="min-w-0 flex-1">
                   <ReservationsToolbar
                     status={status}

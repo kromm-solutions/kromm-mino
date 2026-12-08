@@ -12,6 +12,7 @@ import type {
 } from "@/components/reui/event-calendar/event-calendar-types"
 import { ReservationDetailDialog } from "./reservation-detail-dialog"
 import { ReservationEmptyState } from "./reservation-empty-state"
+import { reservationStatusLabels } from "./reservations-model"
 import type {
   ReservableSpace,
   ReservationItem,
@@ -88,7 +89,7 @@ export function ReservationsCalendar({
     () =>
       items.map((item) => ({
         id: item.reservation.id,
-        title: `${item.spaceName} · Filial ${item.unitNumber}`,
+        title: `${item.spaceName} · Filial ${item.unitNumber} · ${reservationStatusLabels[item.reservation.status]}`,
         start: new Date(item.reservation.startAt),
         end: new Date(item.reservation.endAt),
         color: statusColors[item.reservation.status],
@@ -98,10 +99,7 @@ export function ReservationsCalendar({
     [items]
   )
 
-  const defaultDate = useMemo(() => {
-    const first = items[0]?.reservation.startAt
-    return first ? new Date(first) : new Date()
-  }, [items])
+  const [defaultDate] = useState(() => new Date())
 
   const timeZone = useMemo(
     () =>

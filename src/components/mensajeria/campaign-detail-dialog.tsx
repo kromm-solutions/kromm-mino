@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react"
-import { CircleAlert, LoaderCircle, Mail, RefreshCw } from "lucide-react"
+import { CircleAlert, LoaderCircle, Mail } from "lucide-react"
 import { Badge } from "@/components/reui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -161,11 +161,26 @@ export function CampaignDetailDialog({
             </div>
           )}
           {error && (
-            <p role="alert" className="text-sm text-destructive">
-              {error}
-            </p>
+            <div
+              role="alert"
+              className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive"
+            >
+              <span className="flex items-start gap-2">
+                <CircleAlert aria-hidden="true" className="mt-0.5 size-4" />
+                {error}
+              </span>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => void refresh()}
+                disabled={loading}
+              >
+                Reintentar
+              </Button>
+            </div>
           )}
-          {loading ? (
+          {loading && recipients.length === 0 ? (
             <p
               role="status"
               className="flex items-center gap-2 text-sm text-muted-foreground"
@@ -239,15 +254,6 @@ export function CampaignDetailDialog({
           )}
         </div>
         <DialogFooter>
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() => void refresh()}
-            disabled={loading}
-          >
-            <RefreshCw aria-hidden="true" />
-            Actualizar
-          </Button>
           <Button
             type="button"
             variant="ghost"
