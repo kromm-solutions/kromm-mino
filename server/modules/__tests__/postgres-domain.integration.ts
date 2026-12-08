@@ -1,8 +1,22 @@
 import { eq, inArray } from "drizzle-orm"
 import { randomUUID } from "node:crypto"
+import { mkdtempSync, rmSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { closeDatabase, getDatabase } from "@server/db"
 import { condominiums, plans, user } from "@server/db/schema"
+import {
+  createFolder,
+  deleteFilePermanently,
+  downloadFile,
+  getFolderTree,
+  listCondominiumFiles,
+  saveFileVersion,
+  updateFileMetadata,
+  uploadFile,
+} from "@server/modules/archivos/service"
+import { LocalDiskStorageDriver } from "@server/modules/archivos/storage"
 import {
   createCondominiumForUser,
   listCondominiumsForUser,
@@ -75,6 +89,7 @@ describe("PostgreSQL domain integration", () => {
     expect(defaultPlan).toBeDefined()
     expect(defaultPlan?.isDefault).toBe(true)
     expect(defaultPlan?.maxSeats).toBe(5)
+    expect(defaultPlan?.maxStorageBytes).toBe(1_073_741_824)
   })
 
   it("enforces tenant isolation, duplicate units, seat counts, and request transitions", async () => {
@@ -157,5 +172,124 @@ describe("PostgreSQL domain integration", () => {
 
     const storedRequests = await listRequests(created.id, ownerId)
     expect(storedRequests?.at(0)?.status).toBe("resolved")
+  })
+
+  it("manages condominium folders, files, versions, trash, and quota enforcement", async () => {
+    const created = await createCondominiumForUser(ownerId, {
+      name: `Condominio Archivos ${randomUUID().slice(0, 8)}`,
+    })
+    createdCondominiumIds.push(created.id)
+
+    const storageDir = mkdtempSync(join(tmpdir(), "krommino-archivos-int-"))
+    const driver = new LocalDiskStorageDriver(storageDir)
+
+    try {
+      const outsiderList = await listCondominiumFiles(created.id, outsiderId, {
+        view: "folder",
+        parentId: null,
+      })
+      expect(outsiderList).toEqual({ kind: "not-found" })
+
+      const folderRes = await createFolder(created.id, ownerId, {
+        kind: "folder",
+        name: "Actas",
+        parentId: null,
+      })
+      expect(folderRes.kind).toBe("ok")
+      if (folderRes.kind !== "ok") return
+
+      const treeRes = await getFolderTree(created.id, ownerId)
+      expect(treeRes.kind).toBe("ok")
+      if (treeRes.kind === "ok") {
+        expect(treeRes.folders.some((f) => f.id === folderRes.item.id)).toBe(
+          true
+        )
+      }
+
+      const initialBytes = new TextEncoder().encode("# Acta 1\nContenido base.")
+      const uploadRes = await uploadFile(
+        created.id,
+        ownerId,
+        {
+          name: "acta-01.md",
+          mimeType: "text/markdown",
+          parentId: folderRes.item.id,
+          bytes: initialBytes,
+        },
+        driver
+      )
+      expect(uploadRes.kind).toBe("ok")
+      if (uploadRes.kind !== "ok") return
+
+      const favRes = await updateFileMetadata(
+        created.id,
+        ownerId,
+        uploadRes.item.id,
+        { action: "favorite", isFavorite: true }
+      )
+      expect(favRes.kind).toBe("ok")
+      if (favRes.kind === "ok") expect(favRes.item.isFavorite).toBe(true)
+
+      const updatedBytes = new TextEncoder().encode(
+        "# Acta 1\nVersión actualizada."
+      )
+      const versionRes = await saveFileVersion(
+        created.id,
+        ownerId,
+        uploadRes.item.id,
+        { bytes: updatedBytes, mimeType: "text/markdown" },
+        driver
+      )
+      expect(versionRes.kind).toBe("ok")
+
+      const downloaded = await downloadFile(
+        created.id,
+        ownerId,
+        uploadRes.item.id,
+        driver
+      )
+      expect(downloaded.kind).toBe("ok")
+      if (downloaded.kind === "ok") {
+        expect(new TextDecoder().decode(downloaded.bytes)).toContain(
+          "Versión actualizada."
+        )
+      }
+
+      // Enforce manual storage override below next upload size
+      await getDatabase()
+        .update(condominiums)
+        .set({ storageLimitOverrideBytes: updatedBytes.byteLength + 2 })
+        .where(eq(condominiums.id, created.id))
+
+      const overQuota = await uploadFile(
+        created.id,
+        ownerId,
+        {
+          name: "excede.txt",
+          parentId: null,
+          bytes: new TextEncoder().encode("12345"),
+        },
+        driver
+      )
+      expect(overQuota.kind).toBe("quota-exceeded")
+
+      const trashed = await updateFileMetadata(
+        created.id,
+        ownerId,
+        uploadRes.item.id,
+        { action: "trash", trashed: true }
+      )
+      expect(trashed.kind).toBe("ok")
+
+      const purged = await deleteFilePermanently(
+        created.id,
+        ownerId,
+        folderRes.item.id,
+        driver
+      )
+      expect(purged).toEqual({ kind: "ok" })
+    } finally {
+      rmSync(storageDir, { recursive: true, force: true })
+    }
   })
 })

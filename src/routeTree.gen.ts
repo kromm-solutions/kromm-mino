@@ -37,6 +37,7 @@ import { Route as ApiPlatformPlansRouteImport } from './routes/api/platform/plan
 import { Route as ApiCondominiumsCondominiumIdAnnouncementsRouteImport } from './routes/api/condominiums/$condominiumId/announcements'
 import { Route as ApiCondominiumsCondominiumIdChecklistsRouteImport } from './routes/api/condominiums/$condominiumId/checklists'
 import { Route as ApiCondominiumsCondominiumIdCommitteesRouteImport } from './routes/api/condominiums/$condominiumId/committees'
+import { Route as ApiCondominiumsCondominiumIdFilesRouteImport } from './routes/api/condominiums/$condominiumId/files'
 import { Route as ApiCondominiumsCondominiumIdInvitationsRouteImport } from './routes/api/condominiums/$condominiumId/invitations'
 import { Route as ApiCondominiumsCondominiumIdMailSettingsRouteImport } from './routes/api/condominiums/$condominiumId/mail-settings'
 import { Route as ApiCondominiumsCondominiumIdMailingListsRouteImport } from './routes/api/condominiums/$condominiumId/mailing-lists'
@@ -57,6 +58,9 @@ import { Route as ApiCondominiumsCondominiumIdAnnouncementsAnnouncementIdRouteIm
 import { Route as ApiCondominiumsCondominiumIdChecklistsChecklistIdRouteImport } from './routes/api/condominiums/$condominiumId/checklists/$checklistId'
 import { Route as ApiCondominiumsCondominiumIdChecklistsRunsRouteImport } from './routes/api/condominiums/$condominiumId/checklists/runs'
 import { Route as ApiCondominiumsCondominiumIdCommitteesCommitteeIdRouteImport } from './routes/api/condominiums/$condominiumId/committees/$committeeId'
+import { Route as ApiCondominiumsCondominiumIdFilesFileIdRouteImport } from './routes/api/condominiums/$condominiumId/files/$fileId'
+import { Route as ApiCondominiumsCondominiumIdFilesStorageRouteImport } from './routes/api/condominiums/$condominiumId/files/storage'
+import { Route as ApiCondominiumsCondominiumIdFilesTreeRouteImport } from './routes/api/condominiums/$condominiumId/files/tree'
 import { Route as ApiCondominiumsCondominiumIdFilialImportApplyRouteImport } from './routes/api/condominiums/$condominiumId/filial-import/apply'
 import { Route as ApiCondominiumsCondominiumIdFilialImportPreviewRouteImport } from './routes/api/condominiums/$condominiumId/filial-import/preview'
 import { Route as ApiCondominiumsCondominiumIdInvitationsInvitationIdRouteImport } from './routes/api/condominiums/$condominiumId/invitations/$invitationId'
@@ -75,6 +79,8 @@ import { Route as ApiCondominiumsCondominiumIdChecklistsChecklistIdActivateRoute
 import { Route as ApiCondominiumsCondominiumIdChecklistsChecklistIdRunsRouteImport } from './routes/api/condominiums/$condominiumId/checklists/$checklistId/runs'
 import { Route as ApiCondominiumsCondominiumIdChecklistsRunsRunIdRouteImport } from './routes/api/condominiums/$condominiumId/checklists/runs/$runId'
 import { Route as ApiCondominiumsCondominiumIdCommitteesCommitteeIdMembersRouteImport } from './routes/api/condominiums/$condominiumId/committees/$committeeId/members'
+import { Route as ApiCondominiumsCondominiumIdFilesFileIdDownloadRouteImport } from './routes/api/condominiums/$condominiumId/files/$fileId/download'
+import { Route as ApiCondominiumsCondominiumIdFilesFileIdVersionRouteImport } from './routes/api/condominiums/$condominiumId/files/$fileId/version'
 import { Route as ApiCondominiumsCondominiumIdInvitationsInvitationIdResendRouteImport } from './routes/api/condominiums/$condominiumId/invitations/$invitationId/resend'
 import { Route as ApiCondominiumsCondominiumIdMembersMembershipIdUnitsRouteImport } from './routes/api/condominiums/$condominiumId/members/$membershipId/units'
 import { Route as ApiCondominiumsCondominiumIdMessagesCampaignIdRetryRouteImport } from './routes/api/condominiums/$condominiumId/messages/$campaignId/retry'
@@ -231,6 +237,12 @@ const ApiCondominiumsCondominiumIdCommitteesRoute =
     path: '/committees',
     getParentRoute: () => ApiCondominiumsCondominiumIdRoute,
   } as any)
+const ApiCondominiumsCondominiumIdFilesRoute =
+  ApiCondominiumsCondominiumIdFilesRouteImport.update({
+    id: '/files',
+    path: '/files',
+    getParentRoute: () => ApiCondominiumsCondominiumIdRoute,
+  } as any)
 const ApiCondominiumsCondominiumIdInvitationsRoute =
   ApiCondominiumsCondominiumIdInvitationsRouteImport.update({
     id: '/invitations',
@@ -349,6 +361,24 @@ const ApiCondominiumsCondominiumIdCommitteesCommitteeIdRoute =
     path: '/$committeeId',
     getParentRoute: () => ApiCondominiumsCondominiumIdCommitteesRoute,
   } as any)
+const ApiCondominiumsCondominiumIdFilesFileIdRoute =
+  ApiCondominiumsCondominiumIdFilesFileIdRouteImport.update({
+    id: '/$fileId',
+    path: '/$fileId',
+    getParentRoute: () => ApiCondominiumsCondominiumIdFilesRoute,
+  } as any)
+const ApiCondominiumsCondominiumIdFilesStorageRoute =
+  ApiCondominiumsCondominiumIdFilesStorageRouteImport.update({
+    id: '/storage',
+    path: '/storage',
+    getParentRoute: () => ApiCondominiumsCondominiumIdFilesRoute,
+  } as any)
+const ApiCondominiumsCondominiumIdFilesTreeRoute =
+  ApiCondominiumsCondominiumIdFilesTreeRouteImport.update({
+    id: '/tree',
+    path: '/tree',
+    getParentRoute: () => ApiCondominiumsCondominiumIdFilesRoute,
+  } as any)
 const ApiCondominiumsCondominiumIdFilialImportApplyRoute =
   ApiCondominiumsCondominiumIdFilialImportApplyRouteImport.update({
     id: '/filial-import/apply',
@@ -459,6 +489,18 @@ const ApiCondominiumsCondominiumIdCommitteesCommitteeIdMembersRoute =
     path: '/members',
     getParentRoute: () =>
       ApiCondominiumsCondominiumIdCommitteesCommitteeIdRoute,
+  } as any)
+const ApiCondominiumsCondominiumIdFilesFileIdDownloadRoute =
+  ApiCondominiumsCondominiumIdFilesFileIdDownloadRouteImport.update({
+    id: '/download',
+    path: '/download',
+    getParentRoute: () => ApiCondominiumsCondominiumIdFilesFileIdRoute,
+  } as any)
+const ApiCondominiumsCondominiumIdFilesFileIdVersionRoute =
+  ApiCondominiumsCondominiumIdFilesFileIdVersionRouteImport.update({
+    id: '/version',
+    path: '/version',
+    getParentRoute: () => ApiCondominiumsCondominiumIdFilesFileIdRoute,
   } as any)
 const ApiCondominiumsCondominiumIdInvitationsInvitationIdResendRoute =
   ApiCondominiumsCondominiumIdInvitationsInvitationIdResendRouteImport.update({
@@ -573,6 +615,7 @@ export interface FileRoutesByFullPath {
   '/api/condominiums/$condominiumId/announcements': typeof ApiCondominiumsCondominiumIdAnnouncementsRouteWithChildren
   '/api/condominiums/$condominiumId/checklists': typeof ApiCondominiumsCondominiumIdChecklistsRouteWithChildren
   '/api/condominiums/$condominiumId/committees': typeof ApiCondominiumsCondominiumIdCommitteesRouteWithChildren
+  '/api/condominiums/$condominiumId/files': typeof ApiCondominiumsCondominiumIdFilesRouteWithChildren
   '/api/condominiums/$condominiumId/invitations': typeof ApiCondominiumsCondominiumIdInvitationsRouteWithChildren
   '/api/condominiums/$condominiumId/mail-settings': typeof ApiCondominiumsCondominiumIdMailSettingsRoute
   '/api/condominiums/$condominiumId/mailing-lists': typeof ApiCondominiumsCondominiumIdMailingListsRoute
@@ -593,6 +636,9 @@ export interface FileRoutesByFullPath {
   '/api/condominiums/$condominiumId/checklists/$checklistId': typeof ApiCondominiumsCondominiumIdChecklistsChecklistIdRouteWithChildren
   '/api/condominiums/$condominiumId/checklists/runs': typeof ApiCondominiumsCondominiumIdChecklistsRunsRouteWithChildren
   '/api/condominiums/$condominiumId/committees/$committeeId': typeof ApiCondominiumsCondominiumIdCommitteesCommitteeIdRouteWithChildren
+  '/api/condominiums/$condominiumId/files/$fileId': typeof ApiCondominiumsCondominiumIdFilesFileIdRouteWithChildren
+  '/api/condominiums/$condominiumId/files/storage': typeof ApiCondominiumsCondominiumIdFilesStorageRoute
+  '/api/condominiums/$condominiumId/files/tree': typeof ApiCondominiumsCondominiumIdFilesTreeRoute
   '/api/condominiums/$condominiumId/filial-import/apply': typeof ApiCondominiumsCondominiumIdFilialImportApplyRoute
   '/api/condominiums/$condominiumId/filial-import/preview': typeof ApiCondominiumsCondominiumIdFilialImportPreviewRoute
   '/api/condominiums/$condominiumId/invitations/$invitationId': typeof ApiCondominiumsCondominiumIdInvitationsInvitationIdRouteWithChildren
@@ -611,6 +657,8 @@ export interface FileRoutesByFullPath {
   '/api/condominiums/$condominiumId/checklists/$checklistId/runs': typeof ApiCondominiumsCondominiumIdChecklistsChecklistIdRunsRoute
   '/api/condominiums/$condominiumId/checklists/runs/$runId': typeof ApiCondominiumsCondominiumIdChecklistsRunsRunIdRouteWithChildren
   '/api/condominiums/$condominiumId/committees/$committeeId/members': typeof ApiCondominiumsCondominiumIdCommitteesCommitteeIdMembersRoute
+  '/api/condominiums/$condominiumId/files/$fileId/download': typeof ApiCondominiumsCondominiumIdFilesFileIdDownloadRoute
+  '/api/condominiums/$condominiumId/files/$fileId/version': typeof ApiCondominiumsCondominiumIdFilesFileIdVersionRoute
   '/api/condominiums/$condominiumId/invitations/$invitationId/resend': typeof ApiCondominiumsCondominiumIdInvitationsInvitationIdResendRoute
   '/api/condominiums/$condominiumId/members/$membershipId/units': typeof ApiCondominiumsCondominiumIdMembersMembershipIdUnitsRoute
   '/api/condominiums/$condominiumId/messages/$campaignId/retry': typeof ApiCondominiumsCondominiumIdMessagesCampaignIdRetryRoute
@@ -652,6 +700,7 @@ export interface FileRoutesByTo {
   '/api/condominiums/$condominiumId/announcements': typeof ApiCondominiumsCondominiumIdAnnouncementsRouteWithChildren
   '/api/condominiums/$condominiumId/checklists': typeof ApiCondominiumsCondominiumIdChecklistsRouteWithChildren
   '/api/condominiums/$condominiumId/committees': typeof ApiCondominiumsCondominiumIdCommitteesRouteWithChildren
+  '/api/condominiums/$condominiumId/files': typeof ApiCondominiumsCondominiumIdFilesRouteWithChildren
   '/api/condominiums/$condominiumId/invitations': typeof ApiCondominiumsCondominiumIdInvitationsRouteWithChildren
   '/api/condominiums/$condominiumId/mail-settings': typeof ApiCondominiumsCondominiumIdMailSettingsRoute
   '/api/condominiums/$condominiumId/mailing-lists': typeof ApiCondominiumsCondominiumIdMailingListsRoute
@@ -672,6 +721,9 @@ export interface FileRoutesByTo {
   '/api/condominiums/$condominiumId/checklists/$checklistId': typeof ApiCondominiumsCondominiumIdChecklistsChecklistIdRouteWithChildren
   '/api/condominiums/$condominiumId/checklists/runs': typeof ApiCondominiumsCondominiumIdChecklistsRunsRouteWithChildren
   '/api/condominiums/$condominiumId/committees/$committeeId': typeof ApiCondominiumsCondominiumIdCommitteesCommitteeIdRouteWithChildren
+  '/api/condominiums/$condominiumId/files/$fileId': typeof ApiCondominiumsCondominiumIdFilesFileIdRouteWithChildren
+  '/api/condominiums/$condominiumId/files/storage': typeof ApiCondominiumsCondominiumIdFilesStorageRoute
+  '/api/condominiums/$condominiumId/files/tree': typeof ApiCondominiumsCondominiumIdFilesTreeRoute
   '/api/condominiums/$condominiumId/filial-import/apply': typeof ApiCondominiumsCondominiumIdFilialImportApplyRoute
   '/api/condominiums/$condominiumId/filial-import/preview': typeof ApiCondominiumsCondominiumIdFilialImportPreviewRoute
   '/api/condominiums/$condominiumId/invitations/$invitationId': typeof ApiCondominiumsCondominiumIdInvitationsInvitationIdRouteWithChildren
@@ -690,6 +742,8 @@ export interface FileRoutesByTo {
   '/api/condominiums/$condominiumId/checklists/$checklistId/runs': typeof ApiCondominiumsCondominiumIdChecklistsChecklistIdRunsRoute
   '/api/condominiums/$condominiumId/checklists/runs/$runId': typeof ApiCondominiumsCondominiumIdChecklistsRunsRunIdRouteWithChildren
   '/api/condominiums/$condominiumId/committees/$committeeId/members': typeof ApiCondominiumsCondominiumIdCommitteesCommitteeIdMembersRoute
+  '/api/condominiums/$condominiumId/files/$fileId/download': typeof ApiCondominiumsCondominiumIdFilesFileIdDownloadRoute
+  '/api/condominiums/$condominiumId/files/$fileId/version': typeof ApiCondominiumsCondominiumIdFilesFileIdVersionRoute
   '/api/condominiums/$condominiumId/invitations/$invitationId/resend': typeof ApiCondominiumsCondominiumIdInvitationsInvitationIdResendRoute
   '/api/condominiums/$condominiumId/members/$membershipId/units': typeof ApiCondominiumsCondominiumIdMembersMembershipIdUnitsRoute
   '/api/condominiums/$condominiumId/messages/$campaignId/retry': typeof ApiCondominiumsCondominiumIdMessagesCampaignIdRetryRoute
@@ -733,6 +787,7 @@ export interface FileRoutesById {
   '/api/condominiums/$condominiumId/announcements': typeof ApiCondominiumsCondominiumIdAnnouncementsRouteWithChildren
   '/api/condominiums/$condominiumId/checklists': typeof ApiCondominiumsCondominiumIdChecklistsRouteWithChildren
   '/api/condominiums/$condominiumId/committees': typeof ApiCondominiumsCondominiumIdCommitteesRouteWithChildren
+  '/api/condominiums/$condominiumId/files': typeof ApiCondominiumsCondominiumIdFilesRouteWithChildren
   '/api/condominiums/$condominiumId/invitations': typeof ApiCondominiumsCondominiumIdInvitationsRouteWithChildren
   '/api/condominiums/$condominiumId/mail-settings': typeof ApiCondominiumsCondominiumIdMailSettingsRoute
   '/api/condominiums/$condominiumId/mailing-lists': typeof ApiCondominiumsCondominiumIdMailingListsRoute
@@ -753,6 +808,9 @@ export interface FileRoutesById {
   '/api/condominiums/$condominiumId/checklists/$checklistId': typeof ApiCondominiumsCondominiumIdChecklistsChecklistIdRouteWithChildren
   '/api/condominiums/$condominiumId/checklists/runs': typeof ApiCondominiumsCondominiumIdChecklistsRunsRouteWithChildren
   '/api/condominiums/$condominiumId/committees/$committeeId': typeof ApiCondominiumsCondominiumIdCommitteesCommitteeIdRouteWithChildren
+  '/api/condominiums/$condominiumId/files/$fileId': typeof ApiCondominiumsCondominiumIdFilesFileIdRouteWithChildren
+  '/api/condominiums/$condominiumId/files/storage': typeof ApiCondominiumsCondominiumIdFilesStorageRoute
+  '/api/condominiums/$condominiumId/files/tree': typeof ApiCondominiumsCondominiumIdFilesTreeRoute
   '/api/condominiums/$condominiumId/filial-import/apply': typeof ApiCondominiumsCondominiumIdFilialImportApplyRoute
   '/api/condominiums/$condominiumId/filial-import/preview': typeof ApiCondominiumsCondominiumIdFilialImportPreviewRoute
   '/api/condominiums/$condominiumId/invitations/$invitationId': typeof ApiCondominiumsCondominiumIdInvitationsInvitationIdRouteWithChildren
@@ -771,6 +829,8 @@ export interface FileRoutesById {
   '/api/condominiums/$condominiumId/checklists/$checklistId/runs': typeof ApiCondominiumsCondominiumIdChecklistsChecklistIdRunsRoute
   '/api/condominiums/$condominiumId/checklists/runs/$runId': typeof ApiCondominiumsCondominiumIdChecklistsRunsRunIdRouteWithChildren
   '/api/condominiums/$condominiumId/committees/$committeeId/members': typeof ApiCondominiumsCondominiumIdCommitteesCommitteeIdMembersRoute
+  '/api/condominiums/$condominiumId/files/$fileId/download': typeof ApiCondominiumsCondominiumIdFilesFileIdDownloadRoute
+  '/api/condominiums/$condominiumId/files/$fileId/version': typeof ApiCondominiumsCondominiumIdFilesFileIdVersionRoute
   '/api/condominiums/$condominiumId/invitations/$invitationId/resend': typeof ApiCondominiumsCondominiumIdInvitationsInvitationIdResendRoute
   '/api/condominiums/$condominiumId/members/$membershipId/units': typeof ApiCondominiumsCondominiumIdMembersMembershipIdUnitsRoute
   '/api/condominiums/$condominiumId/messages/$campaignId/retry': typeof ApiCondominiumsCondominiumIdMessagesCampaignIdRetryRoute
@@ -814,6 +874,7 @@ export interface FileRouteTypes {
     | '/api/condominiums/$condominiumId/announcements'
     | '/api/condominiums/$condominiumId/checklists'
     | '/api/condominiums/$condominiumId/committees'
+    | '/api/condominiums/$condominiumId/files'
     | '/api/condominiums/$condominiumId/invitations'
     | '/api/condominiums/$condominiumId/mail-settings'
     | '/api/condominiums/$condominiumId/mailing-lists'
@@ -834,6 +895,9 @@ export interface FileRouteTypes {
     | '/api/condominiums/$condominiumId/checklists/$checklistId'
     | '/api/condominiums/$condominiumId/checklists/runs'
     | '/api/condominiums/$condominiumId/committees/$committeeId'
+    | '/api/condominiums/$condominiumId/files/$fileId'
+    | '/api/condominiums/$condominiumId/files/storage'
+    | '/api/condominiums/$condominiumId/files/tree'
     | '/api/condominiums/$condominiumId/filial-import/apply'
     | '/api/condominiums/$condominiumId/filial-import/preview'
     | '/api/condominiums/$condominiumId/invitations/$invitationId'
@@ -852,6 +916,8 @@ export interface FileRouteTypes {
     | '/api/condominiums/$condominiumId/checklists/$checklistId/runs'
     | '/api/condominiums/$condominiumId/checklists/runs/$runId'
     | '/api/condominiums/$condominiumId/committees/$committeeId/members'
+    | '/api/condominiums/$condominiumId/files/$fileId/download'
+    | '/api/condominiums/$condominiumId/files/$fileId/version'
     | '/api/condominiums/$condominiumId/invitations/$invitationId/resend'
     | '/api/condominiums/$condominiumId/members/$membershipId/units'
     | '/api/condominiums/$condominiumId/messages/$campaignId/retry'
@@ -893,6 +959,7 @@ export interface FileRouteTypes {
     | '/api/condominiums/$condominiumId/announcements'
     | '/api/condominiums/$condominiumId/checklists'
     | '/api/condominiums/$condominiumId/committees'
+    | '/api/condominiums/$condominiumId/files'
     | '/api/condominiums/$condominiumId/invitations'
     | '/api/condominiums/$condominiumId/mail-settings'
     | '/api/condominiums/$condominiumId/mailing-lists'
@@ -913,6 +980,9 @@ export interface FileRouteTypes {
     | '/api/condominiums/$condominiumId/checklists/$checklistId'
     | '/api/condominiums/$condominiumId/checklists/runs'
     | '/api/condominiums/$condominiumId/committees/$committeeId'
+    | '/api/condominiums/$condominiumId/files/$fileId'
+    | '/api/condominiums/$condominiumId/files/storage'
+    | '/api/condominiums/$condominiumId/files/tree'
     | '/api/condominiums/$condominiumId/filial-import/apply'
     | '/api/condominiums/$condominiumId/filial-import/preview'
     | '/api/condominiums/$condominiumId/invitations/$invitationId'
@@ -931,6 +1001,8 @@ export interface FileRouteTypes {
     | '/api/condominiums/$condominiumId/checklists/$checklistId/runs'
     | '/api/condominiums/$condominiumId/checklists/runs/$runId'
     | '/api/condominiums/$condominiumId/committees/$committeeId/members'
+    | '/api/condominiums/$condominiumId/files/$fileId/download'
+    | '/api/condominiums/$condominiumId/files/$fileId/version'
     | '/api/condominiums/$condominiumId/invitations/$invitationId/resend'
     | '/api/condominiums/$condominiumId/members/$membershipId/units'
     | '/api/condominiums/$condominiumId/messages/$campaignId/retry'
@@ -973,6 +1045,7 @@ export interface FileRouteTypes {
     | '/api/condominiums/$condominiumId/announcements'
     | '/api/condominiums/$condominiumId/checklists'
     | '/api/condominiums/$condominiumId/committees'
+    | '/api/condominiums/$condominiumId/files'
     | '/api/condominiums/$condominiumId/invitations'
     | '/api/condominiums/$condominiumId/mail-settings'
     | '/api/condominiums/$condominiumId/mailing-lists'
@@ -993,6 +1066,9 @@ export interface FileRouteTypes {
     | '/api/condominiums/$condominiumId/checklists/$checklistId'
     | '/api/condominiums/$condominiumId/checklists/runs'
     | '/api/condominiums/$condominiumId/committees/$committeeId'
+    | '/api/condominiums/$condominiumId/files/$fileId'
+    | '/api/condominiums/$condominiumId/files/storage'
+    | '/api/condominiums/$condominiumId/files/tree'
     | '/api/condominiums/$condominiumId/filial-import/apply'
     | '/api/condominiums/$condominiumId/filial-import/preview'
     | '/api/condominiums/$condominiumId/invitations/$invitationId'
@@ -1011,6 +1087,8 @@ export interface FileRouteTypes {
     | '/api/condominiums/$condominiumId/checklists/$checklistId/runs'
     | '/api/condominiums/$condominiumId/checklists/runs/$runId'
     | '/api/condominiums/$condominiumId/committees/$committeeId/members'
+    | '/api/condominiums/$condominiumId/files/$fileId/download'
+    | '/api/condominiums/$condominiumId/files/$fileId/version'
     | '/api/condominiums/$condominiumId/invitations/$invitationId/resend'
     | '/api/condominiums/$condominiumId/members/$membershipId/units'
     | '/api/condominiums/$condominiumId/messages/$campaignId/retry'
@@ -1240,6 +1318,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCondominiumsCondominiumIdCommitteesRouteImport
       parentRoute: typeof ApiCondominiumsCondominiumIdRoute
     }
+    '/api/condominiums/$condominiumId/files': {
+      id: '/api/condominiums/$condominiumId/files'
+      path: '/files'
+      fullPath: '/api/condominiums/$condominiumId/files'
+      preLoaderRoute: typeof ApiCondominiumsCondominiumIdFilesRouteImport
+      parentRoute: typeof ApiCondominiumsCondominiumIdRoute
+    }
     '/api/condominiums/$condominiumId/invitations': {
       id: '/api/condominiums/$condominiumId/invitations'
       path: '/invitations'
@@ -1380,6 +1465,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCondominiumsCondominiumIdCommitteesCommitteeIdRouteImport
       parentRoute: typeof ApiCondominiumsCondominiumIdCommitteesRoute
     }
+    '/api/condominiums/$condominiumId/files/$fileId': {
+      id: '/api/condominiums/$condominiumId/files/$fileId'
+      path: '/$fileId'
+      fullPath: '/api/condominiums/$condominiumId/files/$fileId'
+      preLoaderRoute: typeof ApiCondominiumsCondominiumIdFilesFileIdRouteImport
+      parentRoute: typeof ApiCondominiumsCondominiumIdFilesRoute
+    }
+    '/api/condominiums/$condominiumId/files/storage': {
+      id: '/api/condominiums/$condominiumId/files/storage'
+      path: '/storage'
+      fullPath: '/api/condominiums/$condominiumId/files/storage'
+      preLoaderRoute: typeof ApiCondominiumsCondominiumIdFilesStorageRouteImport
+      parentRoute: typeof ApiCondominiumsCondominiumIdFilesRoute
+    }
+    '/api/condominiums/$condominiumId/files/tree': {
+      id: '/api/condominiums/$condominiumId/files/tree'
+      path: '/tree'
+      fullPath: '/api/condominiums/$condominiumId/files/tree'
+      preLoaderRoute: typeof ApiCondominiumsCondominiumIdFilesTreeRouteImport
+      parentRoute: typeof ApiCondominiumsCondominiumIdFilesRoute
+    }
     '/api/condominiums/$condominiumId/filial-import/apply': {
       id: '/api/condominiums/$condominiumId/filial-import/apply'
       path: '/filial-import/apply'
@@ -1505,6 +1611,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/condominiums/$condominiumId/committees/$committeeId/members'
       preLoaderRoute: typeof ApiCondominiumsCondominiumIdCommitteesCommitteeIdMembersRouteImport
       parentRoute: typeof ApiCondominiumsCondominiumIdCommitteesCommitteeIdRoute
+    }
+    '/api/condominiums/$condominiumId/files/$fileId/download': {
+      id: '/api/condominiums/$condominiumId/files/$fileId/download'
+      path: '/download'
+      fullPath: '/api/condominiums/$condominiumId/files/$fileId/download'
+      preLoaderRoute: typeof ApiCondominiumsCondominiumIdFilesFileIdDownloadRouteImport
+      parentRoute: typeof ApiCondominiumsCondominiumIdFilesFileIdRoute
+    }
+    '/api/condominiums/$condominiumId/files/$fileId/version': {
+      id: '/api/condominiums/$condominiumId/files/$fileId/version'
+      path: '/version'
+      fullPath: '/api/condominiums/$condominiumId/files/$fileId/version'
+      preLoaderRoute: typeof ApiCondominiumsCondominiumIdFilesFileIdVersionRouteImport
+      parentRoute: typeof ApiCondominiumsCondominiumIdFilesFileIdRoute
     }
     '/api/condominiums/$condominiumId/invitations/$invitationId/resend': {
       id: '/api/condominiums/$condominiumId/invitations/$invitationId/resend'
@@ -1736,6 +1856,45 @@ const ApiCondominiumsCondominiumIdCommitteesRouteChildren: ApiCondominiumsCondom
 const ApiCondominiumsCondominiumIdCommitteesRouteWithChildren =
   ApiCondominiumsCondominiumIdCommitteesRoute._addFileChildren(
     ApiCondominiumsCondominiumIdCommitteesRouteChildren,
+  )
+
+interface ApiCondominiumsCondominiumIdFilesFileIdRouteChildren {
+  ApiCondominiumsCondominiumIdFilesFileIdDownloadRoute: typeof ApiCondominiumsCondominiumIdFilesFileIdDownloadRoute
+  ApiCondominiumsCondominiumIdFilesFileIdVersionRoute: typeof ApiCondominiumsCondominiumIdFilesFileIdVersionRoute
+}
+
+const ApiCondominiumsCondominiumIdFilesFileIdRouteChildren: ApiCondominiumsCondominiumIdFilesFileIdRouteChildren =
+  {
+    ApiCondominiumsCondominiumIdFilesFileIdDownloadRoute:
+      ApiCondominiumsCondominiumIdFilesFileIdDownloadRoute,
+    ApiCondominiumsCondominiumIdFilesFileIdVersionRoute:
+      ApiCondominiumsCondominiumIdFilesFileIdVersionRoute,
+  }
+
+const ApiCondominiumsCondominiumIdFilesFileIdRouteWithChildren =
+  ApiCondominiumsCondominiumIdFilesFileIdRoute._addFileChildren(
+    ApiCondominiumsCondominiumIdFilesFileIdRouteChildren,
+  )
+
+interface ApiCondominiumsCondominiumIdFilesRouteChildren {
+  ApiCondominiumsCondominiumIdFilesFileIdRoute: typeof ApiCondominiumsCondominiumIdFilesFileIdRouteWithChildren
+  ApiCondominiumsCondominiumIdFilesStorageRoute: typeof ApiCondominiumsCondominiumIdFilesStorageRoute
+  ApiCondominiumsCondominiumIdFilesTreeRoute: typeof ApiCondominiumsCondominiumIdFilesTreeRoute
+}
+
+const ApiCondominiumsCondominiumIdFilesRouteChildren: ApiCondominiumsCondominiumIdFilesRouteChildren =
+  {
+    ApiCondominiumsCondominiumIdFilesFileIdRoute:
+      ApiCondominiumsCondominiumIdFilesFileIdRouteWithChildren,
+    ApiCondominiumsCondominiumIdFilesStorageRoute:
+      ApiCondominiumsCondominiumIdFilesStorageRoute,
+    ApiCondominiumsCondominiumIdFilesTreeRoute:
+      ApiCondominiumsCondominiumIdFilesTreeRoute,
+  }
+
+const ApiCondominiumsCondominiumIdFilesRouteWithChildren =
+  ApiCondominiumsCondominiumIdFilesRoute._addFileChildren(
+    ApiCondominiumsCondominiumIdFilesRouteChildren,
   )
 
 interface ApiCondominiumsCondominiumIdInvitationsInvitationIdRouteChildren {
@@ -2036,6 +2195,7 @@ interface ApiCondominiumsCondominiumIdRouteChildren {
   ApiCondominiumsCondominiumIdAnnouncementsRoute: typeof ApiCondominiumsCondominiumIdAnnouncementsRouteWithChildren
   ApiCondominiumsCondominiumIdChecklistsRoute: typeof ApiCondominiumsCondominiumIdChecklistsRouteWithChildren
   ApiCondominiumsCondominiumIdCommitteesRoute: typeof ApiCondominiumsCondominiumIdCommitteesRouteWithChildren
+  ApiCondominiumsCondominiumIdFilesRoute: typeof ApiCondominiumsCondominiumIdFilesRouteWithChildren
   ApiCondominiumsCondominiumIdInvitationsRoute: typeof ApiCondominiumsCondominiumIdInvitationsRouteWithChildren
   ApiCondominiumsCondominiumIdMailSettingsRoute: typeof ApiCondominiumsCondominiumIdMailSettingsRoute
   ApiCondominiumsCondominiumIdMailingListsRoute: typeof ApiCondominiumsCondominiumIdMailingListsRoute
@@ -2062,6 +2222,8 @@ const ApiCondominiumsCondominiumIdRouteChildren: ApiCondominiumsCondominiumIdRou
       ApiCondominiumsCondominiumIdChecklistsRouteWithChildren,
     ApiCondominiumsCondominiumIdCommitteesRoute:
       ApiCondominiumsCondominiumIdCommitteesRouteWithChildren,
+    ApiCondominiumsCondominiumIdFilesRoute:
+      ApiCondominiumsCondominiumIdFilesRouteWithChildren,
     ApiCondominiumsCondominiumIdInvitationsRoute:
       ApiCondominiumsCondominiumIdInvitationsRouteWithChildren,
     ApiCondominiumsCondominiumIdMailSettingsRoute:
