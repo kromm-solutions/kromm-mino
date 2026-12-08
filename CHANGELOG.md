@@ -17,7 +17,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ### Security
 
-- Overrides acotados en `pnpm-workspace.yaml` para eliminar vulnerabilidades moderadas transitivas en `exceljs` (`uuid >=11.1.1`, `glob >=14.0.7`), verificados con `pnpm audit --prod --audit-level=moderate` (0 hallazgos).
+- Overrides acotados en `pnpm-workspace.yaml` para eliminar vulnerabilidades transitivas en `exceljs` (`uuid >=11.1.1`, `glob >=14.0.7`, `unzipper >=0.12.4` / `GHSA-2756-j7rr-9464`), verificados con `pnpm audit --prod --audit-level=moderate` (0 hallazgos).
 - Tests estáticos automatizados que garantizan sesión obligatoria, validación UUID por condominio y aislamiento del monolito `server/`.
 
 ### Fixed

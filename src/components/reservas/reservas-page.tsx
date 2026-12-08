@@ -184,7 +184,7 @@ export function ReservasPage() {
             ]}
           />
 
-          <Frame spacing="sm">
+          <Frame spacing="sm" stacked>
             <FramePanel className="flex flex-col gap-3 p-3 sm:px-4 lg:flex-row lg:items-center lg:justify-between">
               <div className="min-w-0 flex-1">
                 <ReservationsToolbar
