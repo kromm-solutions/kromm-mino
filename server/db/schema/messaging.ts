@@ -1,4 +1,4 @@
-import { eq, isNotNull, relations } from "drizzle-orm"
+import { isNotNull, relations, sql } from "drizzle-orm"
 import {
   type AnyPgColumn,
   boolean,
@@ -141,7 +141,7 @@ export const mailingListVersions = pgTable(
     ),
     uniqueIndex("mailing_list_current_key_unique_idx")
       .on(table.condominiumId, table.listKey)
-      .where(eq(table.isCurrent, true)),
+      .where(sql`${table.isCurrent} = true`),
     index("mailing_list_current_lookup_idx").on(
       table.condominiumId,
       table.isCurrent,
@@ -205,7 +205,7 @@ export const messageTemplateVersions = pgTable(
     ),
     uniqueIndex("message_template_current_key_unique_idx")
       .on(table.condominiumId, table.templateKey)
-      .where(eq(table.isCurrent, true)),
+      .where(sql`${table.isCurrent} = true`),
     index("message_template_current_lookup_idx").on(
       table.condominiumId,
       table.isCurrent,

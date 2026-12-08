@@ -1,6 +1,7 @@
 import { createHash, createHmac, timingSafeEqual } from "node:crypto"
 import { env } from "node:process"
 import { and, eq } from "drizzle-orm"
+import { z } from "zod"
 import { getDatabase } from "@server/db"
 import { condominiumUnits } from "@server/db/schema/units"
 import { getCondominiumMembership } from "@server/modules/condominiums/access"
@@ -34,23 +35,27 @@ type ImportIssue = {
   message: string
 }
 
-type ImportToken = {
-  version: 1
-  condominiumId: string
-  expiresAt: number
-  snapshotHash: string
-  rowCount: number
-  unchangedRows: number
-  changes: Array<{
-    rowNumber: number
-    unitId: string
-    code: string
-    area: string
-    coefficient: string
-  }>
-  totalCoefficient: string
-  totalReady: boolean
-}
+const importTokenSchema = z.strictObject({
+  version: z.literal(1),
+  condominiumId: importedCondominiumIdSchema,
+  expiresAt: z.number().int().positive(),
+  snapshotHash: z.string().min(1),
+  rowCount: z.number().int().nonnegative(),
+  unchangedRows: z.number().int().nonnegative(),
+  changes: z.array(
+    z.strictObject({
+      rowNumber: z.number().int().positive(),
+      unitId: z.uuid(),
+      code: importedFilialCodeSchema,
+      area: importedDecimalCellSchema,
+      coefficient: importedDecimalCellSchema,
+    })
+  ),
+  totalCoefficient: importedDecimalCellSchema,
+  totalReady: z.boolean(),
+})
+
+type ImportToken = z.infer<typeof importTokenSchema>
 
 export async function previewFilialImport(
   condominiumId: string,
@@ -473,18 +478,10 @@ function verifyImportToken(token: string): ImportToken | null {
   if (actual.length !== expected.length || !timingSafeEqual(actual, expected))
     return null
   try {
-    const payload = JSON.parse(
-      Buffer.from(encoded, "base64url").toString("utf8")
-    ) as ImportToken
-    if (
-      payload.version !== 1 ||
-      typeof payload.condominiumId !== "string" ||
-      typeof payload.expiresAt !== "number" ||
-      typeof payload.snapshotHash !== "string" ||
-      !Array.isArray(payload.changes)
+    const parsed = importTokenSchema.safeParse(
+      JSON.parse(Buffer.from(encoded, "base64url").toString("utf8"))
     )
-      return null
-    return payload
+    return parsed.success ? parsed.data : null
   } catch {
     return null
   }

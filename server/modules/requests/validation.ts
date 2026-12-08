@@ -24,22 +24,19 @@ export const updateRequestCategorySchema = z
     message: "Provide at least one category change.",
   })
 
-export const updateRequestSchema = z.object({
-  status: z.enum(["new", "in_progress", "resolved", "closed"]).optional(),
-  assigneeEmail: z.email().trim().toLowerCase().nullable().optional(),
-  note: z.string().trim().min(2).max(1000).optional(),
-})
-
-export const createRequestCommentSchema = z
+export const updateRequestSchema = z
   .object({
-    message: z.string().trim().min(1).max(2000),
+    status: z.enum(["new", "in_progress", "resolved", "closed"]).optional(),
+    assigneeEmail: z.email().trim().toLowerCase().nullable().optional(),
+    note: z.string().trim().min(2).max(1000).optional(),
   })
-  .refine(
-    (input) => input.status !== undefined || input.assigneeEmail !== undefined,
-    {
-      message: "Provide a status or assignee change.",
-    }
-  )
+  .refine((input) => Object.keys(input).length > 0, {
+    message: "Provide at least one request change.",
+  })
+
+export const createRequestCommentSchema = z.object({
+  message: z.string().trim().min(1).max(2000),
+})
 
 export type CreateRequestInput = z.infer<typeof createRequestSchema>
 export type CreateRequestCategoryInput = z.infer<

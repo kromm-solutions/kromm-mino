@@ -363,7 +363,12 @@ CROSS JOIN (VALUES
 	('Áreas comunes', 'administration'),
 	('Otros', 'all')
 ) AS defaults("name", "group")
-ON CONFLICT ("condominium_id", "name") DO NOTHING;--> statement-breakpoint
+WHERE NOT EXISTS (
+	SELECT 1
+	FROM "request_category" AS existing
+	WHERE existing."condominium_id" = co."id"
+		AND existing."name" = defaults."name"
+);--> statement-breakpoint
 ALTER TABLE "request" ALTER COLUMN "category_id" SET NOT NULL;--> statement-breakpoint
 ALTER TABLE "announcement" ADD CONSTRAINT "announcement_condominium_id_condominium_id_fk" FOREIGN KEY ("condominium_id") REFERENCES "public"."condominium"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "announcement" ADD CONSTRAINT "announcement_author_user_id_user_id_fk" FOREIGN KEY ("author_user_id") REFERENCES "public"."user"("id") ON DELETE restrict ON UPDATE no action;--> statement-breakpoint
@@ -459,7 +464,7 @@ CREATE UNIQUE INDEX "condominium_mail_settings_condominium_unique_idx" ON "condo
 CREATE INDEX "mailing_list_member_version_idx" ON "mailing_list_member" USING btree ("list_version_id");--> statement-breakpoint
 CREATE INDEX "mailing_list_member_membership_idx" ON "mailing_list_member" USING btree ("condominium_membership_id");--> statement-breakpoint
 CREATE UNIQUE INDEX "mailing_list_version_key_unique_idx" ON "mailing_list_version" USING btree ("condominium_id","list_key","version");--> statement-breakpoint
-CREATE UNIQUE INDEX "mailing_list_current_key_unique_idx" ON "mailing_list_version" USING btree ("condominium_id","list_key") WHERE "mailing_list_version"."is_current" = $1;--> statement-breakpoint
+CREATE UNIQUE INDEX "mailing_list_current_key_unique_idx" ON "mailing_list_version" USING btree ("condominium_id","list_key") WHERE "mailing_list_version"."is_current" = true;--> statement-breakpoint
 CREATE INDEX "mailing_list_current_lookup_idx" ON "mailing_list_version" USING btree ("condominium_id","is_current","status");--> statement-breakpoint
 CREATE UNIQUE INDEX "message_campaign_idempotency_unique_idx" ON "message_campaign" USING btree ("condominium_id","idempotency_key");--> statement-breakpoint
 CREATE UNIQUE INDEX "message_campaign_preview_unique_idx" ON "message_campaign" USING btree ("preview_id");--> statement-breakpoint
@@ -471,7 +476,7 @@ CREATE INDEX "message_recipient_retry_parent_idx" ON "message_recipient" USING b
 CREATE UNIQUE INDEX "message_recipient_retry_once_unique_idx" ON "message_recipient" USING btree ("retry_of_recipient_id") WHERE "message_recipient"."retry_of_recipient_id" is not null;--> statement-breakpoint
 CREATE INDEX "message_recipient_campaign_status_idx" ON "message_recipient" USING btree ("campaign_id","status");--> statement-breakpoint
 CREATE UNIQUE INDEX "message_template_version_key_unique_idx" ON "message_template_version" USING btree ("condominium_id","template_key","version");--> statement-breakpoint
-CREATE UNIQUE INDEX "message_template_current_key_unique_idx" ON "message_template_version" USING btree ("condominium_id","template_key") WHERE "message_template_version"."is_current" = $1;--> statement-breakpoint
+CREATE UNIQUE INDEX "message_template_current_key_unique_idx" ON "message_template_version" USING btree ("condominium_id","template_key") WHERE "message_template_version"."is_current" = true;--> statement-breakpoint
 CREATE INDEX "message_template_current_lookup_idx" ON "message_template_version" USING btree ("condominium_id","is_current","status");--> statement-breakpoint
 ALTER TABLE "condominium_membership" ADD CONSTRAINT "condominium_membership_revoked_by_user_id_user_id_fk" FOREIGN KEY ("revoked_by_user_id") REFERENCES "public"."user"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "request" ADD CONSTRAINT "request_assignee_membership_id_condominium_membership_id_fk" FOREIGN KEY ("assignee_membership_id") REFERENCES "public"."condominium_membership"("id") ON DELETE set null ON UPDATE no action;--> statement-breakpoint

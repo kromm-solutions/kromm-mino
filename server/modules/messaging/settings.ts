@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm"
 import { getDatabase } from "@server/db"
 import { condominiumMailSettings } from "@server/db/schema/messaging"
 import { getMessagingAccess } from "./access"
-import { unconfiguredMailProvider } from "./provider"
+import { createMailProviderAdapter } from "./provider"
 import type { CreateMailSettingsInput } from "./validation"
 
 function publicSettings(
@@ -21,11 +21,12 @@ export async function getMailSettings(condominiumId: string, userId: string) {
   const access = await getMessagingAccess(condominiumId, userId)
   if (access.kind !== "ok") return access
 
-  const [settings] = await getDatabase()
+  const settings = await getDatabase()
     .select()
     .from(condominiumMailSettings)
     .where(eq(condominiumMailSettings.condominiumId, condominiumId))
     .limit(1)
+    .then((rows) => rows.at(0))
 
   return {
     kind: "ok" as const,
@@ -41,11 +42,12 @@ export async function saveMailSettings(
   const access = await getMessagingAccess(condominiumId, userId)
   if (access.kind !== "ok") return access
 
-  const [current] = await getDatabase()
+  const current = await getDatabase()
     .select()
     .from(condominiumMailSettings)
     .where(eq(condominiumMailSettings.condominiumId, condominiumId))
     .limit(1)
+    .then((rows) => rows.at(0))
 
   const values = {
     condominiumId,
@@ -98,26 +100,27 @@ export async function checkMailSettingsConnection(
   const access = await getMessagingAccess(condominiumId, userId)
   if (access.kind !== "ok") return access
 
-  const [settings] = await getDatabase()
+  const settings = await getDatabase()
     .select()
     .from(condominiumMailSettings)
     .where(eq(condominiumMailSettings.condominiumId, condominiumId))
     .limit(1)
+    .then((rows) => rows.at(0))
 
-  const result = await unconfiguredMailProvider.checkConnection(
-    settings
-      ? {
-          provider: settings.provider,
-          fromName: settings.fromName,
-          fromEmail: settings.fromEmail,
-          host: settings.host,
-          port: settings.port,
-          encryption: settings.encryption,
-          username: settings.username,
-          credentialReference: settings.credentialReference,
-        }
-      : null
-  )
+  const configuration = settings
+    ? {
+        provider: settings.provider,
+        fromName: settings.fromName,
+        fromEmail: settings.fromEmail,
+        host: settings.host,
+        port: settings.port,
+        encryption: settings.encryption,
+        username: settings.username,
+        credentialReference: settings.credentialReference,
+      }
+    : null
+  const provider = createMailProviderAdapter(configuration)
+  const result = await provider.checkConnection(configuration)
 
   return {
     kind: "ok" as const,

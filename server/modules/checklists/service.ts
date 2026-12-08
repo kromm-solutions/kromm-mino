@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, isNull, sql } from "drizzle-orm"
+import { and, asc, desc, eq, inArray, isNull, sql } from "drizzle-orm"
 import { getDatabase } from "@server/db"
 import { getCondominiumMembership } from "@server/modules/condominiums/access"
 import {
@@ -70,6 +70,53 @@ async function activeMembership(condominiumId: string, userId: string) {
   return getCondominiumMembership(condominiumId, userId)
 }
 
+type ChecklistVersionWithTasks = typeof checklistVersions.$inferSelect & {
+  tasks: (typeof checklistVersionTasks.$inferSelect)[]
+}
+
+async function versionsWithTasks(
+  checklistIds: string[],
+  includeDrafts: boolean
+) {
+  const grouped = new Map<string, ChecklistVersionWithTasks[]>()
+  if (checklistIds.length === 0) return grouped
+
+  const versions = await getDatabase()
+    .select()
+    .from(checklistVersions)
+    .where(inArray(checklistVersions.checklistId, checklistIds))
+    .orderBy(desc(checklistVersions.version))
+  const visibleVersions = includeDrafts
+    ? versions
+    : versions.filter((version) => version.status === "active")
+  const versionIds = visibleVersions.map((version) => version.id)
+  const tasks = versionIds.length
+    ? await getDatabase()
+        .select()
+        .from(checklistVersionTasks)
+        .where(inArray(checklistVersionTasks.versionId, versionIds))
+        .orderBy(asc(checklistVersionTasks.position))
+    : []
+
+  const tasksByVersion = new Map<string, typeof tasks>()
+  for (const task of tasks) {
+    const versionTasks = tasksByVersion.get(task.versionId) ?? []
+    versionTasks.push(task)
+    tasksByVersion.set(task.versionId, versionTasks)
+  }
+
+  for (const version of visibleVersions) {
+    const checklistVersionRows = grouped.get(version.checklistId) ?? []
+    checklistVersionRows.push({
+      ...version,
+      tasks: tasksByVersion.get(version.id) ?? [],
+    })
+    grouped.set(version.checklistId, checklistVersionRows)
+  }
+
+  return grouped
+}
+
 export async function listChecklists(condominiumId: string, userId: string) {
   const membership = await activeMembership(condominiumId, userId)
   if (!membership) return { kind: "not-found" as const }
@@ -86,29 +133,14 @@ export async function listChecklists(condominiumId: string, userId: string) {
     )
     .orderBy(desc(checklists.updatedAt))
 
-  const items = await Promise.all(
-    rows.map(async (checklist) => {
-      const versions = await getDatabase()
-        .select()
-        .from(checklistVersions)
-        .where(eq(checklistVersions.checklistId, checklist.id))
-        .orderBy(desc(checklistVersions.version))
-      const visibleVersions = canManage(membership.role)
-        ? versions
-        : versions.filter((version) => version.status === "active")
-      const versionData = await Promise.all(
-        visibleVersions.map(async (version) => ({
-          ...version,
-          tasks: await getDatabase()
-            .select()
-            .from(checklistVersionTasks)
-            .where(eq(checklistVersionTasks.versionId, version.id))
-            .orderBy(asc(checklistVersionTasks.position)),
-        }))
-      )
-      return { ...checklist, versions: versionData }
-    })
+  const versions = await versionsWithTasks(
+    rows.map((checklist) => checklist.id),
+    canManage(membership.role)
   )
+  const items = rows.map((checklist) => ({
+    ...checklist,
+    versions: versions.get(checklist.id) ?? [],
+  }))
   return { kind: "ok" as const, checklists: items }
 }
 
@@ -121,7 +153,7 @@ export async function getChecklist(
   if (!membership) return { kind: "not-found" as const }
   if (!canRead(membership.role)) return { kind: "forbidden" as const }
 
-  const [checklist] = await getDatabase()
+  const checklist = await getDatabase()
     .select()
     .from(checklists)
     .where(
@@ -132,29 +164,16 @@ export async function getChecklist(
       )
     )
     .limit(1)
+    .then((rows) => rows.at(0))
   if (!checklist) return { kind: "not-found" as const }
 
-  const versions = await getDatabase()
-    .select()
-    .from(checklistVersions)
-    .where(eq(checklistVersions.checklistId, checklist.id))
-    .orderBy(desc(checklistVersions.version))
-  const visibleVersions = canManage(membership.role)
-    ? versions
-    : versions.filter((version) => version.status === "active")
-  const versionData = await Promise.all(
-    visibleVersions.map(async (version) => ({
-      ...version,
-      tasks: await getDatabase()
-        .select()
-        .from(checklistVersionTasks)
-        .where(eq(checklistVersionTasks.versionId, version.id))
-        .orderBy(asc(checklistVersionTasks.position)),
-    }))
+  const versions = await versionsWithTasks(
+    [checklist.id],
+    canManage(membership.role)
   )
   return {
     kind: "ok" as const,
-    checklist: { ...checklist, versions: versionData },
+    checklist: { ...checklist, versions: versions.get(checklist.id) ?? [] },
   }
 }
 
@@ -216,7 +235,7 @@ export async function createDraftVersion(
     await transaction.execute(
       sql`select pg_advisory_xact_lock(hashtextextended(${checklistId}, 0))`
     )
-    const [checklist] = await transaction
+    const checklist = await transaction
       .select()
       .from(checklists)
       .where(
@@ -227,6 +246,7 @@ export async function createDraftVersion(
         )
       )
       .limit(1)
+      .then((rows) => rows.at(0))
     if (!checklist) return { kind: "not-found" as const }
     const stillActive = await activeMembership(condominiumId, userId)
     if (!stillActive || stillActive.id !== membership.id) {
@@ -285,7 +305,7 @@ export async function activateDraft(
     await transaction.execute(
       sql`select pg_advisory_xact_lock(hashtextextended(${checklistId}, 0))`
     )
-    const [checklist] = await transaction
+    const checklist = await transaction
       .select()
       .from(checklists)
       .where(
@@ -296,6 +316,7 @@ export async function activateDraft(
         )
       )
       .limit(1)
+      .then((rows) => rows.at(0))
     if (!checklist) return { kind: "not-found" as const }
     const stillActive = await activeMembership(condominiumId, userId)
     if (!stillActive || stillActive.id !== membership.id) {
@@ -303,7 +324,7 @@ export async function activateDraft(
     }
     if (!canManage(stillActive.role)) return { kind: "forbidden" as const }
 
-    const [draft] = await transaction
+    const draft = await transaction
       .select()
       .from(checklistVersions)
       .where(
@@ -314,11 +335,13 @@ export async function activateDraft(
         )
       )
       .limit(1)
+      .then((rows) => rows.at(0))
     if (!draft) return { kind: "draft-not-found" as const }
-    const [taskCount] = await transaction
+    const taskCount = await transaction
       .select({ count: sql<number>`count(*)::int` })
       .from(checklistVersionTasks)
       .where(eq(checklistVersionTasks.versionId, draft.id))
+      .then((rows) => rows.at(0))
     if (!taskCount || taskCount.count < 1) {
       return { kind: "tasks-required" as const }
     }
@@ -380,7 +403,7 @@ export async function archiveChecklist(
       return { kind: "not-found" as const }
     }
     if (!canManage(stillActive.role)) return { kind: "forbidden" as const }
-    const [checklist] = await transaction
+    const checklist = await transaction
       .update(checklists)
       .set({ archivedAt: new Date(), updatedAt: new Date() })
       .where(
@@ -391,6 +414,7 @@ export async function archiveChecklist(
         )
       )
       .returning()
+      .then((rows) => rows.at(0))
     if (!checklist) return { kind: "not-found" as const }
     await appendAudit(transaction, {
       condominiumId,
@@ -416,7 +440,7 @@ export async function createRun(
     await transaction.execute(
       sql`select pg_advisory_xact_lock(hashtextextended(${checklistId}, 0))`
     )
-    const [checklist] = await transaction
+    const checklist = await transaction
       .select()
       .from(checklists)
       .where(
@@ -427,6 +451,7 @@ export async function createRun(
         )
       )
       .limit(1)
+      .then((rows) => rows.at(0))
     if (!checklist) return { kind: "not-found" as const }
     const stillActive = await activeMembership(condominiumId, userId)
     if (!stillActive || stillActive.id !== membership.id) {
@@ -434,7 +459,7 @@ export async function createRun(
     }
     if (!canOperate(stillActive.role)) return { kind: "forbidden" as const }
 
-    const [version] = await transaction
+    const version = await transaction
       .select()
       .from(checklistVersions)
       .where(
@@ -444,6 +469,7 @@ export async function createRun(
         )
       )
       .limit(1)
+      .then((rows) => rows.at(0))
     if (!version) return { kind: "not-active" as const }
     const tasks = await transaction
       .select()
@@ -511,7 +537,7 @@ export async function getRun(
   const membership = await activeMembership(condominiumId, userId)
   if (!membership) return { kind: "not-found" as const }
   if (!canRead(membership.role)) return { kind: "forbidden" as const }
-  const [run] = await getDatabase()
+  const run = await getDatabase()
     .select({
       run: checklistRuns,
       name: checklistVersions.name,
@@ -529,6 +555,7 @@ export async function getRun(
       )
     )
     .limit(1)
+    .then((rows) => rows.at(0))
   if (!run) return { kind: "not-found" as const }
   const tasks = await getDatabase()
     .select()
@@ -553,7 +580,7 @@ export async function markRunTask(
     await transaction.execute(
       sql`select pg_advisory_xact_lock(hashtextextended(${runId}, 0))`
     )
-    const [run] = await transaction
+    const run = await transaction
       .select()
       .from(checklistRuns)
       .where(
@@ -563,6 +590,7 @@ export async function markRunTask(
         )
       )
       .limit(1)
+      .then((rows) => rows.at(0))
     if (!run) return { kind: "not-found" as const }
     const stillActive = await activeMembership(condominiumId, userId)
     if (!stillActive || stillActive.id !== membership.id) {
@@ -571,7 +599,7 @@ export async function markRunTask(
     if (!canOperate(stillActive.role)) return { kind: "forbidden" as const }
     if (run.status === "completed") return { kind: "run-completed" as const }
 
-    const [current] = await transaction
+    const current = await transaction
       .select()
       .from(checklistRunTasks)
       .where(
@@ -581,6 +609,7 @@ export async function markRunTask(
         )
       )
       .limit(1)
+      .then((rows) => rows.at(0))
     if (!current) return { kind: "task-not-found" as const }
     const incidentReason =
       input.result === "incident" ? input.incidentReason : null

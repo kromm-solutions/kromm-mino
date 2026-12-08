@@ -108,7 +108,7 @@ export const dayScheduleSchema = z
           message: "Blocks must fit within the day's opening hours.",
         })
       }
-      const previous = sortedBlocks[index - 1]
+      const previous = sortedBlocks.at(index - 1)
       if (previous && previous.closesAt > block.opensAt) {
         context.addIssue({
           code: "custom",

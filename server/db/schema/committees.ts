@@ -10,7 +10,7 @@ import {
   varchar,
 } from "drizzle-orm/pg-core"
 import { user } from "./auth"
-import { condominiumMemberships, condominiums } from "./condominiums"
+import { condominiums } from "./condominiums"
 import { unitMemberships } from "./units"
 
 export const committeeStatus = pgEnum("committee_status", [

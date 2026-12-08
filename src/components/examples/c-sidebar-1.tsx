@@ -1,11 +1,7 @@
 import { useState, type ReactNode } from "react"
 import { cn } from "cn"
 
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-} from "@/components/ui/avatar"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -51,7 +47,27 @@ import {
   SidebarSeparator,
   SidebarTrigger,
 } from "@/components/ui/sidebar"
-import { LayoutDashboardIcon, InboxIcon, RocketIcon, BarChart3Icon, FileTextIcon, LayersIcon, ChevronsUpDownIcon, CheckIcon, PlusIcon, FolderIcon, MoreHorizontalIcon, CopyIcon, ArchiveIcon, UserIcon, CreditCardIcon, BellIcon, LogOutIcon, AlertCircleIcon, CircleCheckIcon } from "lucide-react"
+import {
+  LayoutDashboardIcon,
+  InboxIcon,
+  RocketIcon,
+  BarChart3Icon,
+  FileTextIcon,
+  LayersIcon,
+  ChevronsUpDownIcon,
+  CheckIcon,
+  PlusIcon,
+  FolderIcon,
+  MoreHorizontalIcon,
+  CopyIcon,
+  ArchiveIcon,
+  UserIcon,
+  CreditCardIcon,
+  BellIcon,
+  LogOutIcon,
+  AlertCircleIcon,
+  CircleCheckIcon,
+} from "lucide-react"
 
 interface Workspace {
   id: string
@@ -115,47 +131,35 @@ const NAV: NavItem[] = [
   {
     id: "overview",
     label: "Overview",
-    icon: (
-      <LayoutDashboardIcon aria-hidden="true" />
-    ),
+    icon: <LayoutDashboardIcon aria-hidden="true" />,
   },
   {
     id: "inbox",
     label: "Inbox",
     badge: 12,
-    icon: (
-      <InboxIcon aria-hidden="true" />
-    ),
+    icon: <InboxIcon aria-hidden="true" />,
   },
   {
     id: "deployments",
     label: "Deployments",
     isActive: true,
-    icon: (
-      <RocketIcon aria-hidden="true" />
-    ),
+    icon: <RocketIcon aria-hidden="true" />,
   },
   {
     id: "analytics",
     label: "Analytics",
-    icon: (
-      <BarChart3Icon aria-hidden="true" />
-    ),
+    icon: <BarChart3Icon aria-hidden="true" />,
   },
   {
     id: "logs",
     label: "Logs",
     badge: 3,
-    icon: (
-      <FileTextIcon aria-hidden="true" />
-    ),
+    icon: <FileTextIcon aria-hidden="true" />,
   },
   {
     id: "storage",
     label: "Storage",
-    icon: (
-      <LayersIcon aria-hidden="true" />
-    ),
+    icon: <LayersIcon aria-hidden="true" />,
   },
 ]
 
@@ -208,7 +212,7 @@ function BrandMark({ className }: { className?: string }) {
     <span
       aria-hidden="true"
       className={cn(
-        "bg-sidebar-primary text-sidebar-primary-foreground flex size-6 shrink-0 items-center justify-center rounded-md",
+        "flex size-6 shrink-0 items-center justify-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground",
         className
       )}
     >
@@ -278,11 +282,14 @@ function WorkspaceSwitcher({
               <span className="truncate text-sm font-medium">
                 {workspace.name}
               </span>
-              <span className="text-sidebar-foreground/70 truncate text-xs">
+              <span className="truncate text-xs text-sidebar-foreground/70">
                 {workspace.plan} plan
               </span>
             </span>
-            <ChevronsUpDownIcon className="ml-auto opacity-60" aria-hidden="true" />
+            <ChevronsUpDownIcon
+              className="ml-auto opacity-60"
+              aria-hidden="true"
+            />
           </DropdownMenuTrigger>
           <DropdownMenuContent side="bottom" align="start">
             <DropdownMenuGroup>
@@ -295,7 +302,10 @@ function WorkspaceSwitcher({
                   </Avatar>
                   <span className="truncate">{item.name}</span>
                   {item.id === workspace.id ? (
-                    <CheckIcon className="ml-auto size-3.5" aria-hidden="true" />
+                    <CheckIcon
+                      className="ml-auto size-3.5"
+                      aria-hidden="true"
+                    />
                   ) : null}
                 </DropdownMenuItem>
               ))}
@@ -436,11 +446,14 @@ function AccountMenu() {
             </Avatar>
             <span className="grid min-w-0 flex-1 text-left leading-tight">
               <span className="truncate text-sm font-medium">Nadia Rahman</span>
-              <span className="text-sidebar-foreground/70 truncate text-xs">
+              <span className="truncate text-xs text-sidebar-foreground/70">
                 nadia@reui.io
               </span>
             </span>
-            <MoreHorizontalIcon className="ml-auto opacity-60" aria-hidden="true" />
+            <MoreHorizontalIcon
+              className="ml-auto opacity-60"
+              aria-hidden="true"
+            />
           </DropdownMenuTrigger>
           <DropdownMenuContent side="right" align="end">
             <DropdownMenuGroup>
@@ -486,18 +499,24 @@ function DeploymentRow({ deployment }: { deployment: Deployment }) {
   return (
     <div className="flex items-center gap-2 text-sm">
       {deployment.failed ? (
-        <AlertCircleIcon className="text-destructive size-3.5 shrink-0" aria-hidden="true" />
+        <AlertCircleIcon
+          className="size-3.5 shrink-0 text-destructive"
+          aria-hidden="true"
+        />
       ) : (
-        <CircleCheckIcon className="text-success size-3.5 shrink-0" aria-hidden="true" />
+        <CircleCheckIcon
+          className="size-3.5 shrink-0 text-success"
+          aria-hidden="true"
+        />
       )}
       <span className="sr-only">
         {deployment.failed ? "Failed" : "Succeeded"}
       </span>
       <span className="min-w-0 flex-1 truncate">{deployment.title}</span>
-      <span className="text-muted-foreground hidden shrink-0 text-xs sm:inline">
+      <span className="hidden shrink-0 text-xs text-muted-foreground sm:inline">
         {deployment.branch}
       </span>
-      <span className="text-muted-foreground shrink-0 text-xs">
+      <span className="shrink-0 text-xs text-muted-foreground">
         {deployment.time}
       </span>
     </div>

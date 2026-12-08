@@ -38,10 +38,9 @@ export const updateCommitteeSchema = z
     financialReports: z.boolean().optional(),
     status: z.enum(["active", "archived"]).optional(),
   })
-  .refine(
-    (input) => Object.values(input).some((value) => value !== undefined),
-    { message: "Provide at least one committee update." }
-  )
+  .refine((input) => Object.keys(input).length > 0, {
+    message: "Provide at least one committee update.",
+  })
 
 export const addCommitteeMemberSchema = committeeMemberSchema
 

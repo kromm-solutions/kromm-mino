@@ -1,5 +1,6 @@
 import {
   and,
+  asc,
   count,
   desc,
   eq,
@@ -72,26 +73,25 @@ export async function listSpaces(condominiumId: string, userId: string) {
   }
 
   const spaces = await getDatabase()
-    .select()
+    .select({ space: reservableSpaces, policy: reservableSpacePolicies })
     .from(reservableSpaces)
+    .leftJoin(
+      reservableSpacePolicies,
+      and(
+        eq(reservableSpacePolicies.spaceId, reservableSpaces.id),
+        eq(
+          reservableSpacePolicies.version,
+          reservableSpaces.currentPolicyVersion
+        )
+      )
+    )
     .where(and(...conditions))
     .orderBy(reservableSpaces.name)
 
-  const data = await Promise.all(
-    spaces.map(async (space) => {
-      const [policy] = await getDatabase()
-        .select()
-        .from(reservableSpacePolicies)
-        .where(
-          and(
-            eq(reservableSpacePolicies.spaceId, space.id),
-            eq(reservableSpacePolicies.version, space.currentPolicyVersion)
-          )
-        )
-        .limit(1)
-      return { ...space, policy }
-    })
-  )
+  const data = spaces.map(({ space, policy }) => ({
+    ...space,
+    policy: policy ?? undefined,
+  }))
 
   return { kind: "ok" as const, spaces: data }
 }
@@ -115,7 +115,7 @@ export async function createSpace(
     }
     if (!canManage(activeMembership.role)) return { kind: "forbidden" as const }
 
-    const [space] = await transaction
+    const space = await transaction
       .insert(reservableSpaces)
       .values({
         condominiumId,
@@ -127,6 +127,7 @@ export async function createSpace(
       })
       .onConflictDoNothing()
       .returning()
+      .then((rows) => rows.at(0))
     if (!space) return { kind: "duplicate" as const }
 
     const [policy] = await transaction
@@ -153,7 +154,7 @@ export async function updateSpace(
       sql`select pg_advisory_xact_lock(hashtextextended(${spaceId}, 0))`
     )
 
-    const [space] = await transaction
+    const space = await transaction
       .select()
       .from(reservableSpaces)
       .where(
@@ -163,16 +164,18 @@ export async function updateSpace(
         )
       )
       .limit(1)
+      .then((rows) => rows.at(0))
     if (!space) return { kind: "not-found" as const }
-
-    const activeMembership = await getCondominiumMembership(
+    const refreshedMembership = await getCondominiumMembership(
       condominiumId,
       userId
     )
-    if (!activeMembership || activeMembership.id !== membership.id) {
+    if (!refreshedMembership || refreshedMembership.id !== membership.id) {
       return { kind: "not-found" as const }
     }
-    if (!canManage(activeMembership.role)) return { kind: "forbidden" as const }
+    if (!canManage(refreshedMembership.role)) {
+      return { kind: "forbidden" as const }
+    }
 
     let policyVersion = space.currentPolicyVersion
     let policyChanged = false
@@ -187,6 +190,7 @@ export async function updateSpace(
           )
         )
         .limit(1)
+      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
       if (!currentPolicy) return { kind: "policy-not-found" as const }
 
       const nextPolicy = {
@@ -251,6 +255,7 @@ export async function updateSpace(
           )
         )
         .limit(1)
+      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
       if (!policy) return { kind: "policy-not-found" as const }
 
       const days = await transaction
@@ -276,6 +281,7 @@ export async function updateSpace(
             .from(reservableSpaceBlocks)
             .where(eq(reservableSpaceBlocks.scheduleId, day.id))
             .limit(1)
+          // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
           if (!block) return { kind: "schedule-required" as const }
         }
       } else if (
@@ -332,16 +338,19 @@ export async function replaceSchedule(
         )
       )
       .limit(1)
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     if (!space) return { kind: "not-found" as const }
 
-    const activeMembership = await getCondominiumMembership(
+    const refreshedMembership = await getCondominiumMembership(
       condominiumId,
       userId
     )
-    if (!activeMembership || activeMembership.id !== membership.id) {
+    if (!refreshedMembership || refreshedMembership.id !== membership.id) {
       return { kind: "not-found" as const }
     }
-    if (!canManage(activeMembership.role)) return { kind: "forbidden" as const }
+    if (!canManage(refreshedMembership.role)) {
+      return { kind: "forbidden" as const }
+    }
 
     const [currentPolicy] = await transaction
       .select()
@@ -353,6 +362,7 @@ export async function replaceSchedule(
         )
       )
       .limit(1)
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     if (!currentPolicy) return { kind: "policy-not-found" as const }
 
     if (!scheduleMatchesPolicy(input, currentPolicy.blockMode)) {
@@ -447,11 +457,16 @@ export async function createHoliday(
   const membership = await getCondominiumMembership(condominiumId, userId)
   if (!membership) return { kind: "not-found" as const }
   if (!canManage(membership.role)) return { kind: "forbidden" as const }
-  const activeMembership = await getCondominiumMembership(condominiumId, userId)
-  if (!activeMembership || activeMembership.id !== membership.id) {
+  const confirmedMembership = await getCondominiumMembership(
+    condominiumId,
+    userId
+  )
+  if (!confirmedMembership || confirmedMembership.id !== membership.id) {
     return { kind: "not-found" as const }
   }
-  if (!canManage(activeMembership.role)) return { kind: "forbidden" as const }
+  if (!canManage(confirmedMembership.role)) {
+    return { kind: "forbidden" as const }
+  }
 
   return getDatabase().transaction(async (transaction) => {
     await transaction.execute(
@@ -466,7 +481,7 @@ export async function createHoliday(
     }
     if (!canManage(activeMembership.role)) return { kind: "forbidden" as const }
 
-    const [holiday] = await transaction
+    const holiday = await transaction
       .insert(condominiumHolidays)
       .values({
         condominiumId,
@@ -477,6 +492,7 @@ export async function createHoliday(
       })
       .onConflictDoNothing()
       .returning()
+      .then((rows) => rows.at(0))
     if (!holiday) return { kind: "duplicate" as const }
     return { kind: "ok" as const, holiday }
   })
@@ -490,14 +506,19 @@ export async function removeHoliday(
   const membership = await getCondominiumMembership(condominiumId, userId)
   if (!membership) return { kind: "not-found" as const }
   if (!canManage(membership.role)) return { kind: "forbidden" as const }
-  const activeMembership = await getCondominiumMembership(condominiumId, userId)
-  if (!activeMembership || activeMembership.id !== membership.id) {
+  const confirmedMembership = await getCondominiumMembership(
+    condominiumId,
+    userId
+  )
+  if (!confirmedMembership || confirmedMembership.id !== membership.id) {
     return { kind: "not-found" as const }
   }
-  if (!canManage(activeMembership.role)) return { kind: "forbidden" as const }
+  if (!canManage(confirmedMembership.role)) {
+    return { kind: "forbidden" as const }
+  }
 
   return getDatabase().transaction(async (transaction) => {
-    const [existing] = await transaction
+    const existing = await transaction
       .select({ day: condominiumHolidays.day })
       .from(condominiumHolidays)
       .where(
@@ -507,6 +528,7 @@ export async function removeHoliday(
         )
       )
       .limit(1)
+      .then((rows) => rows.at(0))
     if (!existing) return { kind: "not-found" as const }
     await transaction.execute(
       sql`select pg_advisory_xact_lock(hashtextextended(${"holiday:" + condominiumId + ":" + existing.day}, 0))`
@@ -529,6 +551,7 @@ export async function removeHoliday(
         )
       )
       .returning({ id: condominiumHolidays.id })
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     if (!holiday) return { kind: "not-found" as const }
     return { kind: "ok" as const }
   })
@@ -558,6 +581,7 @@ export async function getSpaceAvailability(
       )
     )
     .limit(1)
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
   if (!space) return { kind: "not-found" as const }
 
   const [policy] = await getDatabase()
@@ -570,6 +594,7 @@ export async function getSpaceAvailability(
       )
     )
     .limit(1)
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
   if (!policy) return { kind: "policy-not-found" as const }
 
   const schedule = await readSchedule(policy.id)
@@ -706,6 +731,7 @@ export async function createReservation(
         )
       )
       .limit(1)
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     if (!assignedUnit) return { kind: "unit-not-assigned" as const }
 
     if (startAt <= new Date()) return { kind: "start-in-past" as const }
@@ -720,6 +746,7 @@ export async function createReservation(
         )
       )
       .limit(1)
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     if (!space) return { kind: "space-not-found" as const }
     if (!space.isActive) return { kind: "space-inactive" as const }
 
@@ -733,6 +760,7 @@ export async function createReservation(
         )
       )
       .limit(1)
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     if (!policy) return { kind: "policy-not-found" as const }
     if (policy.version !== input.acceptedPolicyVersion) {
       return {
@@ -773,6 +801,7 @@ export async function createReservation(
         )
       )
       .limit(1)
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     if (!schedule || schedule.mode !== "available") {
       return { kind: "schedule-unavailable" as const }
     }
@@ -794,7 +823,7 @@ export async function createReservation(
         return { kind: "invalid-time-block" as const }
       }
     } else {
-      const [block] = await transaction
+      const block = await transaction
         .select({ id: reservableSpaceBlocks.id })
         .from(reservableSpaceBlocks)
         .where(
@@ -805,13 +834,14 @@ export async function createReservation(
           )
         )
         .limit(1)
+        .then((rows) => rows.at(0))
       if (!block) return { kind: "invalid-time-block" as const }
     }
 
     await transaction.execute(
       sql`select pg_advisory_xact_lock(hashtextextended(${"holiday:" + condominiumId + ":" + localStart.date}, 0))`
     )
-    const [holiday] = await transaction
+    const holiday = await transaction
       .select({ id: condominiumHolidays.id })
       .from(condominiumHolidays)
       .where(
@@ -822,6 +852,7 @@ export async function createReservation(
         )
       )
       .limit(1)
+      .then((rows) => rows.at(0))
     if (holiday && !policy.allowHolidayBookings) {
       return { kind: "holiday-blocked" as const }
     }
@@ -889,7 +920,7 @@ export async function createReservation(
 
     if (policy.minMinutesBetweenStarts > 0) {
       const startRange = policy.minMinutesBetweenStarts * 60_000
-      const [nearbyStart] = await transaction
+      const nearbyStart = await transaction
         .select({ id: reservations.id })
         .from(reservations)
         .where(
@@ -902,6 +933,7 @@ export async function createReservation(
           )
         )
         .limit(1)
+        .then((rows) => rows.at(0))
       if (nearbyStart) return { kind: "minimum-gap" as const }
     }
 
@@ -965,7 +997,7 @@ export async function updateReservation(
   await advanceReservationStatuses(condominiumId)
 
   return getDatabase().transaction(async (transaction) => {
-    const [initial] = await transaction
+    const initial = await transaction
       .select({
         id: reservations.id,
         spaceId: reservations.spaceId,
@@ -979,6 +1011,7 @@ export async function updateReservation(
         )
       )
       .limit(1)
+      .then((rows) => rows.at(0))
     if (!initial) return { kind: "not-found" as const }
 
     await transaction.execute(
@@ -997,7 +1030,7 @@ export async function updateReservation(
     }
     if (!canUse(activeMembership.role)) return { kind: "forbidden" as const }
 
-    const [current] = await transaction
+    const current = await transaction
       .select()
       .from(reservations)
       .where(
@@ -1007,6 +1040,7 @@ export async function updateReservation(
         )
       )
       .limit(1)
+      .then((rows) => rows.at(0))
     if (!current) return { kind: "not-found" as const }
 
     const manager = canManage(activeMembership.role)
@@ -1034,7 +1068,7 @@ export async function updateReservation(
     }
 
     if (input.status === "approved") {
-      const [conflict] = await transaction
+      const conflict = await transaction
         .select({ id: reservations.id })
         .from(reservations)
         .where(
@@ -1048,6 +1082,7 @@ export async function updateReservation(
           )
         )
         .limit(1)
+        .then((rows) => rows.at(0))
       if (conflict) return { kind: "time-conflict" as const }
     }
 
@@ -1067,9 +1102,28 @@ export async function updateReservation(
   })
 }
 
+export const RESERVATION_LIFECYCLE_BATCH_SIZE = 100
+
+export async function advanceStaleReservationStatusesBatch(
+  limit = RESERVATION_LIFECYCLE_BATCH_SIZE
+) {
+  if (!Number.isSafeInteger(limit) || limit < 1) {
+    throw new RangeError("Reservation lifecycle batch size must be positive.")
+  }
+
+  return advanceReservationStatusesBatch(undefined, limit)
+}
+
 async function advanceReservationStatuses(condominiumId: string) {
+  await advanceReservationStatusesBatch(condominiumId)
+}
+
+async function advanceReservationStatusesBatch(
+  condominiumId?: string,
+  limit?: number
+) {
   const now = new Date()
-  const stale = await getDatabase()
+  const staleQuery = getDatabase()
     .select({
       id: reservations.id,
       spaceId: reservations.spaceId,
@@ -1079,7 +1133,9 @@ async function advanceReservationStatuses(condominiumId: string) {
     .from(reservations)
     .where(
       and(
-        eq(reservations.condominiumId, condominiumId),
+        ...(condominiumId
+          ? [eq(reservations.condominiumId, condominiumId)]
+          : []),
         or(
           and(
             eq(reservations.status, "pending"),
@@ -1089,10 +1145,14 @@ async function advanceReservationStatuses(condominiumId: string) {
         )
       )
     )
-    .orderBy(reservations.spaceId)
+    .orderBy(reservations.spaceId, reservations.unitId, reservations.id)
+  const stale =
+    limit === undefined ? await staleQuery : await staleQuery.limit(limit)
 
-  if (stale.length === 0) return
-  await getDatabase().transaction(async (transaction) => {
+  if (stale.length === 0) return 0
+  return getDatabase().transaction(async (transaction) => {
+    let transitioned = 0
+
     for (const reservation of stale) {
       await transaction.execute(
         sql`select pg_advisory_xact_lock(hashtextextended(${reservation.spaceId}, 0))`
@@ -1101,31 +1161,42 @@ async function advanceReservationStatuses(condominiumId: string) {
         sql`select pg_advisory_xact_lock(hashtextextended(${"unit:" + reservation.unitId}, 0))`
       )
       if (reservation.status === "pending") {
-        await transaction
+        const updated = await transaction
           .update(reservations)
           .set({ status: "expired", updatedAt: now })
           .where(
             and(
               eq(reservations.id, reservation.id),
-              eq(reservations.condominiumId, condominiumId),
+              ...(condominiumId
+                ? [eq(reservations.condominiumId, condominiumId)]
+                : []),
               eq(reservations.status, "pending"),
               lte(reservations.startAt, now)
             )
           )
+          .returning({ id: reservations.id })
+          .then((rows) => rows.at(0))
+        if (updated) transitioned += 1
       } else {
-        await transaction
+        const updated = await transaction
           .update(reservations)
           .set({ status: "completed", updatedAt: now })
           .where(
             and(
               eq(reservations.id, reservation.id),
-              eq(reservations.condominiumId, condominiumId),
+              ...(condominiumId
+                ? [eq(reservations.condominiumId, condominiumId)]
+                : []),
               eq(reservations.status, "approved"),
               lte(reservations.endAt, now)
             )
           )
+          .returning({ id: reservations.id })
+          .then((rows) => rows.at(0))
+        if (updated) transitioned += 1
       }
     }
+    return transitioned
   })
 }
 
@@ -1136,19 +1207,31 @@ async function readSchedule(policyId: string) {
     .where(eq(reservableSpaceSchedules.policyId, policyId))
     .orderBy(reservableSpaceSchedules.dayOfWeek)
 
-  return Promise.all(
-    days.map(async (day) => ({
-      ...day,
-      blocks: await getDatabase()
+  const scheduleIds = days.map((day) => day.id)
+  const blocks = scheduleIds.length
+    ? await getDatabase()
         .select({
+          scheduleId: reservableSpaceBlocks.scheduleId,
           opensAt: reservableSpaceBlocks.opensAt,
           closesAt: reservableSpaceBlocks.closesAt,
         })
         .from(reservableSpaceBlocks)
-        .where(eq(reservableSpaceBlocks.scheduleId, day.id))
-        .orderBy(reservableSpaceBlocks.opensAt),
-    }))
-  )
+        .where(inArray(reservableSpaceBlocks.scheduleId, scheduleIds))
+        .orderBy(asc(reservableSpaceBlocks.opensAt))
+    : []
+  const blocksBySchedule = new Map<string, typeof blocks>()
+  for (const block of blocks) {
+    const scheduleBlocks = blocksBySchedule.get(block.scheduleId) ?? []
+    scheduleBlocks.push(block)
+    blocksBySchedule.set(block.scheduleId, scheduleBlocks)
+  }
+
+  return days.map((day) => ({
+    ...day,
+    blocks: (blocksBySchedule.get(day.id) ?? []).map(
+      ({ opensAt, closesAt }) => ({ opensAt, closesAt })
+    ),
+  }))
 }
 
 function scheduleMatchesPolicy(

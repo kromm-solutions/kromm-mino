@@ -46,13 +46,14 @@ export async function getAnnouncement(
     filters.push(...visibleAnnouncementConditions(new Date()))
   }
 
-  const [announcement] = await getDatabase()
+  const announcement = await getDatabase()
     .select()
     .from(announcements)
     .where(and(...filters))
     .limit(1)
+    .then((rows) => rows.at(0) ?? null)
 
-  return announcement ?? null
+  return announcement
 }
 
 export async function createAnnouncement(
@@ -98,7 +99,7 @@ export async function updateAnnouncement(
   if (!membership) return { kind: "not-found" as const }
   if (membership.role === "resident") return { kind: "forbidden" as const }
 
-  const [current] = await getDatabase()
+  const current = await getDatabase()
     .select()
     .from(announcements)
     .where(
@@ -108,6 +109,7 @@ export async function updateAnnouncement(
       )
     )
     .limit(1)
+    .then((rows) => rows.at(0))
   if (!current) return { kind: "not-found" as const }
   if (current.status === "archived")
     return { kind: "already-archived" as const }
@@ -134,7 +136,7 @@ export async function updateAnnouncement(
   if (input.body !== undefined) changes.body = input.body
   if (status === "archived") changes.archivedAt = now
 
-  const [announcement] = await getDatabase()
+  const announcement = await getDatabase()
     .update(announcements)
     .set(changes)
     .where(
@@ -144,6 +146,7 @@ export async function updateAnnouncement(
       )
     )
     .returning()
+    .then((rows) => rows.at(0))
 
   return announcement
     ? { kind: "ok" as const, announcement }

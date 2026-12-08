@@ -121,7 +121,7 @@ export async function getCommittee(
   const access = await getManagerAccess(condominiumId, userId)
   if (access.kind !== "ok") return access
 
-  const [committee] = await getDatabase()
+  const committee = await getDatabase()
     .select()
     .from(committees)
     .where(
@@ -131,6 +131,7 @@ export async function getCommittee(
       )
     )
     .limit(1)
+    .then((rows) => rows.at(0))
   if (!committee) return { kind: "not-found" as const }
   return { kind: "ok" as const, committee }
 }
@@ -145,7 +146,7 @@ export async function updateCommittee(
   if (access.kind !== "ok") return access
 
   return getDatabase().transaction(async (transaction) => {
-    const [current] = await transaction
+    const current = await transaction
       .select()
       .from(committees)
       .where(
@@ -155,6 +156,7 @@ export async function updateCommittee(
         )
       )
       .limit(1)
+      .then((rows) => rows.at(0))
     if (!current) return { kind: "not-found" as const }
 
     const nextStatus = input.status ?? current.status
@@ -211,7 +213,7 @@ export async function listCommitteeMembers(
   const access = await getManagerAccess(condominiumId, userId)
   if (access.kind !== "ok") return access
 
-  const [committee] = await getDatabase()
+  const committee = await getDatabase()
     .select({ id: committees.id })
     .from(committees)
     .where(
@@ -221,6 +223,7 @@ export async function listCommitteeMembers(
       )
     )
     .limit(1)
+    .then((rows) => rows.at(0))
   if (!committee) return { kind: "not-found" as const }
 
   const members = await getDatabase()
@@ -288,7 +291,7 @@ export async function addCommitteeMember(
   const validUntil = input.validUntil ? new Date(input.validUntil) : null
 
   return getDatabase().transaction(async (transaction) => {
-    const [committee] = await transaction
+    const committee = await transaction
       .select({ id: committees.id, status: committees.status })
       .from(committees)
       .where(
@@ -298,6 +301,7 @@ export async function addCommitteeMember(
         )
       )
       .limit(1)
+      .then((rows) => rows.at(0))
     if (!committee) return { kind: "not-found" as const }
     if (committee.status !== "active") return { kind: "archived" as const }
 
@@ -318,7 +322,7 @@ export async function addCommitteeMember(
     )
     if (conflict) return { kind: "membership-overlap" as const }
 
-    const [membership] = await transaction
+    const membership = await transaction
       .insert(committeeMemberships)
       .values({
         condominiumId,
@@ -344,7 +348,7 @@ export async function revokeCommitteeMember(
   if (access.kind !== "ok") return access
 
   return getDatabase().transaction(async (transaction) => {
-    const [membership] = await transaction
+    const membership = await transaction
       .select({
         id: committeeMemberships.id,
         revokedAt: committeeMemberships.revokedAt,
@@ -365,6 +369,7 @@ export async function revokeCommitteeMember(
         )
       )
       .limit(1)
+      .then((rows) => rows.at(0))
     if (!membership) return { kind: "not-found" as const }
     if (membership.revokedAt) return { kind: "already-revoked" as const }
 
@@ -475,7 +480,7 @@ async function findActiveUnitOwnerMembership(
   unitMembershipId: string
 ) {
   const now = new Date()
-  const [ownerLink] = await database
+  const ownerLink = await database
     .select({ id: unitMemberships.id })
     .from(unitMemberships)
     .innerJoin(
@@ -507,7 +512,8 @@ async function findActiveUnitOwnerMembership(
       )
     )
     .limit(1)
-  return ownerLink ?? null
+    .then((rows) => rows.at(0))
+  return ownerLink
 }
 
 async function findOverlappingCommitteeMember(
@@ -532,12 +538,13 @@ async function findOverlappingCommitteeMember(
     conditions.push(lt(committeeMemberships.validFrom, validUntil))
   }
 
-  const [existing] = await database
+  const existing = await database
     .select({ id: committeeMemberships.id })
     .from(committeeMemberships)
     .where(and(...conditions))
     .limit(1)
-  return existing ?? null
+    .then((rows) => rows.at(0))
+  return existing
 }
 
 async function hasActiveOwnerMembership(

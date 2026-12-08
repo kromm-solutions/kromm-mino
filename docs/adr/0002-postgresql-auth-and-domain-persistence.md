@@ -21,7 +21,7 @@ Krommmino necesita cuentas, sesiones y datos compartidos entre miembros de condo
 
 - El desarrollo local requiere Docker con PostgreSQL y variables `DATABASE_URL`, `BETTER_AUTH_URL` y `BETTER_AUTH_SECRET`.
 - El registro abierto permite crear una cuenta; la cuenta no obtiene acceso a un condominio hasta crearlo o recibir una membership.
-- Los propietarios y administradores pueden agregar cuentas ya registradas al condominio; entrega de invitaciones por email queda pendiente de configurar un proveedor de correo.
+- Los propietarios y administradores pueden agregar cuentas registradas; para cuentas nuevas se usa el ciclo de invitación definido en [ADR-0003](./0003-member-invitations.md). El proveedor de correo ya admite SMTP y APIs para campañas e invitaciones.
 - Residentes solo consultan sus propias solicitudes; propietarios y administradores consultan las solicitudes del condominio.
 - La unidad de una solicitud puede quedar vacía al eliminarse la unidad, conservando el historial del caso.
 - Las migraciones deben generarse y aplicarse con los scripts de Drizzle antes de usar los endpoints de dominio.

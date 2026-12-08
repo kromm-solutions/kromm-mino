@@ -71,7 +71,7 @@ export async function updateMessageTemplate(
   if (access.kind !== "ok") return access
 
   return getDatabase().transaction(async (transaction) => {
-    const [current] = await transaction
+    const current = await transaction
       .select()
       .from(messageTemplateVersions)
       .where(
@@ -83,6 +83,7 @@ export async function updateMessageTemplate(
       )
       .for("update")
       .limit(1)
+      .then((rows) => rows.at(0))
 
     if (!current) return { kind: "not-found" as const }
     if (current.version !== input.expectedVersion) {

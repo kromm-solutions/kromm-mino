@@ -50,12 +50,9 @@ export const updateAnnouncementSchema = z
     status: z.enum(["draft", "published", "archived"]).optional(),
     ...scheduleFields,
   })
-  .refine(
-    (value) => Object.values(value).some((entry) => entry !== undefined),
-    {
-      message: "At least one field must be updated.",
-    }
-  )
+  .refine((value) => Object.keys(value).length > 0, {
+    message: "At least one field must be updated.",
+  })
   .refine(hasValidSchedule, {
     message: "Expiration must be later than publication.",
     path: ["expiresAt"],

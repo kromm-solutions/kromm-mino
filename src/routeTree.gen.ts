@@ -9,125 +9,158 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as LayoutRouteImport } from './routes/_layout'
-import { Route as LayoutIndexRouteImport } from './routes/_layout.index'
-import { Route as LayoutChecklistsRouteImport } from './routes/_layout.checklists'
-import { Route as LayoutComitesRouteImport } from './routes/_layout.comites'
-import { Route as LayoutComunicadosRouteImport } from './routes/_layout.comunicados'
-import { Route as LayoutConfiguracionRouteImport } from './routes/_layout.configuracion'
-import { Route as LayoutEstacionamientosRouteImport } from './routes/_layout.estacionamientos'
-import { Route as LayoutFilialesRouteImport } from './routes/_layout.filiales'
-import { Route as LayoutMensajeriaRouteImport } from './routes/_layout.mensajeria'
-import { Route as LayoutMiembrosRouteImport } from './routes/_layout.miembros'
-import { Route as LayoutReservasRouteImport } from './routes/_layout.reservas'
-import { Route as LayoutSolicitudesRouteImport } from './routes/_layout.solicitudes'
-import { Route as ApiCondominiumsRouteImport } from './routes/api.condominiums'
-import { Route as ApiHealthRouteImport } from './routes/api.health'
-import { Route as ApiAuthSplatRouteImport } from './routes/api.auth.$'
-import { Route as ApiCondominiumsCondominiumIdAnnouncementsRouteImport } from './routes/api.condominiums.$condominiumId.announcements'
-import { Route as ApiCondominiumsCondominiumIdChecklistsRouteImport } from './routes/api.condominiums.$condominiumId.checklists'
-import { Route as ApiCondominiumsCondominiumIdCommitteesRouteImport } from './routes/api.condominiums.$condominiumId.committees'
-import { Route as ApiCondominiumsCondominiumIdMailSettingsRouteImport } from './routes/api.condominiums.$condominiumId.mail-settings'
-import { Route as ApiCondominiumsCondominiumIdMailingListsRouteImport } from './routes/api.condominiums.$condominiumId.mailing-lists'
-import { Route as ApiCondominiumsCondominiumIdMembersRouteImport } from './routes/api.condominiums.$condominiumId.members'
-import { Route as ApiCondominiumsCondominiumIdMessageTemplatesRouteImport } from './routes/api.condominiums.$condominiumId.message-templates'
-import { Route as ApiCondominiumsCondominiumIdMessagesRouteImport } from './routes/api.condominiums.$condominiumId.messages'
-import { Route as ApiCondominiumsCondominiumIdParkingBuildingsRouteImport } from './routes/api.condominiums.$condominiumId.parking-buildings'
-import { Route as ApiCondominiumsCondominiumIdParkingSpacesRouteImport } from './routes/api.condominiums.$condominiumId.parking-spaces'
-import { Route as ApiCondominiumsCondominiumIdRequestCategoriesRouteImport } from './routes/api.condominiums.$condominiumId.request-categories'
-import { Route as ApiCondominiumsCondominiumIdRequestsRouteImport } from './routes/api.condominiums.$condominiumId.requests'
-import { Route as ApiCondominiumsCondominiumIdReservableSpacesRouteImport } from './routes/api.condominiums.$condominiumId.reservable-spaces'
-import { Route as ApiCondominiumsCondominiumIdReservationsRouteImport } from './routes/api.condominiums.$condominiumId.reservations'
-import { Route as ApiCondominiumsCondominiumIdUnitsRouteImport } from './routes/api.condominiums.$condominiumId.units'
-import { Route as ApiCondominiumsCondominiumIdAnnouncementsAnnouncementIdRouteImport } from './routes/api.condominiums.$condominiumId.announcements.$announcementId'
-import { Route as ApiCondominiumsCondominiumIdChecklistsChecklistIdRouteImport } from './routes/api.condominiums.$condominiumId.checklists.$checklistId'
-import { Route as ApiCondominiumsCondominiumIdChecklistsRunsRouteImport } from './routes/api.condominiums.$condominiumId.checklists.runs'
-import { Route as ApiCondominiumsCondominiumIdCommitteesCommitteeIdRouteImport } from './routes/api.condominiums.$condominiumId.committees.$committeeId'
-import { Route as ApiCondominiumsCondominiumIdFilialImportApplyRouteImport } from './routes/api.condominiums.$condominiumId.filial-import.apply'
-import { Route as ApiCondominiumsCondominiumIdFilialImportPreviewRouteImport } from './routes/api.condominiums.$condominiumId.filial-import.preview'
-import { Route as ApiCondominiumsCondominiumIdMembersMembershipIdRouteImport } from './routes/api.condominiums.$condominiumId.members.$membershipId'
-import { Route as ApiCondominiumsCondominiumIdMessagesCampaignIdRouteImport } from './routes/api.condominiums.$condominiumId.messages.$campaignId'
-import { Route as ApiCondominiumsCondominiumIdMessagesPreviewRouteImport } from './routes/api.condominiums.$condominiumId.messages.preview'
-import { Route as ApiCondominiumsCondominiumIdParkingSpacesSpaceIdRouteImport } from './routes/api.condominiums.$condominiumId.parking-spaces.$spaceId'
-import { Route as ApiCondominiumsCondominiumIdRequestCategoriesCategoryIdRouteImport } from './routes/api.condominiums.$condominiumId.request-categories.$categoryId'
-import { Route as ApiCondominiumsCondominiumIdRequestsRequestIdRouteImport } from './routes/api.condominiums.$condominiumId.requests.$requestId'
-import { Route as ApiCondominiumsCondominiumIdReservableSpacesSpaceIdRouteImport } from './routes/api.condominiums.$condominiumId.reservable-spaces.$spaceId'
-import { Route as ApiCondominiumsCondominiumIdReservableSpacesHolidaysRouteImport } from './routes/api.condominiums.$condominiumId.reservable-spaces.holidays'
-import { Route as ApiCondominiumsCondominiumIdReservationsReservationIdRouteImport } from './routes/api.condominiums.$condominiumId.reservations.$reservationId'
-import { Route as ApiCondominiumsCondominiumIdUnitsUnitIdRouteImport } from './routes/api.condominiums.$condominiumId.units.$unitId'
-import { Route as ApiCondominiumsCondominiumIdChecklistsChecklistIdActivateRouteImport } from './routes/api.condominiums.$condominiumId.checklists.$checklistId.activate'
-import { Route as ApiCondominiumsCondominiumIdChecklistsChecklistIdRunsRouteImport } from './routes/api.condominiums.$condominiumId.checklists.$checklistId.runs'
-import { Route as ApiCondominiumsCondominiumIdChecklistsRunsRunIdRouteImport } from './routes/api.condominiums.$condominiumId.checklists.runs.$runId'
-import { Route as ApiCondominiumsCondominiumIdCommitteesCommitteeIdMembersRouteImport } from './routes/api.condominiums.$condominiumId.committees.$committeeId.members'
-import { Route as ApiCondominiumsCondominiumIdMessagesCampaignIdRetryRouteImport } from './routes/api.condominiums.$condominiumId.messages.$campaignId.retry'
-import { Route as ApiCondominiumsCondominiumIdParkingBuildingsBuildingIdSpacesRouteImport } from './routes/api.condominiums.$condominiumId.parking-buildings.$buildingId.spaces'
-import { Route as ApiCondominiumsCondominiumIdParkingSpacesSpaceIdAssignmentsRouteImport } from './routes/api.condominiums.$condominiumId.parking-spaces.$spaceId.assignments'
-import { Route as ApiCondominiumsCondominiumIdRequestsRequestIdActivityRouteImport } from './routes/api.condominiums.$condominiumId.requests.$requestId.activity'
-import { Route as ApiCondominiumsCondominiumIdRequestsRequestIdCommentsRouteImport } from './routes/api.condominiums.$condominiumId.requests.$requestId.comments'
-import { Route as ApiCondominiumsCondominiumIdReservableSpacesSpaceIdScheduleRouteImport } from './routes/api.condominiums.$condominiumId.reservable-spaces.$spaceId.schedule'
-import { Route as ApiCondominiumsCondominiumIdReservableSpacesHolidaysHolidayIdRouteImport } from './routes/api.condominiums.$condominiumId.reservable-spaces.holidays.$holidayId'
-import { Route as ApiCondominiumsCondominiumIdUnitsUnitIdMembersRouteImport } from './routes/api.condominiums.$condominiumId.units.$unitId.members'
-import { Route as ApiCondominiumsCondominiumIdUnitsUnitIdMembersMembershipIdRouteImport } from './routes/api.condominiums.$condominiumId.units.$unitId.members.$membershipId'
-import { Route as ApiCondominiumsCondominiumIdChecklistsRunsRunIdTasksTaskIdRouteImport } from './routes/api.condominiums.$condominiumId.checklists.runs.$runId.tasks.$taskId'
+import { Route as LayoutRouteRouteImport } from './routes/_layout/route'
+import { Route as IniciarSesionRouteImport } from './routes/iniciar-sesion'
+import { Route as OnboardingRouteImport } from './routes/onboarding'
+import { Route as LayoutIndexRouteImport } from './routes/_layout/index'
+import { Route as LayoutChecklistsRouteImport } from './routes/_layout/checklists'
+import { Route as LayoutComitesRouteImport } from './routes/_layout/comites'
+import { Route as LayoutComunicadosRouteImport } from './routes/_layout/comunicados'
+import { Route as LayoutConfiguracionRouteImport } from './routes/_layout/configuracion'
+import { Route as LayoutEstacionamientosRouteImport } from './routes/_layout/estacionamientos'
+import { Route as LayoutFilialesRouteImport } from './routes/_layout/filiales'
+import { Route as LayoutMensajeriaRouteImport } from './routes/_layout/mensajeria'
+import { Route as LayoutMiembrosRouteImport } from './routes/_layout/miembros'
+import { Route as LayoutPlataformaRouteImport } from './routes/_layout/plataforma'
+import { Route as LayoutReservasRouteImport } from './routes/_layout/reservas'
+import { Route as LayoutSolicitudesRouteImport } from './routes/_layout/solicitudes'
+import { Route as ApiCondominiumsRouteImport } from './routes/api/condominiums'
+import { Route as ApiHealthRouteImport } from './routes/api/health'
+import { Route as InvitacionesAceptarRouteImport } from './routes/invitaciones/aceptar'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as ApiCondominiumsCondominiumIdRouteImport } from './routes/api/condominiums/$condominiumId'
+import { Route as ApiInvitationsAcceptRouteImport } from './routes/api/invitations/accept'
+import { Route as ApiInvitationsLookupRouteImport } from './routes/api/invitations/lookup'
+import { Route as ApiPlatformMeRouteImport } from './routes/api/platform/me'
+import { Route as ApiPlatformOverviewRouteImport } from './routes/api/platform/overview'
+import { Route as ApiPlatformPlansRouteImport } from './routes/api/platform/plans'
+import { Route as ApiCondominiumsCondominiumIdAnnouncementsRouteImport } from './routes/api/condominiums/$condominiumId/announcements'
+import { Route as ApiCondominiumsCondominiumIdChecklistsRouteImport } from './routes/api/condominiums/$condominiumId/checklists'
+import { Route as ApiCondominiumsCondominiumIdCommitteesRouteImport } from './routes/api/condominiums/$condominiumId/committees'
+import { Route as ApiCondominiumsCondominiumIdInvitationsRouteImport } from './routes/api/condominiums/$condominiumId/invitations'
+import { Route as ApiCondominiumsCondominiumIdMailSettingsRouteImport } from './routes/api/condominiums/$condominiumId/mail-settings'
+import { Route as ApiCondominiumsCondominiumIdMailingListsRouteImport } from './routes/api/condominiums/$condominiumId/mailing-lists'
+import { Route as ApiCondominiumsCondominiumIdMembersRouteImport } from './routes/api/condominiums/$condominiumId/members'
+import { Route as ApiCondominiumsCondominiumIdMessageTemplatesRouteImport } from './routes/api/condominiums/$condominiumId/message-templates'
+import { Route as ApiCondominiumsCondominiumIdMessagesRouteImport } from './routes/api/condominiums/$condominiumId/messages'
+import { Route as ApiCondominiumsCondominiumIdParkingBuildingsRouteImport } from './routes/api/condominiums/$condominiumId/parking-buildings'
+import { Route as ApiCondominiumsCondominiumIdParkingSpacesRouteImport } from './routes/api/condominiums/$condominiumId/parking-spaces'
+import { Route as ApiCondominiumsCondominiumIdRequestCategoriesRouteImport } from './routes/api/condominiums/$condominiumId/request-categories'
+import { Route as ApiCondominiumsCondominiumIdRequestsRouteImport } from './routes/api/condominiums/$condominiumId/requests'
+import { Route as ApiCondominiumsCondominiumIdReservableSpacesRouteImport } from './routes/api/condominiums/$condominiumId/reservable-spaces'
+import { Route as ApiCondominiumsCondominiumIdReservationsRouteImport } from './routes/api/condominiums/$condominiumId/reservations'
+import { Route as ApiCondominiumsCondominiumIdSeatsRouteImport } from './routes/api/condominiums/$condominiumId/seats'
+import { Route as ApiCondominiumsCondominiumIdUnitsRouteImport } from './routes/api/condominiums/$condominiumId/units'
+import { Route as ApiPlatformPlansPlanIdRouteImport } from './routes/api/platform/plans/$planId'
+import { Route as ApiPlatformUsersUserIdRouteImport } from './routes/api/platform/users/$userId'
+import { Route as ApiCondominiumsCondominiumIdAnnouncementsAnnouncementIdRouteImport } from './routes/api/condominiums/$condominiumId/announcements/$announcementId'
+import { Route as ApiCondominiumsCondominiumIdChecklistsChecklistIdRouteImport } from './routes/api/condominiums/$condominiumId/checklists/$checklistId'
+import { Route as ApiCondominiumsCondominiumIdChecklistsRunsRouteImport } from './routes/api/condominiums/$condominiumId/checklists/runs'
+import { Route as ApiCondominiumsCondominiumIdCommitteesCommitteeIdRouteImport } from './routes/api/condominiums/$condominiumId/committees/$committeeId'
+import { Route as ApiCondominiumsCondominiumIdFilialImportApplyRouteImport } from './routes/api/condominiums/$condominiumId/filial-import/apply'
+import { Route as ApiCondominiumsCondominiumIdFilialImportPreviewRouteImport } from './routes/api/condominiums/$condominiumId/filial-import/preview'
+import { Route as ApiCondominiumsCondominiumIdInvitationsInvitationIdRouteImport } from './routes/api/condominiums/$condominiumId/invitations/$invitationId'
+import { Route as ApiCondominiumsCondominiumIdMembersMembershipIdRouteImport } from './routes/api/condominiums/$condominiumId/members/$membershipId'
+import { Route as ApiCondominiumsCondominiumIdMessagesCampaignIdRouteImport } from './routes/api/condominiums/$condominiumId/messages/$campaignId'
+import { Route as ApiCondominiumsCondominiumIdMessagesPreviewRouteImport } from './routes/api/condominiums/$condominiumId/messages/preview'
+import { Route as ApiCondominiumsCondominiumIdParkingSpacesSpaceIdRouteImport } from './routes/api/condominiums/$condominiumId/parking-spaces/$spaceId'
+import { Route as ApiCondominiumsCondominiumIdRequestCategoriesCategoryIdRouteImport } from './routes/api/condominiums/$condominiumId/request-categories/$categoryId'
+import { Route as ApiCondominiumsCondominiumIdRequestsRequestIdRouteImport } from './routes/api/condominiums/$condominiumId/requests/$requestId'
+import { Route as ApiCondominiumsCondominiumIdReservableSpacesSpaceIdRouteImport } from './routes/api/condominiums/$condominiumId/reservable-spaces/$spaceId'
+import { Route as ApiCondominiumsCondominiumIdReservableSpacesHolidaysRouteImport } from './routes/api/condominiums/$condominiumId/reservable-spaces/holidays'
+import { Route as ApiCondominiumsCondominiumIdReservationsReservationIdRouteImport } from './routes/api/condominiums/$condominiumId/reservations/$reservationId'
+import { Route as ApiCondominiumsCondominiumIdUnitsUnitIdRouteImport } from './routes/api/condominiums/$condominiumId/units/$unitId'
+import { Route as ApiPlatformCondominiumsCondominiumIdPlanRouteImport } from './routes/api/platform/condominiums/$condominiumId/plan'
+import { Route as ApiCondominiumsCondominiumIdChecklistsChecklistIdActivateRouteImport } from './routes/api/condominiums/$condominiumId/checklists/$checklistId/activate'
+import { Route as ApiCondominiumsCondominiumIdChecklistsChecklistIdRunsRouteImport } from './routes/api/condominiums/$condominiumId/checklists/$checklistId/runs'
+import { Route as ApiCondominiumsCondominiumIdChecklistsRunsRunIdRouteImport } from './routes/api/condominiums/$condominiumId/checklists/runs/$runId'
+import { Route as ApiCondominiumsCondominiumIdCommitteesCommitteeIdMembersRouteImport } from './routes/api/condominiums/$condominiumId/committees/$committeeId/members'
+import { Route as ApiCondominiumsCondominiumIdInvitationsInvitationIdResendRouteImport } from './routes/api/condominiums/$condominiumId/invitations/$invitationId/resend'
+import { Route as ApiCondominiumsCondominiumIdMembersMembershipIdUnitsRouteImport } from './routes/api/condominiums/$condominiumId/members/$membershipId/units'
+import { Route as ApiCondominiumsCondominiumIdMessagesCampaignIdRetryRouteImport } from './routes/api/condominiums/$condominiumId/messages/$campaignId/retry'
+import { Route as ApiCondominiumsCondominiumIdParkingBuildingsBuildingIdSpacesRouteImport } from './routes/api/condominiums/$condominiumId/parking-buildings/$buildingId/spaces'
+import { Route as ApiCondominiumsCondominiumIdParkingSpacesSpaceIdAssignmentsRouteImport } from './routes/api/condominiums/$condominiumId/parking-spaces/$spaceId/assignments'
+import { Route as ApiCondominiumsCondominiumIdRequestsRequestIdActivityRouteImport } from './routes/api/condominiums/$condominiumId/requests/$requestId/activity'
+import { Route as ApiCondominiumsCondominiumIdRequestsRequestIdCommentsRouteImport } from './routes/api/condominiums/$condominiumId/requests/$requestId/comments'
+import { Route as ApiCondominiumsCondominiumIdReservableSpacesSpaceIdScheduleRouteImport } from './routes/api/condominiums/$condominiumId/reservable-spaces/$spaceId/schedule'
+import { Route as ApiCondominiumsCondominiumIdReservableSpacesHolidaysHolidayIdRouteImport } from './routes/api/condominiums/$condominiumId/reservable-spaces/holidays/$holidayId'
+import { Route as ApiCondominiumsCondominiumIdUnitsUnitIdMembersRouteImport } from './routes/api/condominiums/$condominiumId/units/$unitId/members'
+import { Route as ApiCondominiumsCondominiumIdUnitsUnitIdMembersMembershipIdRouteImport } from './routes/api/condominiums/$condominiumId/units/$unitId/members/$membershipId'
+import { Route as ApiCondominiumsCondominiumIdChecklistsRunsRunIdTasksTaskIdRouteImport } from './routes/api/condominiums/$condominiumId/checklists/runs/$runId/tasks/$taskId'
 
-const LayoutRoute = LayoutRouteImport.update({
+const LayoutRouteRoute = LayoutRouteRouteImport.update({
   id: '/_layout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IniciarSesionRoute = IniciarSesionRouteImport.update({
+  id: '/iniciar-sesion',
+  path: '/iniciar-sesion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnboardingRoute = OnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LayoutIndexRoute = LayoutIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => LayoutRoute,
+  getParentRoute: () => LayoutRouteRoute,
 } as any)
 const LayoutChecklistsRoute = LayoutChecklistsRouteImport.update({
   id: '/checklists',
   path: '/checklists',
-  getParentRoute: () => LayoutRoute,
+  getParentRoute: () => LayoutRouteRoute,
 } as any)
 const LayoutComitesRoute = LayoutComitesRouteImport.update({
   id: '/comites',
   path: '/comites',
-  getParentRoute: () => LayoutRoute,
+  getParentRoute: () => LayoutRouteRoute,
 } as any)
 const LayoutComunicadosRoute = LayoutComunicadosRouteImport.update({
   id: '/comunicados',
   path: '/comunicados',
-  getParentRoute: () => LayoutRoute,
+  getParentRoute: () => LayoutRouteRoute,
 } as any)
 const LayoutConfiguracionRoute = LayoutConfiguracionRouteImport.update({
   id: '/configuracion',
   path: '/configuracion',
-  getParentRoute: () => LayoutRoute,
+  getParentRoute: () => LayoutRouteRoute,
 } as any)
 const LayoutEstacionamientosRoute = LayoutEstacionamientosRouteImport.update({
   id: '/estacionamientos',
   path: '/estacionamientos',
-  getParentRoute: () => LayoutRoute,
+  getParentRoute: () => LayoutRouteRoute,
 } as any)
 const LayoutFilialesRoute = LayoutFilialesRouteImport.update({
   id: '/filiales',
   path: '/filiales',
-  getParentRoute: () => LayoutRoute,
+  getParentRoute: () => LayoutRouteRoute,
 } as any)
 const LayoutMensajeriaRoute = LayoutMensajeriaRouteImport.update({
   id: '/mensajeria',
   path: '/mensajeria',
-  getParentRoute: () => LayoutRoute,
+  getParentRoute: () => LayoutRouteRoute,
 } as any)
 const LayoutMiembrosRoute = LayoutMiembrosRouteImport.update({
   id: '/miembros',
   path: '/miembros',
-  getParentRoute: () => LayoutRoute,
+  getParentRoute: () => LayoutRouteRoute,
+} as any)
+const LayoutPlataformaRoute = LayoutPlataformaRouteImport.update({
+  id: '/plataforma',
+  path: '/plataforma',
+  getParentRoute: () => LayoutRouteRoute,
 } as any)
 const LayoutReservasRoute = LayoutReservasRouteImport.update({
   id: '/reservas',
   path: '/reservas',
-  getParentRoute: () => LayoutRoute,
+  getParentRoute: () => LayoutRouteRoute,
 } as any)
 const LayoutSolicitudesRoute = LayoutSolicitudesRouteImport.update({
   id: '/solicitudes',
   path: '/solicitudes',
-  getParentRoute: () => LayoutRoute,
+  getParentRoute: () => LayoutRouteRoute,
 } as any)
 const ApiCondominiumsRoute = ApiCondominiumsRouteImport.update({
   id: '/api/condominiums',
@@ -139,101 +172,159 @@ const ApiHealthRoute = ApiHealthRouteImport.update({
   path: '/api/health',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InvitacionesAceptarRoute = InvitacionesAceptarRouteImport.update({
+  id: '/invitaciones/aceptar',
+  path: '/invitaciones/aceptar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCondominiumsCondominiumIdRoute =
+  ApiCondominiumsCondominiumIdRouteImport.update({
+    id: '/$condominiumId',
+    path: '/$condominiumId',
+    getParentRoute: () => ApiCondominiumsRoute,
+  } as any)
+const ApiInvitationsAcceptRoute = ApiInvitationsAcceptRouteImport.update({
+  id: '/api/invitations/accept',
+  path: '/api/invitations/accept',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiInvitationsLookupRoute = ApiInvitationsLookupRouteImport.update({
+  id: '/api/invitations/lookup',
+  path: '/api/invitations/lookup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPlatformMeRoute = ApiPlatformMeRouteImport.update({
+  id: '/api/platform/me',
+  path: '/api/platform/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPlatformOverviewRoute = ApiPlatformOverviewRouteImport.update({
+  id: '/api/platform/overview',
+  path: '/api/platform/overview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPlatformPlansRoute = ApiPlatformPlansRouteImport.update({
+  id: '/api/platform/plans',
+  path: '/api/platform/plans',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiCondominiumsCondominiumIdAnnouncementsRoute =
   ApiCondominiumsCondominiumIdAnnouncementsRouteImport.update({
-    id: '/$condominiumId/announcements',
-    path: '/$condominiumId/announcements',
-    getParentRoute: () => ApiCondominiumsRoute,
+    id: '/announcements',
+    path: '/announcements',
+    getParentRoute: () => ApiCondominiumsCondominiumIdRoute,
   } as any)
 const ApiCondominiumsCondominiumIdChecklistsRoute =
   ApiCondominiumsCondominiumIdChecklistsRouteImport.update({
-    id: '/$condominiumId/checklists',
-    path: '/$condominiumId/checklists',
-    getParentRoute: () => ApiCondominiumsRoute,
+    id: '/checklists',
+    path: '/checklists',
+    getParentRoute: () => ApiCondominiumsCondominiumIdRoute,
   } as any)
 const ApiCondominiumsCondominiumIdCommitteesRoute =
   ApiCondominiumsCondominiumIdCommitteesRouteImport.update({
-    id: '/$condominiumId/committees',
-    path: '/$condominiumId/committees',
-    getParentRoute: () => ApiCondominiumsRoute,
+    id: '/committees',
+    path: '/committees',
+    getParentRoute: () => ApiCondominiumsCondominiumIdRoute,
+  } as any)
+const ApiCondominiumsCondominiumIdInvitationsRoute =
+  ApiCondominiumsCondominiumIdInvitationsRouteImport.update({
+    id: '/invitations',
+    path: '/invitations',
+    getParentRoute: () => ApiCondominiumsCondominiumIdRoute,
   } as any)
 const ApiCondominiumsCondominiumIdMailSettingsRoute =
   ApiCondominiumsCondominiumIdMailSettingsRouteImport.update({
-    id: '/$condominiumId/mail-settings',
-    path: '/$condominiumId/mail-settings',
-    getParentRoute: () => ApiCondominiumsRoute,
+    id: '/mail-settings',
+    path: '/mail-settings',
+    getParentRoute: () => ApiCondominiumsCondominiumIdRoute,
   } as any)
 const ApiCondominiumsCondominiumIdMailingListsRoute =
   ApiCondominiumsCondominiumIdMailingListsRouteImport.update({
-    id: '/$condominiumId/mailing-lists',
-    path: '/$condominiumId/mailing-lists',
-    getParentRoute: () => ApiCondominiumsRoute,
+    id: '/mailing-lists',
+    path: '/mailing-lists',
+    getParentRoute: () => ApiCondominiumsCondominiumIdRoute,
   } as any)
 const ApiCondominiumsCondominiumIdMembersRoute =
   ApiCondominiumsCondominiumIdMembersRouteImport.update({
-    id: '/$condominiumId/members',
-    path: '/$condominiumId/members',
-    getParentRoute: () => ApiCondominiumsRoute,
+    id: '/members',
+    path: '/members',
+    getParentRoute: () => ApiCondominiumsCondominiumIdRoute,
   } as any)
 const ApiCondominiumsCondominiumIdMessageTemplatesRoute =
   ApiCondominiumsCondominiumIdMessageTemplatesRouteImport.update({
-    id: '/$condominiumId/message-templates',
-    path: '/$condominiumId/message-templates',
-    getParentRoute: () => ApiCondominiumsRoute,
+    id: '/message-templates',
+    path: '/message-templates',
+    getParentRoute: () => ApiCondominiumsCondominiumIdRoute,
   } as any)
 const ApiCondominiumsCondominiumIdMessagesRoute =
   ApiCondominiumsCondominiumIdMessagesRouteImport.update({
-    id: '/$condominiumId/messages',
-    path: '/$condominiumId/messages',
-    getParentRoute: () => ApiCondominiumsRoute,
+    id: '/messages',
+    path: '/messages',
+    getParentRoute: () => ApiCondominiumsCondominiumIdRoute,
   } as any)
 const ApiCondominiumsCondominiumIdParkingBuildingsRoute =
   ApiCondominiumsCondominiumIdParkingBuildingsRouteImport.update({
-    id: '/$condominiumId/parking-buildings',
-    path: '/$condominiumId/parking-buildings',
-    getParentRoute: () => ApiCondominiumsRoute,
+    id: '/parking-buildings',
+    path: '/parking-buildings',
+    getParentRoute: () => ApiCondominiumsCondominiumIdRoute,
   } as any)
 const ApiCondominiumsCondominiumIdParkingSpacesRoute =
   ApiCondominiumsCondominiumIdParkingSpacesRouteImport.update({
-    id: '/$condominiumId/parking-spaces',
-    path: '/$condominiumId/parking-spaces',
-    getParentRoute: () => ApiCondominiumsRoute,
+    id: '/parking-spaces',
+    path: '/parking-spaces',
+    getParentRoute: () => ApiCondominiumsCondominiumIdRoute,
   } as any)
 const ApiCondominiumsCondominiumIdRequestCategoriesRoute =
   ApiCondominiumsCondominiumIdRequestCategoriesRouteImport.update({
-    id: '/$condominiumId/request-categories',
-    path: '/$condominiumId/request-categories',
-    getParentRoute: () => ApiCondominiumsRoute,
+    id: '/request-categories',
+    path: '/request-categories',
+    getParentRoute: () => ApiCondominiumsCondominiumIdRoute,
   } as any)
 const ApiCondominiumsCondominiumIdRequestsRoute =
   ApiCondominiumsCondominiumIdRequestsRouteImport.update({
-    id: '/$condominiumId/requests',
-    path: '/$condominiumId/requests',
-    getParentRoute: () => ApiCondominiumsRoute,
+    id: '/requests',
+    path: '/requests',
+    getParentRoute: () => ApiCondominiumsCondominiumIdRoute,
   } as any)
 const ApiCondominiumsCondominiumIdReservableSpacesRoute =
   ApiCondominiumsCondominiumIdReservableSpacesRouteImport.update({
-    id: '/$condominiumId/reservable-spaces',
-    path: '/$condominiumId/reservable-spaces',
-    getParentRoute: () => ApiCondominiumsRoute,
+    id: '/reservable-spaces',
+    path: '/reservable-spaces',
+    getParentRoute: () => ApiCondominiumsCondominiumIdRoute,
   } as any)
 const ApiCondominiumsCondominiumIdReservationsRoute =
   ApiCondominiumsCondominiumIdReservationsRouteImport.update({
-    id: '/$condominiumId/reservations',
-    path: '/$condominiumId/reservations',
-    getParentRoute: () => ApiCondominiumsRoute,
+    id: '/reservations',
+    path: '/reservations',
+    getParentRoute: () => ApiCondominiumsCondominiumIdRoute,
+  } as any)
+const ApiCondominiumsCondominiumIdSeatsRoute =
+  ApiCondominiumsCondominiumIdSeatsRouteImport.update({
+    id: '/seats',
+    path: '/seats',
+    getParentRoute: () => ApiCondominiumsCondominiumIdRoute,
   } as any)
 const ApiCondominiumsCondominiumIdUnitsRoute =
   ApiCondominiumsCondominiumIdUnitsRouteImport.update({
-    id: '/$condominiumId/units',
-    path: '/$condominiumId/units',
-    getParentRoute: () => ApiCondominiumsRoute,
+    id: '/units',
+    path: '/units',
+    getParentRoute: () => ApiCondominiumsCondominiumIdRoute,
   } as any)
+const ApiPlatformPlansPlanIdRoute = ApiPlatformPlansPlanIdRouteImport.update({
+  id: '/$planId',
+  path: '/$planId',
+  getParentRoute: () => ApiPlatformPlansRoute,
+} as any)
+const ApiPlatformUsersUserIdRoute = ApiPlatformUsersUserIdRouteImport.update({
+  id: '/api/platform/users/$userId',
+  path: '/api/platform/users/$userId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiCondominiumsCondominiumIdAnnouncementsAnnouncementIdRoute =
   ApiCondominiumsCondominiumIdAnnouncementsAnnouncementIdRouteImport.update({
     id: '/$announcementId',
@@ -260,15 +351,21 @@ const ApiCondominiumsCondominiumIdCommitteesCommitteeIdRoute =
   } as any)
 const ApiCondominiumsCondominiumIdFilialImportApplyRoute =
   ApiCondominiumsCondominiumIdFilialImportApplyRouteImport.update({
-    id: '/$condominiumId/filial-import/apply',
-    path: '/$condominiumId/filial-import/apply',
-    getParentRoute: () => ApiCondominiumsRoute,
+    id: '/filial-import/apply',
+    path: '/filial-import/apply',
+    getParentRoute: () => ApiCondominiumsCondominiumIdRoute,
   } as any)
 const ApiCondominiumsCondominiumIdFilialImportPreviewRoute =
   ApiCondominiumsCondominiumIdFilialImportPreviewRouteImport.update({
-    id: '/$condominiumId/filial-import/preview',
-    path: '/$condominiumId/filial-import/preview',
-    getParentRoute: () => ApiCondominiumsRoute,
+    id: '/filial-import/preview',
+    path: '/filial-import/preview',
+    getParentRoute: () => ApiCondominiumsCondominiumIdRoute,
+  } as any)
+const ApiCondominiumsCondominiumIdInvitationsInvitationIdRoute =
+  ApiCondominiumsCondominiumIdInvitationsInvitationIdRouteImport.update({
+    id: '/$invitationId',
+    path: '/$invitationId',
+    getParentRoute: () => ApiCondominiumsCondominiumIdInvitationsRoute,
   } as any)
 const ApiCondominiumsCondominiumIdMembersMembershipIdRoute =
   ApiCondominiumsCondominiumIdMembersMembershipIdRouteImport.update({
@@ -330,6 +427,12 @@ const ApiCondominiumsCondominiumIdUnitsUnitIdRoute =
     path: '/$unitId',
     getParentRoute: () => ApiCondominiumsCondominiumIdUnitsRoute,
   } as any)
+const ApiPlatformCondominiumsCondominiumIdPlanRoute =
+  ApiPlatformCondominiumsCondominiumIdPlanRouteImport.update({
+    id: '/api/platform/condominiums/$condominiumId/plan',
+    path: '/api/platform/condominiums/$condominiumId/plan',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiCondominiumsCondominiumIdChecklistsChecklistIdActivateRoute =
   ApiCondominiumsCondominiumIdChecklistsChecklistIdActivateRouteImport.update({
     id: '/activate',
@@ -356,6 +459,19 @@ const ApiCondominiumsCondominiumIdCommitteesCommitteeIdMembersRoute =
     path: '/members',
     getParentRoute: () =>
       ApiCondominiumsCondominiumIdCommitteesCommitteeIdRoute,
+  } as any)
+const ApiCondominiumsCondominiumIdInvitationsInvitationIdResendRoute =
+  ApiCondominiumsCondominiumIdInvitationsInvitationIdResendRouteImport.update({
+    id: '/resend',
+    path: '/resend',
+    getParentRoute: () =>
+      ApiCondominiumsCondominiumIdInvitationsInvitationIdRoute,
+  } as any)
+const ApiCondominiumsCondominiumIdMembersMembershipIdUnitsRoute =
+  ApiCondominiumsCondominiumIdMembersMembershipIdUnitsRouteImport.update({
+    id: '/units',
+    path: '/units',
+    getParentRoute: () => ApiCondominiumsCondominiumIdMembersMembershipIdRoute,
   } as any)
 const ApiCondominiumsCondominiumIdMessagesCampaignIdRetryRoute =
   ApiCondominiumsCondominiumIdMessagesCampaignIdRetryRouteImport.update({
@@ -431,6 +547,8 @@ const ApiCondominiumsCondominiumIdChecklistsRunsRunIdTasksTaskIdRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof LayoutIndexRoute
+  '/iniciar-sesion': typeof IniciarSesionRoute
+  '/onboarding': typeof OnboardingRoute
   '/checklists': typeof LayoutChecklistsRoute
   '/comites': typeof LayoutComitesRoute
   '/comunicados': typeof LayoutComunicadosRoute
@@ -439,14 +557,23 @@ export interface FileRoutesByFullPath {
   '/filiales': typeof LayoutFilialesRoute
   '/mensajeria': typeof LayoutMensajeriaRoute
   '/miembros': typeof LayoutMiembrosRoute
+  '/plataforma': typeof LayoutPlataformaRoute
   '/reservas': typeof LayoutReservasRoute
   '/solicitudes': typeof LayoutSolicitudesRoute
   '/api/condominiums': typeof ApiCondominiumsRouteWithChildren
   '/api/health': typeof ApiHealthRoute
+  '/invitaciones/aceptar': typeof InvitacionesAceptarRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/condominiums/$condominiumId': typeof ApiCondominiumsCondominiumIdRouteWithChildren
+  '/api/invitations/accept': typeof ApiInvitationsAcceptRoute
+  '/api/invitations/lookup': typeof ApiInvitationsLookupRoute
+  '/api/platform/me': typeof ApiPlatformMeRoute
+  '/api/platform/overview': typeof ApiPlatformOverviewRoute
+  '/api/platform/plans': typeof ApiPlatformPlansRouteWithChildren
   '/api/condominiums/$condominiumId/announcements': typeof ApiCondominiumsCondominiumIdAnnouncementsRouteWithChildren
   '/api/condominiums/$condominiumId/checklists': typeof ApiCondominiumsCondominiumIdChecklistsRouteWithChildren
   '/api/condominiums/$condominiumId/committees': typeof ApiCondominiumsCondominiumIdCommitteesRouteWithChildren
+  '/api/condominiums/$condominiumId/invitations': typeof ApiCondominiumsCondominiumIdInvitationsRouteWithChildren
   '/api/condominiums/$condominiumId/mail-settings': typeof ApiCondominiumsCondominiumIdMailSettingsRoute
   '/api/condominiums/$condominiumId/mailing-lists': typeof ApiCondominiumsCondominiumIdMailingListsRoute
   '/api/condominiums/$condominiumId/members': typeof ApiCondominiumsCondominiumIdMembersRouteWithChildren
@@ -458,14 +585,18 @@ export interface FileRoutesByFullPath {
   '/api/condominiums/$condominiumId/requests': typeof ApiCondominiumsCondominiumIdRequestsRouteWithChildren
   '/api/condominiums/$condominiumId/reservable-spaces': typeof ApiCondominiumsCondominiumIdReservableSpacesRouteWithChildren
   '/api/condominiums/$condominiumId/reservations': typeof ApiCondominiumsCondominiumIdReservationsRouteWithChildren
+  '/api/condominiums/$condominiumId/seats': typeof ApiCondominiumsCondominiumIdSeatsRoute
   '/api/condominiums/$condominiumId/units': typeof ApiCondominiumsCondominiumIdUnitsRouteWithChildren
+  '/api/platform/plans/$planId': typeof ApiPlatformPlansPlanIdRoute
+  '/api/platform/users/$userId': typeof ApiPlatformUsersUserIdRoute
   '/api/condominiums/$condominiumId/announcements/$announcementId': typeof ApiCondominiumsCondominiumIdAnnouncementsAnnouncementIdRoute
   '/api/condominiums/$condominiumId/checklists/$checklistId': typeof ApiCondominiumsCondominiumIdChecklistsChecklistIdRouteWithChildren
   '/api/condominiums/$condominiumId/checklists/runs': typeof ApiCondominiumsCondominiumIdChecklistsRunsRouteWithChildren
   '/api/condominiums/$condominiumId/committees/$committeeId': typeof ApiCondominiumsCondominiumIdCommitteesCommitteeIdRouteWithChildren
   '/api/condominiums/$condominiumId/filial-import/apply': typeof ApiCondominiumsCondominiumIdFilialImportApplyRoute
   '/api/condominiums/$condominiumId/filial-import/preview': typeof ApiCondominiumsCondominiumIdFilialImportPreviewRoute
-  '/api/condominiums/$condominiumId/members/$membershipId': typeof ApiCondominiumsCondominiumIdMembersMembershipIdRoute
+  '/api/condominiums/$condominiumId/invitations/$invitationId': typeof ApiCondominiumsCondominiumIdInvitationsInvitationIdRouteWithChildren
+  '/api/condominiums/$condominiumId/members/$membershipId': typeof ApiCondominiumsCondominiumIdMembersMembershipIdRouteWithChildren
   '/api/condominiums/$condominiumId/messages/$campaignId': typeof ApiCondominiumsCondominiumIdMessagesCampaignIdRouteWithChildren
   '/api/condominiums/$condominiumId/messages/preview': typeof ApiCondominiumsCondominiumIdMessagesPreviewRoute
   '/api/condominiums/$condominiumId/parking-spaces/$spaceId': typeof ApiCondominiumsCondominiumIdParkingSpacesSpaceIdRouteWithChildren
@@ -475,10 +606,13 @@ export interface FileRoutesByFullPath {
   '/api/condominiums/$condominiumId/reservable-spaces/holidays': typeof ApiCondominiumsCondominiumIdReservableSpacesHolidaysRouteWithChildren
   '/api/condominiums/$condominiumId/reservations/$reservationId': typeof ApiCondominiumsCondominiumIdReservationsReservationIdRoute
   '/api/condominiums/$condominiumId/units/$unitId': typeof ApiCondominiumsCondominiumIdUnitsUnitIdRouteWithChildren
+  '/api/platform/condominiums/$condominiumId/plan': typeof ApiPlatformCondominiumsCondominiumIdPlanRoute
   '/api/condominiums/$condominiumId/checklists/$checklistId/activate': typeof ApiCondominiumsCondominiumIdChecklistsChecklistIdActivateRoute
   '/api/condominiums/$condominiumId/checklists/$checklistId/runs': typeof ApiCondominiumsCondominiumIdChecklistsChecklistIdRunsRoute
   '/api/condominiums/$condominiumId/checklists/runs/$runId': typeof ApiCondominiumsCondominiumIdChecklistsRunsRunIdRouteWithChildren
   '/api/condominiums/$condominiumId/committees/$committeeId/members': typeof ApiCondominiumsCondominiumIdCommitteesCommitteeIdMembersRoute
+  '/api/condominiums/$condominiumId/invitations/$invitationId/resend': typeof ApiCondominiumsCondominiumIdInvitationsInvitationIdResendRoute
+  '/api/condominiums/$condominiumId/members/$membershipId/units': typeof ApiCondominiumsCondominiumIdMembersMembershipIdUnitsRoute
   '/api/condominiums/$condominiumId/messages/$campaignId/retry': typeof ApiCondominiumsCondominiumIdMessagesCampaignIdRetryRoute
   '/api/condominiums/$condominiumId/parking-buildings/$buildingId/spaces': typeof ApiCondominiumsCondominiumIdParkingBuildingsBuildingIdSpacesRoute
   '/api/condominiums/$condominiumId/parking-spaces/$spaceId/assignments': typeof ApiCondominiumsCondominiumIdParkingSpacesSpaceIdAssignmentsRoute
@@ -491,6 +625,8 @@ export interface FileRoutesByFullPath {
   '/api/condominiums/$condominiumId/checklists/runs/$runId/tasks/$taskId': typeof ApiCondominiumsCondominiumIdChecklistsRunsRunIdTasksTaskIdRoute
 }
 export interface FileRoutesByTo {
+  '/iniciar-sesion': typeof IniciarSesionRoute
+  '/onboarding': typeof OnboardingRoute
   '/checklists': typeof LayoutChecklistsRoute
   '/comites': typeof LayoutComitesRoute
   '/comunicados': typeof LayoutComunicadosRoute
@@ -499,15 +635,24 @@ export interface FileRoutesByTo {
   '/filiales': typeof LayoutFilialesRoute
   '/mensajeria': typeof LayoutMensajeriaRoute
   '/miembros': typeof LayoutMiembrosRoute
+  '/plataforma': typeof LayoutPlataformaRoute
   '/reservas': typeof LayoutReservasRoute
   '/solicitudes': typeof LayoutSolicitudesRoute
   '/api/condominiums': typeof ApiCondominiumsRouteWithChildren
   '/api/health': typeof ApiHealthRoute
+  '/invitaciones/aceptar': typeof InvitacionesAceptarRoute
   '/': typeof LayoutIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/condominiums/$condominiumId': typeof ApiCondominiumsCondominiumIdRouteWithChildren
+  '/api/invitations/accept': typeof ApiInvitationsAcceptRoute
+  '/api/invitations/lookup': typeof ApiInvitationsLookupRoute
+  '/api/platform/me': typeof ApiPlatformMeRoute
+  '/api/platform/overview': typeof ApiPlatformOverviewRoute
+  '/api/platform/plans': typeof ApiPlatformPlansRouteWithChildren
   '/api/condominiums/$condominiumId/announcements': typeof ApiCondominiumsCondominiumIdAnnouncementsRouteWithChildren
   '/api/condominiums/$condominiumId/checklists': typeof ApiCondominiumsCondominiumIdChecklistsRouteWithChildren
   '/api/condominiums/$condominiumId/committees': typeof ApiCondominiumsCondominiumIdCommitteesRouteWithChildren
+  '/api/condominiums/$condominiumId/invitations': typeof ApiCondominiumsCondominiumIdInvitationsRouteWithChildren
   '/api/condominiums/$condominiumId/mail-settings': typeof ApiCondominiumsCondominiumIdMailSettingsRoute
   '/api/condominiums/$condominiumId/mailing-lists': typeof ApiCondominiumsCondominiumIdMailingListsRoute
   '/api/condominiums/$condominiumId/members': typeof ApiCondominiumsCondominiumIdMembersRouteWithChildren
@@ -519,14 +664,18 @@ export interface FileRoutesByTo {
   '/api/condominiums/$condominiumId/requests': typeof ApiCondominiumsCondominiumIdRequestsRouteWithChildren
   '/api/condominiums/$condominiumId/reservable-spaces': typeof ApiCondominiumsCondominiumIdReservableSpacesRouteWithChildren
   '/api/condominiums/$condominiumId/reservations': typeof ApiCondominiumsCondominiumIdReservationsRouteWithChildren
+  '/api/condominiums/$condominiumId/seats': typeof ApiCondominiumsCondominiumIdSeatsRoute
   '/api/condominiums/$condominiumId/units': typeof ApiCondominiumsCondominiumIdUnitsRouteWithChildren
+  '/api/platform/plans/$planId': typeof ApiPlatformPlansPlanIdRoute
+  '/api/platform/users/$userId': typeof ApiPlatformUsersUserIdRoute
   '/api/condominiums/$condominiumId/announcements/$announcementId': typeof ApiCondominiumsCondominiumIdAnnouncementsAnnouncementIdRoute
   '/api/condominiums/$condominiumId/checklists/$checklistId': typeof ApiCondominiumsCondominiumIdChecklistsChecklistIdRouteWithChildren
   '/api/condominiums/$condominiumId/checklists/runs': typeof ApiCondominiumsCondominiumIdChecklistsRunsRouteWithChildren
   '/api/condominiums/$condominiumId/committees/$committeeId': typeof ApiCondominiumsCondominiumIdCommitteesCommitteeIdRouteWithChildren
   '/api/condominiums/$condominiumId/filial-import/apply': typeof ApiCondominiumsCondominiumIdFilialImportApplyRoute
   '/api/condominiums/$condominiumId/filial-import/preview': typeof ApiCondominiumsCondominiumIdFilialImportPreviewRoute
-  '/api/condominiums/$condominiumId/members/$membershipId': typeof ApiCondominiumsCondominiumIdMembersMembershipIdRoute
+  '/api/condominiums/$condominiumId/invitations/$invitationId': typeof ApiCondominiumsCondominiumIdInvitationsInvitationIdRouteWithChildren
+  '/api/condominiums/$condominiumId/members/$membershipId': typeof ApiCondominiumsCondominiumIdMembersMembershipIdRouteWithChildren
   '/api/condominiums/$condominiumId/messages/$campaignId': typeof ApiCondominiumsCondominiumIdMessagesCampaignIdRouteWithChildren
   '/api/condominiums/$condominiumId/messages/preview': typeof ApiCondominiumsCondominiumIdMessagesPreviewRoute
   '/api/condominiums/$condominiumId/parking-spaces/$spaceId': typeof ApiCondominiumsCondominiumIdParkingSpacesSpaceIdRouteWithChildren
@@ -536,10 +685,13 @@ export interface FileRoutesByTo {
   '/api/condominiums/$condominiumId/reservable-spaces/holidays': typeof ApiCondominiumsCondominiumIdReservableSpacesHolidaysRouteWithChildren
   '/api/condominiums/$condominiumId/reservations/$reservationId': typeof ApiCondominiumsCondominiumIdReservationsReservationIdRoute
   '/api/condominiums/$condominiumId/units/$unitId': typeof ApiCondominiumsCondominiumIdUnitsUnitIdRouteWithChildren
+  '/api/platform/condominiums/$condominiumId/plan': typeof ApiPlatformCondominiumsCondominiumIdPlanRoute
   '/api/condominiums/$condominiumId/checklists/$checklistId/activate': typeof ApiCondominiumsCondominiumIdChecklistsChecklistIdActivateRoute
   '/api/condominiums/$condominiumId/checklists/$checklistId/runs': typeof ApiCondominiumsCondominiumIdChecklistsChecklistIdRunsRoute
   '/api/condominiums/$condominiumId/checklists/runs/$runId': typeof ApiCondominiumsCondominiumIdChecklistsRunsRunIdRouteWithChildren
   '/api/condominiums/$condominiumId/committees/$committeeId/members': typeof ApiCondominiumsCondominiumIdCommitteesCommitteeIdMembersRoute
+  '/api/condominiums/$condominiumId/invitations/$invitationId/resend': typeof ApiCondominiumsCondominiumIdInvitationsInvitationIdResendRoute
+  '/api/condominiums/$condominiumId/members/$membershipId/units': typeof ApiCondominiumsCondominiumIdMembersMembershipIdUnitsRoute
   '/api/condominiums/$condominiumId/messages/$campaignId/retry': typeof ApiCondominiumsCondominiumIdMessagesCampaignIdRetryRoute
   '/api/condominiums/$condominiumId/parking-buildings/$buildingId/spaces': typeof ApiCondominiumsCondominiumIdParkingBuildingsBuildingIdSpacesRoute
   '/api/condominiums/$condominiumId/parking-spaces/$spaceId/assignments': typeof ApiCondominiumsCondominiumIdParkingSpacesSpaceIdAssignmentsRoute
@@ -553,7 +705,9 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/_layout': typeof LayoutRouteWithChildren
+  '/_layout': typeof LayoutRouteRouteWithChildren
+  '/iniciar-sesion': typeof IniciarSesionRoute
+  '/onboarding': typeof OnboardingRoute
   '/_layout/checklists': typeof LayoutChecklistsRoute
   '/_layout/comites': typeof LayoutComitesRoute
   '/_layout/comunicados': typeof LayoutComunicadosRoute
@@ -562,15 +716,24 @@ export interface FileRoutesById {
   '/_layout/filiales': typeof LayoutFilialesRoute
   '/_layout/mensajeria': typeof LayoutMensajeriaRoute
   '/_layout/miembros': typeof LayoutMiembrosRoute
+  '/_layout/plataforma': typeof LayoutPlataformaRoute
   '/_layout/reservas': typeof LayoutReservasRoute
   '/_layout/solicitudes': typeof LayoutSolicitudesRoute
   '/api/condominiums': typeof ApiCondominiumsRouteWithChildren
   '/api/health': typeof ApiHealthRoute
+  '/invitaciones/aceptar': typeof InvitacionesAceptarRoute
   '/_layout/': typeof LayoutIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/condominiums/$condominiumId': typeof ApiCondominiumsCondominiumIdRouteWithChildren
+  '/api/invitations/accept': typeof ApiInvitationsAcceptRoute
+  '/api/invitations/lookup': typeof ApiInvitationsLookupRoute
+  '/api/platform/me': typeof ApiPlatformMeRoute
+  '/api/platform/overview': typeof ApiPlatformOverviewRoute
+  '/api/platform/plans': typeof ApiPlatformPlansRouteWithChildren
   '/api/condominiums/$condominiumId/announcements': typeof ApiCondominiumsCondominiumIdAnnouncementsRouteWithChildren
   '/api/condominiums/$condominiumId/checklists': typeof ApiCondominiumsCondominiumIdChecklistsRouteWithChildren
   '/api/condominiums/$condominiumId/committees': typeof ApiCondominiumsCondominiumIdCommitteesRouteWithChildren
+  '/api/condominiums/$condominiumId/invitations': typeof ApiCondominiumsCondominiumIdInvitationsRouteWithChildren
   '/api/condominiums/$condominiumId/mail-settings': typeof ApiCondominiumsCondominiumIdMailSettingsRoute
   '/api/condominiums/$condominiumId/mailing-lists': typeof ApiCondominiumsCondominiumIdMailingListsRoute
   '/api/condominiums/$condominiumId/members': typeof ApiCondominiumsCondominiumIdMembersRouteWithChildren
@@ -582,14 +745,18 @@ export interface FileRoutesById {
   '/api/condominiums/$condominiumId/requests': typeof ApiCondominiumsCondominiumIdRequestsRouteWithChildren
   '/api/condominiums/$condominiumId/reservable-spaces': typeof ApiCondominiumsCondominiumIdReservableSpacesRouteWithChildren
   '/api/condominiums/$condominiumId/reservations': typeof ApiCondominiumsCondominiumIdReservationsRouteWithChildren
+  '/api/condominiums/$condominiumId/seats': typeof ApiCondominiumsCondominiumIdSeatsRoute
   '/api/condominiums/$condominiumId/units': typeof ApiCondominiumsCondominiumIdUnitsRouteWithChildren
+  '/api/platform/plans/$planId': typeof ApiPlatformPlansPlanIdRoute
+  '/api/platform/users/$userId': typeof ApiPlatformUsersUserIdRoute
   '/api/condominiums/$condominiumId/announcements/$announcementId': typeof ApiCondominiumsCondominiumIdAnnouncementsAnnouncementIdRoute
   '/api/condominiums/$condominiumId/checklists/$checklistId': typeof ApiCondominiumsCondominiumIdChecklistsChecklistIdRouteWithChildren
   '/api/condominiums/$condominiumId/checklists/runs': typeof ApiCondominiumsCondominiumIdChecklistsRunsRouteWithChildren
   '/api/condominiums/$condominiumId/committees/$committeeId': typeof ApiCondominiumsCondominiumIdCommitteesCommitteeIdRouteWithChildren
   '/api/condominiums/$condominiumId/filial-import/apply': typeof ApiCondominiumsCondominiumIdFilialImportApplyRoute
   '/api/condominiums/$condominiumId/filial-import/preview': typeof ApiCondominiumsCondominiumIdFilialImportPreviewRoute
-  '/api/condominiums/$condominiumId/members/$membershipId': typeof ApiCondominiumsCondominiumIdMembersMembershipIdRoute
+  '/api/condominiums/$condominiumId/invitations/$invitationId': typeof ApiCondominiumsCondominiumIdInvitationsInvitationIdRouteWithChildren
+  '/api/condominiums/$condominiumId/members/$membershipId': typeof ApiCondominiumsCondominiumIdMembersMembershipIdRouteWithChildren
   '/api/condominiums/$condominiumId/messages/$campaignId': typeof ApiCondominiumsCondominiumIdMessagesCampaignIdRouteWithChildren
   '/api/condominiums/$condominiumId/messages/preview': typeof ApiCondominiumsCondominiumIdMessagesPreviewRoute
   '/api/condominiums/$condominiumId/parking-spaces/$spaceId': typeof ApiCondominiumsCondominiumIdParkingSpacesSpaceIdRouteWithChildren
@@ -599,10 +766,13 @@ export interface FileRoutesById {
   '/api/condominiums/$condominiumId/reservable-spaces/holidays': typeof ApiCondominiumsCondominiumIdReservableSpacesHolidaysRouteWithChildren
   '/api/condominiums/$condominiumId/reservations/$reservationId': typeof ApiCondominiumsCondominiumIdReservationsReservationIdRoute
   '/api/condominiums/$condominiumId/units/$unitId': typeof ApiCondominiumsCondominiumIdUnitsUnitIdRouteWithChildren
+  '/api/platform/condominiums/$condominiumId/plan': typeof ApiPlatformCondominiumsCondominiumIdPlanRoute
   '/api/condominiums/$condominiumId/checklists/$checklistId/activate': typeof ApiCondominiumsCondominiumIdChecklistsChecklistIdActivateRoute
   '/api/condominiums/$condominiumId/checklists/$checklistId/runs': typeof ApiCondominiumsCondominiumIdChecklistsChecklistIdRunsRoute
   '/api/condominiums/$condominiumId/checklists/runs/$runId': typeof ApiCondominiumsCondominiumIdChecklistsRunsRunIdRouteWithChildren
   '/api/condominiums/$condominiumId/committees/$committeeId/members': typeof ApiCondominiumsCondominiumIdCommitteesCommitteeIdMembersRoute
+  '/api/condominiums/$condominiumId/invitations/$invitationId/resend': typeof ApiCondominiumsCondominiumIdInvitationsInvitationIdResendRoute
+  '/api/condominiums/$condominiumId/members/$membershipId/units': typeof ApiCondominiumsCondominiumIdMembersMembershipIdUnitsRoute
   '/api/condominiums/$condominiumId/messages/$campaignId/retry': typeof ApiCondominiumsCondominiumIdMessagesCampaignIdRetryRoute
   '/api/condominiums/$condominiumId/parking-buildings/$buildingId/spaces': typeof ApiCondominiumsCondominiumIdParkingBuildingsBuildingIdSpacesRoute
   '/api/condominiums/$condominiumId/parking-spaces/$spaceId/assignments': typeof ApiCondominiumsCondominiumIdParkingSpacesSpaceIdAssignmentsRoute
@@ -618,6 +788,8 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/iniciar-sesion'
+    | '/onboarding'
     | '/checklists'
     | '/comites'
     | '/comunicados'
@@ -626,14 +798,23 @@ export interface FileRouteTypes {
     | '/filiales'
     | '/mensajeria'
     | '/miembros'
+    | '/plataforma'
     | '/reservas'
     | '/solicitudes'
     | '/api/condominiums'
     | '/api/health'
+    | '/invitaciones/aceptar'
     | '/api/auth/$'
+    | '/api/condominiums/$condominiumId'
+    | '/api/invitations/accept'
+    | '/api/invitations/lookup'
+    | '/api/platform/me'
+    | '/api/platform/overview'
+    | '/api/platform/plans'
     | '/api/condominiums/$condominiumId/announcements'
     | '/api/condominiums/$condominiumId/checklists'
     | '/api/condominiums/$condominiumId/committees'
+    | '/api/condominiums/$condominiumId/invitations'
     | '/api/condominiums/$condominiumId/mail-settings'
     | '/api/condominiums/$condominiumId/mailing-lists'
     | '/api/condominiums/$condominiumId/members'
@@ -645,13 +826,17 @@ export interface FileRouteTypes {
     | '/api/condominiums/$condominiumId/requests'
     | '/api/condominiums/$condominiumId/reservable-spaces'
     | '/api/condominiums/$condominiumId/reservations'
+    | '/api/condominiums/$condominiumId/seats'
     | '/api/condominiums/$condominiumId/units'
+    | '/api/platform/plans/$planId'
+    | '/api/platform/users/$userId'
     | '/api/condominiums/$condominiumId/announcements/$announcementId'
     | '/api/condominiums/$condominiumId/checklists/$checklistId'
     | '/api/condominiums/$condominiumId/checklists/runs'
     | '/api/condominiums/$condominiumId/committees/$committeeId'
     | '/api/condominiums/$condominiumId/filial-import/apply'
     | '/api/condominiums/$condominiumId/filial-import/preview'
+    | '/api/condominiums/$condominiumId/invitations/$invitationId'
     | '/api/condominiums/$condominiumId/members/$membershipId'
     | '/api/condominiums/$condominiumId/messages/$campaignId'
     | '/api/condominiums/$condominiumId/messages/preview'
@@ -662,10 +847,13 @@ export interface FileRouteTypes {
     | '/api/condominiums/$condominiumId/reservable-spaces/holidays'
     | '/api/condominiums/$condominiumId/reservations/$reservationId'
     | '/api/condominiums/$condominiumId/units/$unitId'
+    | '/api/platform/condominiums/$condominiumId/plan'
     | '/api/condominiums/$condominiumId/checklists/$checklistId/activate'
     | '/api/condominiums/$condominiumId/checklists/$checklistId/runs'
     | '/api/condominiums/$condominiumId/checklists/runs/$runId'
     | '/api/condominiums/$condominiumId/committees/$committeeId/members'
+    | '/api/condominiums/$condominiumId/invitations/$invitationId/resend'
+    | '/api/condominiums/$condominiumId/members/$membershipId/units'
     | '/api/condominiums/$condominiumId/messages/$campaignId/retry'
     | '/api/condominiums/$condominiumId/parking-buildings/$buildingId/spaces'
     | '/api/condominiums/$condominiumId/parking-spaces/$spaceId/assignments'
@@ -678,6 +866,8 @@ export interface FileRouteTypes {
     | '/api/condominiums/$condominiumId/checklists/runs/$runId/tasks/$taskId'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/iniciar-sesion'
+    | '/onboarding'
     | '/checklists'
     | '/comites'
     | '/comunicados'
@@ -686,15 +876,24 @@ export interface FileRouteTypes {
     | '/filiales'
     | '/mensajeria'
     | '/miembros'
+    | '/plataforma'
     | '/reservas'
     | '/solicitudes'
     | '/api/condominiums'
     | '/api/health'
+    | '/invitaciones/aceptar'
     | '/'
     | '/api/auth/$'
+    | '/api/condominiums/$condominiumId'
+    | '/api/invitations/accept'
+    | '/api/invitations/lookup'
+    | '/api/platform/me'
+    | '/api/platform/overview'
+    | '/api/platform/plans'
     | '/api/condominiums/$condominiumId/announcements'
     | '/api/condominiums/$condominiumId/checklists'
     | '/api/condominiums/$condominiumId/committees'
+    | '/api/condominiums/$condominiumId/invitations'
     | '/api/condominiums/$condominiumId/mail-settings'
     | '/api/condominiums/$condominiumId/mailing-lists'
     | '/api/condominiums/$condominiumId/members'
@@ -706,13 +905,17 @@ export interface FileRouteTypes {
     | '/api/condominiums/$condominiumId/requests'
     | '/api/condominiums/$condominiumId/reservable-spaces'
     | '/api/condominiums/$condominiumId/reservations'
+    | '/api/condominiums/$condominiumId/seats'
     | '/api/condominiums/$condominiumId/units'
+    | '/api/platform/plans/$planId'
+    | '/api/platform/users/$userId'
     | '/api/condominiums/$condominiumId/announcements/$announcementId'
     | '/api/condominiums/$condominiumId/checklists/$checklistId'
     | '/api/condominiums/$condominiumId/checklists/runs'
     | '/api/condominiums/$condominiumId/committees/$committeeId'
     | '/api/condominiums/$condominiumId/filial-import/apply'
     | '/api/condominiums/$condominiumId/filial-import/preview'
+    | '/api/condominiums/$condominiumId/invitations/$invitationId'
     | '/api/condominiums/$condominiumId/members/$membershipId'
     | '/api/condominiums/$condominiumId/messages/$campaignId'
     | '/api/condominiums/$condominiumId/messages/preview'
@@ -723,10 +926,13 @@ export interface FileRouteTypes {
     | '/api/condominiums/$condominiumId/reservable-spaces/holidays'
     | '/api/condominiums/$condominiumId/reservations/$reservationId'
     | '/api/condominiums/$condominiumId/units/$unitId'
+    | '/api/platform/condominiums/$condominiumId/plan'
     | '/api/condominiums/$condominiumId/checklists/$checklistId/activate'
     | '/api/condominiums/$condominiumId/checklists/$checklistId/runs'
     | '/api/condominiums/$condominiumId/checklists/runs/$runId'
     | '/api/condominiums/$condominiumId/committees/$committeeId/members'
+    | '/api/condominiums/$condominiumId/invitations/$invitationId/resend'
+    | '/api/condominiums/$condominiumId/members/$membershipId/units'
     | '/api/condominiums/$condominiumId/messages/$campaignId/retry'
     | '/api/condominiums/$condominiumId/parking-buildings/$buildingId/spaces'
     | '/api/condominiums/$condominiumId/parking-spaces/$spaceId/assignments'
@@ -740,6 +946,8 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/_layout'
+    | '/iniciar-sesion'
+    | '/onboarding'
     | '/_layout/checklists'
     | '/_layout/comites'
     | '/_layout/comunicados'
@@ -748,15 +956,24 @@ export interface FileRouteTypes {
     | '/_layout/filiales'
     | '/_layout/mensajeria'
     | '/_layout/miembros'
+    | '/_layout/plataforma'
     | '/_layout/reservas'
     | '/_layout/solicitudes'
     | '/api/condominiums'
     | '/api/health'
+    | '/invitaciones/aceptar'
     | '/_layout/'
     | '/api/auth/$'
+    | '/api/condominiums/$condominiumId'
+    | '/api/invitations/accept'
+    | '/api/invitations/lookup'
+    | '/api/platform/me'
+    | '/api/platform/overview'
+    | '/api/platform/plans'
     | '/api/condominiums/$condominiumId/announcements'
     | '/api/condominiums/$condominiumId/checklists'
     | '/api/condominiums/$condominiumId/committees'
+    | '/api/condominiums/$condominiumId/invitations'
     | '/api/condominiums/$condominiumId/mail-settings'
     | '/api/condominiums/$condominiumId/mailing-lists'
     | '/api/condominiums/$condominiumId/members'
@@ -768,13 +985,17 @@ export interface FileRouteTypes {
     | '/api/condominiums/$condominiumId/requests'
     | '/api/condominiums/$condominiumId/reservable-spaces'
     | '/api/condominiums/$condominiumId/reservations'
+    | '/api/condominiums/$condominiumId/seats'
     | '/api/condominiums/$condominiumId/units'
+    | '/api/platform/plans/$planId'
+    | '/api/platform/users/$userId'
     | '/api/condominiums/$condominiumId/announcements/$announcementId'
     | '/api/condominiums/$condominiumId/checklists/$checklistId'
     | '/api/condominiums/$condominiumId/checklists/runs'
     | '/api/condominiums/$condominiumId/committees/$committeeId'
     | '/api/condominiums/$condominiumId/filial-import/apply'
     | '/api/condominiums/$condominiumId/filial-import/preview'
+    | '/api/condominiums/$condominiumId/invitations/$invitationId'
     | '/api/condominiums/$condominiumId/members/$membershipId'
     | '/api/condominiums/$condominiumId/messages/$campaignId'
     | '/api/condominiums/$condominiumId/messages/preview'
@@ -785,10 +1006,13 @@ export interface FileRouteTypes {
     | '/api/condominiums/$condominiumId/reservable-spaces/holidays'
     | '/api/condominiums/$condominiumId/reservations/$reservationId'
     | '/api/condominiums/$condominiumId/units/$unitId'
+    | '/api/platform/condominiums/$condominiumId/plan'
     | '/api/condominiums/$condominiumId/checklists/$checklistId/activate'
     | '/api/condominiums/$condominiumId/checklists/$checklistId/runs'
     | '/api/condominiums/$condominiumId/checklists/runs/$runId'
     | '/api/condominiums/$condominiumId/committees/$committeeId/members'
+    | '/api/condominiums/$condominiumId/invitations/$invitationId/resend'
+    | '/api/condominiums/$condominiumId/members/$membershipId/units'
     | '/api/condominiums/$condominiumId/messages/$campaignId/retry'
     | '/api/condominiums/$condominiumId/parking-buildings/$buildingId/spaces'
     | '/api/condominiums/$condominiumId/parking-spaces/$spaceId/assignments'
@@ -802,10 +1026,20 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  LayoutRoute: typeof LayoutRouteWithChildren
+  LayoutRouteRoute: typeof LayoutRouteRouteWithChildren
+  IniciarSesionRoute: typeof IniciarSesionRoute
+  OnboardingRoute: typeof OnboardingRoute
   ApiCondominiumsRoute: typeof ApiCondominiumsRouteWithChildren
   ApiHealthRoute: typeof ApiHealthRoute
+  InvitacionesAceptarRoute: typeof InvitacionesAceptarRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  ApiInvitationsAcceptRoute: typeof ApiInvitationsAcceptRoute
+  ApiInvitationsLookupRoute: typeof ApiInvitationsLookupRoute
+  ApiPlatformMeRoute: typeof ApiPlatformMeRoute
+  ApiPlatformOverviewRoute: typeof ApiPlatformOverviewRoute
+  ApiPlatformPlansRoute: typeof ApiPlatformPlansRouteWithChildren
+  ApiPlatformUsersUserIdRoute: typeof ApiPlatformUsersUserIdRoute
+  ApiPlatformCondominiumsCondominiumIdPlanRoute: typeof ApiPlatformCondominiumsCondominiumIdPlanRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -814,7 +1048,21 @@ declare module '@tanstack/react-router' {
       id: '/_layout'
       path: ''
       fullPath: '/'
-      preLoaderRoute: typeof LayoutRouteImport
+      preLoaderRoute: typeof LayoutRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/iniciar-sesion': {
+      id: '/iniciar-sesion'
+      path: '/iniciar-sesion'
+      fullPath: '/iniciar-sesion'
+      preLoaderRoute: typeof IniciarSesionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/onboarding': {
+      id: '/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof OnboardingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_layout/': {
@@ -822,77 +1070,84 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof LayoutIndexRouteImport
-      parentRoute: typeof LayoutRoute
+      parentRoute: typeof LayoutRouteRoute
     }
     '/_layout/checklists': {
       id: '/_layout/checklists'
       path: '/checklists'
       fullPath: '/checklists'
       preLoaderRoute: typeof LayoutChecklistsRouteImport
-      parentRoute: typeof LayoutRoute
+      parentRoute: typeof LayoutRouteRoute
     }
     '/_layout/comites': {
       id: '/_layout/comites'
       path: '/comites'
       fullPath: '/comites'
       preLoaderRoute: typeof LayoutComitesRouteImport
-      parentRoute: typeof LayoutRoute
+      parentRoute: typeof LayoutRouteRoute
     }
     '/_layout/comunicados': {
       id: '/_layout/comunicados'
       path: '/comunicados'
       fullPath: '/comunicados'
       preLoaderRoute: typeof LayoutComunicadosRouteImport
-      parentRoute: typeof LayoutRoute
+      parentRoute: typeof LayoutRouteRoute
     }
     '/_layout/configuracion': {
       id: '/_layout/configuracion'
       path: '/configuracion'
       fullPath: '/configuracion'
       preLoaderRoute: typeof LayoutConfiguracionRouteImport
-      parentRoute: typeof LayoutRoute
+      parentRoute: typeof LayoutRouteRoute
     }
     '/_layout/estacionamientos': {
       id: '/_layout/estacionamientos'
       path: '/estacionamientos'
       fullPath: '/estacionamientos'
       preLoaderRoute: typeof LayoutEstacionamientosRouteImport
-      parentRoute: typeof LayoutRoute
+      parentRoute: typeof LayoutRouteRoute
     }
     '/_layout/filiales': {
       id: '/_layout/filiales'
       path: '/filiales'
       fullPath: '/filiales'
       preLoaderRoute: typeof LayoutFilialesRouteImport
-      parentRoute: typeof LayoutRoute
+      parentRoute: typeof LayoutRouteRoute
     }
     '/_layout/mensajeria': {
       id: '/_layout/mensajeria'
       path: '/mensajeria'
       fullPath: '/mensajeria'
       preLoaderRoute: typeof LayoutMensajeriaRouteImport
-      parentRoute: typeof LayoutRoute
+      parentRoute: typeof LayoutRouteRoute
     }
     '/_layout/miembros': {
       id: '/_layout/miembros'
       path: '/miembros'
       fullPath: '/miembros'
       preLoaderRoute: typeof LayoutMiembrosRouteImport
-      parentRoute: typeof LayoutRoute
+      parentRoute: typeof LayoutRouteRoute
+    }
+    '/_layout/plataforma': {
+      id: '/_layout/plataforma'
+      path: '/plataforma'
+      fullPath: '/plataforma'
+      preLoaderRoute: typeof LayoutPlataformaRouteImport
+      parentRoute: typeof LayoutRouteRoute
     }
     '/_layout/reservas': {
       id: '/_layout/reservas'
       path: '/reservas'
       fullPath: '/reservas'
       preLoaderRoute: typeof LayoutReservasRouteImport
-      parentRoute: typeof LayoutRoute
+      parentRoute: typeof LayoutRouteRoute
     }
     '/_layout/solicitudes': {
       id: '/_layout/solicitudes'
       path: '/solicitudes'
       fullPath: '/solicitudes'
       preLoaderRoute: typeof LayoutSolicitudesRouteImport
-      parentRoute: typeof LayoutRoute
+      parentRoute: typeof LayoutRouteRoute
     }
     '/api/condominiums': {
       id: '/api/condominiums'
@@ -908,6 +1163,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiHealthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/invitaciones/aceptar': {
+      id: '/invitaciones/aceptar'
+      path: '/invitaciones/aceptar'
+      fullPath: '/invitaciones/aceptar'
+      preLoaderRoute: typeof InvitacionesAceptarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -915,110 +1177,180 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/condominiums/$condominiumId': {
+      id: '/api/condominiums/$condominiumId'
+      path: '/$condominiumId'
+      fullPath: '/api/condominiums/$condominiumId'
+      preLoaderRoute: typeof ApiCondominiumsCondominiumIdRouteImport
+      parentRoute: typeof ApiCondominiumsRoute
+    }
+    '/api/invitations/accept': {
+      id: '/api/invitations/accept'
+      path: '/api/invitations/accept'
+      fullPath: '/api/invitations/accept'
+      preLoaderRoute: typeof ApiInvitationsAcceptRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/invitations/lookup': {
+      id: '/api/invitations/lookup'
+      path: '/api/invitations/lookup'
+      fullPath: '/api/invitations/lookup'
+      preLoaderRoute: typeof ApiInvitationsLookupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/platform/me': {
+      id: '/api/platform/me'
+      path: '/api/platform/me'
+      fullPath: '/api/platform/me'
+      preLoaderRoute: typeof ApiPlatformMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/platform/overview': {
+      id: '/api/platform/overview'
+      path: '/api/platform/overview'
+      fullPath: '/api/platform/overview'
+      preLoaderRoute: typeof ApiPlatformOverviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/platform/plans': {
+      id: '/api/platform/plans'
+      path: '/api/platform/plans'
+      fullPath: '/api/platform/plans'
+      preLoaderRoute: typeof ApiPlatformPlansRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/condominiums/$condominiumId/announcements': {
       id: '/api/condominiums/$condominiumId/announcements'
-      path: '/$condominiumId/announcements'
+      path: '/announcements'
       fullPath: '/api/condominiums/$condominiumId/announcements'
       preLoaderRoute: typeof ApiCondominiumsCondominiumIdAnnouncementsRouteImport
-      parentRoute: typeof ApiCondominiumsRoute
+      parentRoute: typeof ApiCondominiumsCondominiumIdRoute
     }
     '/api/condominiums/$condominiumId/checklists': {
       id: '/api/condominiums/$condominiumId/checklists'
-      path: '/$condominiumId/checklists'
+      path: '/checklists'
       fullPath: '/api/condominiums/$condominiumId/checklists'
       preLoaderRoute: typeof ApiCondominiumsCondominiumIdChecklistsRouteImport
-      parentRoute: typeof ApiCondominiumsRoute
+      parentRoute: typeof ApiCondominiumsCondominiumIdRoute
     }
     '/api/condominiums/$condominiumId/committees': {
       id: '/api/condominiums/$condominiumId/committees'
-      path: '/$condominiumId/committees'
+      path: '/committees'
       fullPath: '/api/condominiums/$condominiumId/committees'
       preLoaderRoute: typeof ApiCondominiumsCondominiumIdCommitteesRouteImport
-      parentRoute: typeof ApiCondominiumsRoute
+      parentRoute: typeof ApiCondominiumsCondominiumIdRoute
+    }
+    '/api/condominiums/$condominiumId/invitations': {
+      id: '/api/condominiums/$condominiumId/invitations'
+      path: '/invitations'
+      fullPath: '/api/condominiums/$condominiumId/invitations'
+      preLoaderRoute: typeof ApiCondominiumsCondominiumIdInvitationsRouteImport
+      parentRoute: typeof ApiCondominiumsCondominiumIdRoute
     }
     '/api/condominiums/$condominiumId/mail-settings': {
       id: '/api/condominiums/$condominiumId/mail-settings'
-      path: '/$condominiumId/mail-settings'
+      path: '/mail-settings'
       fullPath: '/api/condominiums/$condominiumId/mail-settings'
       preLoaderRoute: typeof ApiCondominiumsCondominiumIdMailSettingsRouteImport
-      parentRoute: typeof ApiCondominiumsRoute
+      parentRoute: typeof ApiCondominiumsCondominiumIdRoute
     }
     '/api/condominiums/$condominiumId/mailing-lists': {
       id: '/api/condominiums/$condominiumId/mailing-lists'
-      path: '/$condominiumId/mailing-lists'
+      path: '/mailing-lists'
       fullPath: '/api/condominiums/$condominiumId/mailing-lists'
       preLoaderRoute: typeof ApiCondominiumsCondominiumIdMailingListsRouteImport
-      parentRoute: typeof ApiCondominiumsRoute
+      parentRoute: typeof ApiCondominiumsCondominiumIdRoute
     }
     '/api/condominiums/$condominiumId/members': {
       id: '/api/condominiums/$condominiumId/members'
-      path: '/$condominiumId/members'
+      path: '/members'
       fullPath: '/api/condominiums/$condominiumId/members'
       preLoaderRoute: typeof ApiCondominiumsCondominiumIdMembersRouteImport
-      parentRoute: typeof ApiCondominiumsRoute
+      parentRoute: typeof ApiCondominiumsCondominiumIdRoute
     }
     '/api/condominiums/$condominiumId/message-templates': {
       id: '/api/condominiums/$condominiumId/message-templates'
-      path: '/$condominiumId/message-templates'
+      path: '/message-templates'
       fullPath: '/api/condominiums/$condominiumId/message-templates'
       preLoaderRoute: typeof ApiCondominiumsCondominiumIdMessageTemplatesRouteImport
-      parentRoute: typeof ApiCondominiumsRoute
+      parentRoute: typeof ApiCondominiumsCondominiumIdRoute
     }
     '/api/condominiums/$condominiumId/messages': {
       id: '/api/condominiums/$condominiumId/messages'
-      path: '/$condominiumId/messages'
+      path: '/messages'
       fullPath: '/api/condominiums/$condominiumId/messages'
       preLoaderRoute: typeof ApiCondominiumsCondominiumIdMessagesRouteImport
-      parentRoute: typeof ApiCondominiumsRoute
+      parentRoute: typeof ApiCondominiumsCondominiumIdRoute
     }
     '/api/condominiums/$condominiumId/parking-buildings': {
       id: '/api/condominiums/$condominiumId/parking-buildings'
-      path: '/$condominiumId/parking-buildings'
+      path: '/parking-buildings'
       fullPath: '/api/condominiums/$condominiumId/parking-buildings'
       preLoaderRoute: typeof ApiCondominiumsCondominiumIdParkingBuildingsRouteImport
-      parentRoute: typeof ApiCondominiumsRoute
+      parentRoute: typeof ApiCondominiumsCondominiumIdRoute
     }
     '/api/condominiums/$condominiumId/parking-spaces': {
       id: '/api/condominiums/$condominiumId/parking-spaces'
-      path: '/$condominiumId/parking-spaces'
+      path: '/parking-spaces'
       fullPath: '/api/condominiums/$condominiumId/parking-spaces'
       preLoaderRoute: typeof ApiCondominiumsCondominiumIdParkingSpacesRouteImport
-      parentRoute: typeof ApiCondominiumsRoute
+      parentRoute: typeof ApiCondominiumsCondominiumIdRoute
     }
     '/api/condominiums/$condominiumId/request-categories': {
       id: '/api/condominiums/$condominiumId/request-categories'
-      path: '/$condominiumId/request-categories'
+      path: '/request-categories'
       fullPath: '/api/condominiums/$condominiumId/request-categories'
       preLoaderRoute: typeof ApiCondominiumsCondominiumIdRequestCategoriesRouteImport
-      parentRoute: typeof ApiCondominiumsRoute
+      parentRoute: typeof ApiCondominiumsCondominiumIdRoute
     }
     '/api/condominiums/$condominiumId/requests': {
       id: '/api/condominiums/$condominiumId/requests'
-      path: '/$condominiumId/requests'
+      path: '/requests'
       fullPath: '/api/condominiums/$condominiumId/requests'
       preLoaderRoute: typeof ApiCondominiumsCondominiumIdRequestsRouteImport
-      parentRoute: typeof ApiCondominiumsRoute
+      parentRoute: typeof ApiCondominiumsCondominiumIdRoute
     }
     '/api/condominiums/$condominiumId/reservable-spaces': {
       id: '/api/condominiums/$condominiumId/reservable-spaces'
-      path: '/$condominiumId/reservable-spaces'
+      path: '/reservable-spaces'
       fullPath: '/api/condominiums/$condominiumId/reservable-spaces'
       preLoaderRoute: typeof ApiCondominiumsCondominiumIdReservableSpacesRouteImport
-      parentRoute: typeof ApiCondominiumsRoute
+      parentRoute: typeof ApiCondominiumsCondominiumIdRoute
     }
     '/api/condominiums/$condominiumId/reservations': {
       id: '/api/condominiums/$condominiumId/reservations'
-      path: '/$condominiumId/reservations'
+      path: '/reservations'
       fullPath: '/api/condominiums/$condominiumId/reservations'
       preLoaderRoute: typeof ApiCondominiumsCondominiumIdReservationsRouteImport
-      parentRoute: typeof ApiCondominiumsRoute
+      parentRoute: typeof ApiCondominiumsCondominiumIdRoute
+    }
+    '/api/condominiums/$condominiumId/seats': {
+      id: '/api/condominiums/$condominiumId/seats'
+      path: '/seats'
+      fullPath: '/api/condominiums/$condominiumId/seats'
+      preLoaderRoute: typeof ApiCondominiumsCondominiumIdSeatsRouteImport
+      parentRoute: typeof ApiCondominiumsCondominiumIdRoute
     }
     '/api/condominiums/$condominiumId/units': {
       id: '/api/condominiums/$condominiumId/units'
-      path: '/$condominiumId/units'
+      path: '/units'
       fullPath: '/api/condominiums/$condominiumId/units'
       preLoaderRoute: typeof ApiCondominiumsCondominiumIdUnitsRouteImport
-      parentRoute: typeof ApiCondominiumsRoute
+      parentRoute: typeof ApiCondominiumsCondominiumIdRoute
+    }
+    '/api/platform/plans/$planId': {
+      id: '/api/platform/plans/$planId'
+      path: '/$planId'
+      fullPath: '/api/platform/plans/$planId'
+      preLoaderRoute: typeof ApiPlatformPlansPlanIdRouteImport
+      parentRoute: typeof ApiPlatformPlansRoute
+    }
+    '/api/platform/users/$userId': {
+      id: '/api/platform/users/$userId'
+      path: '/api/platform/users/$userId'
+      fullPath: '/api/platform/users/$userId'
+      preLoaderRoute: typeof ApiPlatformUsersUserIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/condominiums/$condominiumId/announcements/$announcementId': {
       id: '/api/condominiums/$condominiumId/announcements/$announcementId'
@@ -1050,17 +1382,24 @@ declare module '@tanstack/react-router' {
     }
     '/api/condominiums/$condominiumId/filial-import/apply': {
       id: '/api/condominiums/$condominiumId/filial-import/apply'
-      path: '/$condominiumId/filial-import/apply'
+      path: '/filial-import/apply'
       fullPath: '/api/condominiums/$condominiumId/filial-import/apply'
       preLoaderRoute: typeof ApiCondominiumsCondominiumIdFilialImportApplyRouteImport
-      parentRoute: typeof ApiCondominiumsRoute
+      parentRoute: typeof ApiCondominiumsCondominiumIdRoute
     }
     '/api/condominiums/$condominiumId/filial-import/preview': {
       id: '/api/condominiums/$condominiumId/filial-import/preview'
-      path: '/$condominiumId/filial-import/preview'
+      path: '/filial-import/preview'
       fullPath: '/api/condominiums/$condominiumId/filial-import/preview'
       preLoaderRoute: typeof ApiCondominiumsCondominiumIdFilialImportPreviewRouteImport
-      parentRoute: typeof ApiCondominiumsRoute
+      parentRoute: typeof ApiCondominiumsCondominiumIdRoute
+    }
+    '/api/condominiums/$condominiumId/invitations/$invitationId': {
+      id: '/api/condominiums/$condominiumId/invitations/$invitationId'
+      path: '/$invitationId'
+      fullPath: '/api/condominiums/$condominiumId/invitations/$invitationId'
+      preLoaderRoute: typeof ApiCondominiumsCondominiumIdInvitationsInvitationIdRouteImport
+      parentRoute: typeof ApiCondominiumsCondominiumIdInvitationsRoute
     }
     '/api/condominiums/$condominiumId/members/$membershipId': {
       id: '/api/condominiums/$condominiumId/members/$membershipId'
@@ -1132,6 +1471,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCondominiumsCondominiumIdUnitsUnitIdRouteImport
       parentRoute: typeof ApiCondominiumsCondominiumIdUnitsRoute
     }
+    '/api/platform/condominiums/$condominiumId/plan': {
+      id: '/api/platform/condominiums/$condominiumId/plan'
+      path: '/api/platform/condominiums/$condominiumId/plan'
+      fullPath: '/api/platform/condominiums/$condominiumId/plan'
+      preLoaderRoute: typeof ApiPlatformCondominiumsCondominiumIdPlanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/condominiums/$condominiumId/checklists/$checklistId/activate': {
       id: '/api/condominiums/$condominiumId/checklists/$checklistId/activate'
       path: '/activate'
@@ -1159,6 +1505,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/condominiums/$condominiumId/committees/$committeeId/members'
       preLoaderRoute: typeof ApiCondominiumsCondominiumIdCommitteesCommitteeIdMembersRouteImport
       parentRoute: typeof ApiCondominiumsCondominiumIdCommitteesCommitteeIdRoute
+    }
+    '/api/condominiums/$condominiumId/invitations/$invitationId/resend': {
+      id: '/api/condominiums/$condominiumId/invitations/$invitationId/resend'
+      path: '/resend'
+      fullPath: '/api/condominiums/$condominiumId/invitations/$invitationId/resend'
+      preLoaderRoute: typeof ApiCondominiumsCondominiumIdInvitationsInvitationIdResendRouteImport
+      parentRoute: typeof ApiCondominiumsCondominiumIdInvitationsInvitationIdRoute
+    }
+    '/api/condominiums/$condominiumId/members/$membershipId/units': {
+      id: '/api/condominiums/$condominiumId/members/$membershipId/units'
+      path: '/units'
+      fullPath: '/api/condominiums/$condominiumId/members/$membershipId/units'
+      preLoaderRoute: typeof ApiCondominiumsCondominiumIdMembersMembershipIdUnitsRouteImport
+      parentRoute: typeof ApiCondominiumsCondominiumIdMembersMembershipIdRoute
     }
     '/api/condominiums/$condominiumId/messages/$campaignId/retry': {
       id: '/api/condominiums/$condominiumId/messages/$campaignId/retry'
@@ -1233,7 +1593,7 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface LayoutRouteChildren {
+interface LayoutRouteRouteChildren {
   LayoutChecklistsRoute: typeof LayoutChecklistsRoute
   LayoutComitesRoute: typeof LayoutComitesRoute
   LayoutComunicadosRoute: typeof LayoutComunicadosRoute
@@ -1242,12 +1602,13 @@ interface LayoutRouteChildren {
   LayoutFilialesRoute: typeof LayoutFilialesRoute
   LayoutMensajeriaRoute: typeof LayoutMensajeriaRoute
   LayoutMiembrosRoute: typeof LayoutMiembrosRoute
+  LayoutPlataformaRoute: typeof LayoutPlataformaRoute
   LayoutReservasRoute: typeof LayoutReservasRoute
   LayoutSolicitudesRoute: typeof LayoutSolicitudesRoute
   LayoutIndexRoute: typeof LayoutIndexRoute
 }
 
-const LayoutRouteChildren: LayoutRouteChildren = {
+const LayoutRouteRouteChildren: LayoutRouteRouteChildren = {
   LayoutChecklistsRoute: LayoutChecklistsRoute,
   LayoutComitesRoute: LayoutComitesRoute,
   LayoutComunicadosRoute: LayoutComunicadosRoute,
@@ -1256,13 +1617,15 @@ const LayoutRouteChildren: LayoutRouteChildren = {
   LayoutFilialesRoute: LayoutFilialesRoute,
   LayoutMensajeriaRoute: LayoutMensajeriaRoute,
   LayoutMiembrosRoute: LayoutMiembrosRoute,
+  LayoutPlataformaRoute: LayoutPlataformaRoute,
   LayoutReservasRoute: LayoutReservasRoute,
   LayoutSolicitudesRoute: LayoutSolicitudesRoute,
   LayoutIndexRoute: LayoutIndexRoute,
 }
 
-const LayoutRouteWithChildren =
-  LayoutRoute._addFileChildren(LayoutRouteChildren)
+const LayoutRouteRouteWithChildren = LayoutRouteRoute._addFileChildren(
+  LayoutRouteRouteChildren,
+)
 
 interface ApiCondominiumsCondominiumIdAnnouncementsRouteChildren {
   ApiCondominiumsCondominiumIdAnnouncementsAnnouncementIdRoute: typeof ApiCondominiumsCondominiumIdAnnouncementsAnnouncementIdRoute
@@ -1375,14 +1738,59 @@ const ApiCondominiumsCondominiumIdCommitteesRouteWithChildren =
     ApiCondominiumsCondominiumIdCommitteesRouteChildren,
   )
 
+interface ApiCondominiumsCondominiumIdInvitationsInvitationIdRouteChildren {
+  ApiCondominiumsCondominiumIdInvitationsInvitationIdResendRoute: typeof ApiCondominiumsCondominiumIdInvitationsInvitationIdResendRoute
+}
+
+const ApiCondominiumsCondominiumIdInvitationsInvitationIdRouteChildren: ApiCondominiumsCondominiumIdInvitationsInvitationIdRouteChildren =
+  {
+    ApiCondominiumsCondominiumIdInvitationsInvitationIdResendRoute:
+      ApiCondominiumsCondominiumIdInvitationsInvitationIdResendRoute,
+  }
+
+const ApiCondominiumsCondominiumIdInvitationsInvitationIdRouteWithChildren =
+  ApiCondominiumsCondominiumIdInvitationsInvitationIdRoute._addFileChildren(
+    ApiCondominiumsCondominiumIdInvitationsInvitationIdRouteChildren,
+  )
+
+interface ApiCondominiumsCondominiumIdInvitationsRouteChildren {
+  ApiCondominiumsCondominiumIdInvitationsInvitationIdRoute: typeof ApiCondominiumsCondominiumIdInvitationsInvitationIdRouteWithChildren
+}
+
+const ApiCondominiumsCondominiumIdInvitationsRouteChildren: ApiCondominiumsCondominiumIdInvitationsRouteChildren =
+  {
+    ApiCondominiumsCondominiumIdInvitationsInvitationIdRoute:
+      ApiCondominiumsCondominiumIdInvitationsInvitationIdRouteWithChildren,
+  }
+
+const ApiCondominiumsCondominiumIdInvitationsRouteWithChildren =
+  ApiCondominiumsCondominiumIdInvitationsRoute._addFileChildren(
+    ApiCondominiumsCondominiumIdInvitationsRouteChildren,
+  )
+
+interface ApiCondominiumsCondominiumIdMembersMembershipIdRouteChildren {
+  ApiCondominiumsCondominiumIdMembersMembershipIdUnitsRoute: typeof ApiCondominiumsCondominiumIdMembersMembershipIdUnitsRoute
+}
+
+const ApiCondominiumsCondominiumIdMembersMembershipIdRouteChildren: ApiCondominiumsCondominiumIdMembersMembershipIdRouteChildren =
+  {
+    ApiCondominiumsCondominiumIdMembersMembershipIdUnitsRoute:
+      ApiCondominiumsCondominiumIdMembersMembershipIdUnitsRoute,
+  }
+
+const ApiCondominiumsCondominiumIdMembersMembershipIdRouteWithChildren =
+  ApiCondominiumsCondominiumIdMembersMembershipIdRoute._addFileChildren(
+    ApiCondominiumsCondominiumIdMembersMembershipIdRouteChildren,
+  )
+
 interface ApiCondominiumsCondominiumIdMembersRouteChildren {
-  ApiCondominiumsCondominiumIdMembersMembershipIdRoute: typeof ApiCondominiumsCondominiumIdMembersMembershipIdRoute
+  ApiCondominiumsCondominiumIdMembersMembershipIdRoute: typeof ApiCondominiumsCondominiumIdMembersMembershipIdRouteWithChildren
 }
 
 const ApiCondominiumsCondominiumIdMembersRouteChildren: ApiCondominiumsCondominiumIdMembersRouteChildren =
   {
     ApiCondominiumsCondominiumIdMembersMembershipIdRoute:
-      ApiCondominiumsCondominiumIdMembersMembershipIdRoute,
+      ApiCondominiumsCondominiumIdMembersMembershipIdRouteWithChildren,
   }
 
 const ApiCondominiumsCondominiumIdMembersRouteWithChildren =
@@ -1624,10 +2032,11 @@ const ApiCondominiumsCondominiumIdUnitsRouteWithChildren =
     ApiCondominiumsCondominiumIdUnitsRouteChildren,
   )
 
-interface ApiCondominiumsRouteChildren {
+interface ApiCondominiumsCondominiumIdRouteChildren {
   ApiCondominiumsCondominiumIdAnnouncementsRoute: typeof ApiCondominiumsCondominiumIdAnnouncementsRouteWithChildren
   ApiCondominiumsCondominiumIdChecklistsRoute: typeof ApiCondominiumsCondominiumIdChecklistsRouteWithChildren
   ApiCondominiumsCondominiumIdCommitteesRoute: typeof ApiCondominiumsCondominiumIdCommitteesRouteWithChildren
+  ApiCondominiumsCondominiumIdInvitationsRoute: typeof ApiCondominiumsCondominiumIdInvitationsRouteWithChildren
   ApiCondominiumsCondominiumIdMailSettingsRoute: typeof ApiCondominiumsCondominiumIdMailSettingsRoute
   ApiCondominiumsCondominiumIdMailingListsRoute: typeof ApiCondominiumsCondominiumIdMailingListsRoute
   ApiCondominiumsCondominiumIdMembersRoute: typeof ApiCondominiumsCondominiumIdMembersRouteWithChildren
@@ -1639,57 +2048,99 @@ interface ApiCondominiumsRouteChildren {
   ApiCondominiumsCondominiumIdRequestsRoute: typeof ApiCondominiumsCondominiumIdRequestsRouteWithChildren
   ApiCondominiumsCondominiumIdReservableSpacesRoute: typeof ApiCondominiumsCondominiumIdReservableSpacesRouteWithChildren
   ApiCondominiumsCondominiumIdReservationsRoute: typeof ApiCondominiumsCondominiumIdReservationsRouteWithChildren
+  ApiCondominiumsCondominiumIdSeatsRoute: typeof ApiCondominiumsCondominiumIdSeatsRoute
   ApiCondominiumsCondominiumIdUnitsRoute: typeof ApiCondominiumsCondominiumIdUnitsRouteWithChildren
   ApiCondominiumsCondominiumIdFilialImportApplyRoute: typeof ApiCondominiumsCondominiumIdFilialImportApplyRoute
   ApiCondominiumsCondominiumIdFilialImportPreviewRoute: typeof ApiCondominiumsCondominiumIdFilialImportPreviewRoute
 }
 
+const ApiCondominiumsCondominiumIdRouteChildren: ApiCondominiumsCondominiumIdRouteChildren =
+  {
+    ApiCondominiumsCondominiumIdAnnouncementsRoute:
+      ApiCondominiumsCondominiumIdAnnouncementsRouteWithChildren,
+    ApiCondominiumsCondominiumIdChecklistsRoute:
+      ApiCondominiumsCondominiumIdChecklistsRouteWithChildren,
+    ApiCondominiumsCondominiumIdCommitteesRoute:
+      ApiCondominiumsCondominiumIdCommitteesRouteWithChildren,
+    ApiCondominiumsCondominiumIdInvitationsRoute:
+      ApiCondominiumsCondominiumIdInvitationsRouteWithChildren,
+    ApiCondominiumsCondominiumIdMailSettingsRoute:
+      ApiCondominiumsCondominiumIdMailSettingsRoute,
+    ApiCondominiumsCondominiumIdMailingListsRoute:
+      ApiCondominiumsCondominiumIdMailingListsRoute,
+    ApiCondominiumsCondominiumIdMembersRoute:
+      ApiCondominiumsCondominiumIdMembersRouteWithChildren,
+    ApiCondominiumsCondominiumIdMessageTemplatesRoute:
+      ApiCondominiumsCondominiumIdMessageTemplatesRoute,
+    ApiCondominiumsCondominiumIdMessagesRoute:
+      ApiCondominiumsCondominiumIdMessagesRouteWithChildren,
+    ApiCondominiumsCondominiumIdParkingBuildingsRoute:
+      ApiCondominiumsCondominiumIdParkingBuildingsRouteWithChildren,
+    ApiCondominiumsCondominiumIdParkingSpacesRoute:
+      ApiCondominiumsCondominiumIdParkingSpacesRouteWithChildren,
+    ApiCondominiumsCondominiumIdRequestCategoriesRoute:
+      ApiCondominiumsCondominiumIdRequestCategoriesRouteWithChildren,
+    ApiCondominiumsCondominiumIdRequestsRoute:
+      ApiCondominiumsCondominiumIdRequestsRouteWithChildren,
+    ApiCondominiumsCondominiumIdReservableSpacesRoute:
+      ApiCondominiumsCondominiumIdReservableSpacesRouteWithChildren,
+    ApiCondominiumsCondominiumIdReservationsRoute:
+      ApiCondominiumsCondominiumIdReservationsRouteWithChildren,
+    ApiCondominiumsCondominiumIdSeatsRoute:
+      ApiCondominiumsCondominiumIdSeatsRoute,
+    ApiCondominiumsCondominiumIdUnitsRoute:
+      ApiCondominiumsCondominiumIdUnitsRouteWithChildren,
+    ApiCondominiumsCondominiumIdFilialImportApplyRoute:
+      ApiCondominiumsCondominiumIdFilialImportApplyRoute,
+    ApiCondominiumsCondominiumIdFilialImportPreviewRoute:
+      ApiCondominiumsCondominiumIdFilialImportPreviewRoute,
+  }
+
+const ApiCondominiumsCondominiumIdRouteWithChildren =
+  ApiCondominiumsCondominiumIdRoute._addFileChildren(
+    ApiCondominiumsCondominiumIdRouteChildren,
+  )
+
+interface ApiCondominiumsRouteChildren {
+  ApiCondominiumsCondominiumIdRoute: typeof ApiCondominiumsCondominiumIdRouteWithChildren
+}
+
 const ApiCondominiumsRouteChildren: ApiCondominiumsRouteChildren = {
-  ApiCondominiumsCondominiumIdAnnouncementsRoute:
-    ApiCondominiumsCondominiumIdAnnouncementsRouteWithChildren,
-  ApiCondominiumsCondominiumIdChecklistsRoute:
-    ApiCondominiumsCondominiumIdChecklistsRouteWithChildren,
-  ApiCondominiumsCondominiumIdCommitteesRoute:
-    ApiCondominiumsCondominiumIdCommitteesRouteWithChildren,
-  ApiCondominiumsCondominiumIdMailSettingsRoute:
-    ApiCondominiumsCondominiumIdMailSettingsRoute,
-  ApiCondominiumsCondominiumIdMailingListsRoute:
-    ApiCondominiumsCondominiumIdMailingListsRoute,
-  ApiCondominiumsCondominiumIdMembersRoute:
-    ApiCondominiumsCondominiumIdMembersRouteWithChildren,
-  ApiCondominiumsCondominiumIdMessageTemplatesRoute:
-    ApiCondominiumsCondominiumIdMessageTemplatesRoute,
-  ApiCondominiumsCondominiumIdMessagesRoute:
-    ApiCondominiumsCondominiumIdMessagesRouteWithChildren,
-  ApiCondominiumsCondominiumIdParkingBuildingsRoute:
-    ApiCondominiumsCondominiumIdParkingBuildingsRouteWithChildren,
-  ApiCondominiumsCondominiumIdParkingSpacesRoute:
-    ApiCondominiumsCondominiumIdParkingSpacesRouteWithChildren,
-  ApiCondominiumsCondominiumIdRequestCategoriesRoute:
-    ApiCondominiumsCondominiumIdRequestCategoriesRouteWithChildren,
-  ApiCondominiumsCondominiumIdRequestsRoute:
-    ApiCondominiumsCondominiumIdRequestsRouteWithChildren,
-  ApiCondominiumsCondominiumIdReservableSpacesRoute:
-    ApiCondominiumsCondominiumIdReservableSpacesRouteWithChildren,
-  ApiCondominiumsCondominiumIdReservationsRoute:
-    ApiCondominiumsCondominiumIdReservationsRouteWithChildren,
-  ApiCondominiumsCondominiumIdUnitsRoute:
-    ApiCondominiumsCondominiumIdUnitsRouteWithChildren,
-  ApiCondominiumsCondominiumIdFilialImportApplyRoute:
-    ApiCondominiumsCondominiumIdFilialImportApplyRoute,
-  ApiCondominiumsCondominiumIdFilialImportPreviewRoute:
-    ApiCondominiumsCondominiumIdFilialImportPreviewRoute,
+  ApiCondominiumsCondominiumIdRoute:
+    ApiCondominiumsCondominiumIdRouteWithChildren,
 }
 
 const ApiCondominiumsRouteWithChildren = ApiCondominiumsRoute._addFileChildren(
   ApiCondominiumsRouteChildren,
 )
 
+interface ApiPlatformPlansRouteChildren {
+  ApiPlatformPlansPlanIdRoute: typeof ApiPlatformPlansPlanIdRoute
+}
+
+const ApiPlatformPlansRouteChildren: ApiPlatformPlansRouteChildren = {
+  ApiPlatformPlansPlanIdRoute: ApiPlatformPlansPlanIdRoute,
+}
+
+const ApiPlatformPlansRouteWithChildren =
+  ApiPlatformPlansRoute._addFileChildren(ApiPlatformPlansRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  LayoutRoute: LayoutRouteWithChildren,
+  LayoutRouteRoute: LayoutRouteRouteWithChildren,
+  IniciarSesionRoute: IniciarSesionRoute,
+  OnboardingRoute: OnboardingRoute,
   ApiCondominiumsRoute: ApiCondominiumsRouteWithChildren,
   ApiHealthRoute: ApiHealthRoute,
+  InvitacionesAceptarRoute: InvitacionesAceptarRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
+  ApiInvitationsAcceptRoute: ApiInvitationsAcceptRoute,
+  ApiInvitationsLookupRoute: ApiInvitationsLookupRoute,
+  ApiPlatformMeRoute: ApiPlatformMeRoute,
+  ApiPlatformOverviewRoute: ApiPlatformOverviewRoute,
+  ApiPlatformPlansRoute: ApiPlatformPlansRouteWithChildren,
+  ApiPlatformUsersUserIdRoute: ApiPlatformUsersUserIdRoute,
+  ApiPlatformCondominiumsCondominiumIdPlanRoute:
+    ApiPlatformCondominiumsCondominiumIdPlanRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
