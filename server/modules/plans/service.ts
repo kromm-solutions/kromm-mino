@@ -27,6 +27,7 @@ import type {
 type QueryExecutor = Pick<Database, "select" | "update" | "insert">
 
 export const DEFAULT_FALLBACK_SEATS = 5
+export const DEFAULT_FALLBACK_STORAGE_BYTES = 1_073_741_824 // 1 GB
 
 const ACTIVE_INVITATION_STATUSES = [
   "pending",
@@ -353,6 +354,10 @@ export async function createPlan(input: CreatePlanInput) {
         name: input.name,
         description: input.description,
         maxSeats: input.maxSeats,
+        maxStorageBytes:
+          input.maxStorageBytes !== undefined
+            ? input.maxStorageBytes
+            : DEFAULT_FALLBACK_STORAGE_BYTES,
         isDefault: input.isDefault,
         isActive: input.isActive,
       })
@@ -386,6 +391,10 @@ export async function updatePlan(planId: string, input: UpdatePlanInput) {
         description: input.description ?? existing.description,
         maxSeats:
           input.maxSeats !== undefined ? input.maxSeats : existing.maxSeats,
+        maxStorageBytes:
+          input.maxStorageBytes !== undefined
+            ? input.maxStorageBytes
+            : existing.maxStorageBytes,
         isDefault: input.isDefault ?? existing.isDefault,
         isActive: input.isActive ?? existing.isActive,
         updatedAt: new Date(),
@@ -417,6 +426,9 @@ export async function updateCondominiumPlan(
     .set({
       planId: input.planId,
       seatLimitOverride: input.seatLimitOverride,
+      ...(input.storageLimitOverrideBytes !== undefined
+        ? { storageLimitOverrideBytes: input.storageLimitOverrideBytes }
+        : {}),
       updatedAt: new Date(),
     })
     .where(eq(condominiums.id, condominiumId))
