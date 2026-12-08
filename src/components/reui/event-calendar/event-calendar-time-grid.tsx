@@ -280,7 +280,7 @@ function EventCalendarTimeGrid({
           className={cn(
             "flex border-b pe-(--ec-scrollbar-w,0px)",
             !contained &&
-              "bg-background sticky top-(--ec-sticky-offset,0px) z-20",
+              "sticky top-(--ec-sticky-offset,0px) z-20 bg-background",
             viewConfig.classNames?.timeGridHeader
           )}
         >
@@ -315,7 +315,7 @@ function EventCalendarTimeGrid({
                     // is one bar-row tall and centers the label so it sits on
                     // the SAME baseline as the first all-day chip and stays top-
                     // aligned when the chips wrap onto more lanes
-                    "text-muted-foreground w-(--ec-gutter-width,4.5rem) shrink-0 border-e ps-2 pe-2.5 pt-1.5",
+                    "w-(--ec-gutter-width,4.5rem) shrink-0 border-e ps-2 pe-2.5 pt-1.5 text-muted-foreground",
                     viewConfig.classNames?.allDayLabel
                   )}
                 >
@@ -379,7 +379,7 @@ function EventCalendarDayHeader({
       data-slot="event-calendar-day-header"
       data-today={isToday || undefined}
       className={cn(
-        "data-today:text-primary min-w-0 truncate border-e px-2 py-1.5 font-medium last:border-e-0",
+        "min-w-0 truncate border-e px-2 py-1.5 font-medium last:border-e-0 data-today:text-primary",
         isToday && viewConfig.todayClassName
       )}
     >
@@ -879,7 +879,7 @@ function EventCalendarTimeGutter({
             {label != null && (
               <span
                 className={cn(
-                  "text-muted-foreground absolute end-2.5 -top-2",
+                  "absolute end-2.5 -top-2 text-muted-foreground",
                   viewConfig.classNames?.timeGutterLabel
                 )}
               >
@@ -1162,7 +1162,7 @@ function EventCalendarDayColumn({
             <EventCalendarEvent
               segment={segment}
               className={cn(
-                columnCount > 1 && "ring-background ring-1",
+                columnCount > 1 && "ring-1 ring-background",
                 // short chips: single centered row, exact-fit line height so
                 // the title never slices mid-glyph
                 endMin - startMin < viewConfig.compactEventMinutes
@@ -1321,7 +1321,7 @@ function EventCalendarNowIndicator({
       style={{ top: `calc(var(--ec-hour-height) * ${top})` }}
     >
       {/* hairline across the content columns only (clear of the time gutter) */}
-      <div className="bg-destructive/40 absolute start-(--ec-gutter-width,4.5rem) end-0 h-px" />
+      <div className="absolute start-(--ec-gutter-width,4.5rem) end-0 h-px bg-destructive/40" />
       {/* stronger segment + dot over today's column */}
       <div
         className="absolute h-px"
@@ -1330,11 +1330,11 @@ function EventCalendarNowIndicator({
           width: `calc((100% - var(--ec-gutter-width, 4.5rem)) * ${columnWidthPct / 100})`,
         }}
       >
-        <div className="bg-destructive absolute inset-x-0 top-0 h-px" />
+        <div className="absolute inset-x-0 top-0 h-px bg-destructive" />
         {/* dot leads the line at today's column-start border: pulled 1px left of
             center (-start-1 = -4px vs the 6px/size-1.5 circle) so it reads as a
             distinct bullet instead of merging into the line to its right */}
-        <div className="bg-destructive absolute -start-1 top-0 size-1.5 -translate-y-1/2 rounded-full" />
+        <div className="absolute -start-1 top-0 size-1.5 -translate-y-1/2 rounded-full bg-destructive" />
       </div>
     </div>
   )
