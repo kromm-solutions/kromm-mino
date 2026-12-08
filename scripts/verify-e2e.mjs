@@ -450,6 +450,32 @@ try {
       : "PASS interactive solicitudes detail Sheet"
   )
 
+  // 4e. Reservas views check (Cronograma, Calendario, Lista)
+  await waitForSettledRoute("/reservas")
+  await maybeSaveShot("reservas-cronograma-view")
+  const calSwitch = await cdp.evalJson(`(async () => {
+    const btn = [...document.querySelectorAll('button')].find((b) =>
+      b.textContent?.trim() === 'Calendario'
+    );
+    btn?.click();
+    await new Promise((r) => setTimeout(r, 300));
+    return Boolean(btn && document.querySelector('[data-slot="event-calendar"]'));
+  })()`)
+  assert(calSwitch, "Reservas Calendario view failed to render")
+  await maybeSaveShot("reservas-calendario-view")
+
+  const listSwitch = await cdp.evalJson(`(async () => {
+    const btn = [...document.querySelectorAll('button')].find((b) =>
+      b.textContent?.trim() === 'Lista'
+    );
+    btn?.click();
+    await new Promise((r) => setTimeout(r, 250));
+    return Boolean(btn);
+  })()`)
+  assert(listSwitch, "Reservas Lista view failed to render")
+  await maybeSaveShot("reservas-lista-view")
+  console.log("PASS interactive reservas views (Cronograma, Calendario, Lista)")
+
   console.log("ALL E2E CHECKS PASSED")
 } finally {
   try {

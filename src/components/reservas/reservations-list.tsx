@@ -32,7 +32,7 @@ export function ReservationsList({
         role="status"
         aria-busy="true"
         aria-label="Cargando reservas"
-        className="divide-y rounded-lg border"
+        className="divide-y"
       >
         {Array.from({ length: 4 }).map((_, index) => (
           <div key={index} className="flex items-center gap-4 p-4">
@@ -49,7 +49,7 @@ export function ReservationsList({
 
   if (items.length > 0) {
     return (
-      <div className="divide-y rounded-lg border">
+      <div className="divide-y">
         {items.map((item) => (
           <ReservationRow
             key={item.reservation.id}
@@ -69,20 +69,22 @@ export function ReservationsList({
   const hasReservations = totalCount > 0
 
   return (
-    <ReservationEmptyState
-      icon={<CalendarClock />}
-      title={
-        hasReservations ? "No hay coincidencias" : "Todavía no hay reservas"
-      }
-      description={
-        hasReservations
-          ? "Prueba con otro estado o término de búsqueda."
-          : canManage
-            ? "Cuando los residentes soliciten un espacio, sus reservas aparecerán aquí."
-            : canRequest
-              ? "Puedes solicitar un espacio común cuando lo necesites."
-              : "El condominio aún no tiene espacios abiertos para reservar."
-      }
-    />
+    <div className="p-6 sm:p-8">
+      <ReservationEmptyState
+        icon={<CalendarClock />}
+        title={
+          hasReservations ? "No hay coincidencias" : "Todavía no hay reservas"
+        }
+        description={
+          hasReservations
+            ? "Prueba con otro estado o término de búsqueda."
+            : canManage
+              ? "Cuando los residentes soliciten un espacio, sus reservas aparecerán aquí."
+              : canRequest
+                ? "Puedes solicitar un espacio común cuando lo necesites."
+                : "El condominio aún no tiene espacios abiertos para reservar."
+        }
+      />
+    </div>
   )
 }

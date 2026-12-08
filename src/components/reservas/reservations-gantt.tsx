@@ -156,7 +156,7 @@ export function ReservationsGantt({
         role="status"
         aria-busy="true"
         aria-label="Cargando cronograma de reservas"
-        className="grid gap-3 rounded-lg border p-4"
+        className="grid gap-3 p-4 sm:p-5"
       >
         <div className="h-8 w-64 animate-pulse rounded bg-muted" />
         <div className="h-64 animate-pulse rounded bg-muted/60" />
@@ -166,17 +166,19 @@ export function ReservationsGantt({
 
   if (resources.length === 0) {
     return (
-      <ReservationEmptyState
-        icon={<CalendarClock />}
-        title="Sin espacios configurados"
-        description={
-          canManage
-            ? "Configura al menos un espacio reservable para visualizar su cronograma."
-            : canRequest
-              ? "Cuando el condominio habilite espacios aparecerán aquí."
-              : "El condominio aún no tiene espacios abiertos para reservar."
-        }
-      />
+      <div className="p-6 sm:p-8">
+        <ReservationEmptyState
+          icon={<CalendarClock />}
+          title="Sin espacios configurados"
+          description={
+            canManage
+              ? "Configura al menos un espacio reservable para visualizar su cronograma."
+              : canRequest
+                ? "Cuando el condominio habilite espacios aparecerán aquí."
+                : "El condominio aún no tiene espacios abiertos para reservar."
+          }
+        />
+      </div>
     )
   }
 

@@ -185,69 +185,59 @@ export function ReservasPage() {
           />
 
           <Frame spacing="sm">
-            <FramePanel
-              className={
-                viewMode === "gantt"
-                  ? "flex flex-col gap-0 overflow-hidden p-0"
-                  : "flex flex-col gap-4 p-4"
-              }
-            >
-              <div
-                className={`flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between ${
-                  viewMode === "gantt" ? "border-b px-4 py-3 sm:px-5" : ""
-                }`}
-              >
-                <div className="min-w-0 flex-1">
-                  <ReservationsToolbar
-                    status={status}
-                    counts={counts}
-                    search={search}
-                    onStatusChange={setStatus}
-                    onSearchChange={setSearch}
-                  />
-                </div>
-                <div
-                  role="group"
-                  aria-label="Modo de visualización de reservas"
-                  className="inline-flex w-fit shrink-0 items-center rounded-lg border bg-muted/40 p-0.5"
-                >
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant={viewMode === "gantt" ? "secondary" : "ghost"}
-                    aria-pressed={viewMode === "gantt"}
-                    onClick={() => setViewMode("gantt")}
-                  >
-                    <CalendarRange aria-hidden="true" />
-                    Cronograma
-                  </Button>
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant={viewMode === "calendar" ? "secondary" : "ghost"}
-                    aria-pressed={viewMode === "calendar"}
-                    onClick={() => setViewMode("calendar")}
-                  >
-                    <CalendarDays aria-hidden="true" />
-                    Calendario
-                  </Button>
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant={viewMode === "list" ? "secondary" : "ghost"}
-                    aria-pressed={viewMode === "list"}
-                    onClick={() => setViewMode("list")}
-                  >
-                    <LayoutList aria-hidden="true" />
-                    Lista
-                  </Button>
-                </div>
+            <FramePanel className="flex flex-col gap-3 p-3 sm:px-4 lg:flex-row lg:items-center lg:justify-between">
+              <div className="min-w-0 flex-1">
+                <ReservationsToolbar
+                  status={status}
+                  counts={counts}
+                  search={search}
+                  onStatusChange={setStatus}
+                  onSearchChange={setSearch}
+                />
               </div>
+              <div
+                role="group"
+                aria-label="Modo de visualización de reservas"
+                className="inline-flex w-fit shrink-0 items-center rounded-lg border bg-muted/40 p-0.5"
+              >
+                <Button
+                  type="button"
+                  size="sm"
+                  variant={viewMode === "gantt" ? "secondary" : "ghost"}
+                  aria-pressed={viewMode === "gantt"}
+                  onClick={() => setViewMode("gantt")}
+                >
+                  <CalendarRange aria-hidden="true" />
+                  Cronograma
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant={viewMode === "calendar" ? "secondary" : "ghost"}
+                  aria-pressed={viewMode === "calendar"}
+                  onClick={() => setViewMode("calendar")}
+                >
+                  <CalendarDays aria-hidden="true" />
+                  Calendario
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant={viewMode === "list" ? "secondary" : "ghost"}
+                  aria-pressed={viewMode === "list"}
+                  onClick={() => setViewMode("list")}
+                >
+                  <LayoutList aria-hidden="true" />
+                  Lista
+                </Button>
+              </div>
+            </FramePanel>
 
+            <FramePanel className="overflow-hidden p-0">
               {error ? (
                 <div
                   role="alert"
-                  className="flex flex-col gap-3 rounded-lg border border-destructive/30 bg-destructive/5 p-4 sm:flex-row sm:items-center sm:justify-between"
+                  className="m-4 flex flex-col gap-3 rounded-lg border border-destructive/30 bg-destructive/5 p-4 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <p className="text-sm text-destructive">{error}</p>
                   <Button

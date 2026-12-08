@@ -113,7 +113,7 @@ export function ReservationsCalendar({
       <div
         role="status"
         aria-label="Cargando calendario"
-        className="grid gap-3 rounded-lg border p-4"
+        className="grid gap-3 p-4 sm:p-5"
       >
         <div className="h-8 w-64 animate-pulse rounded bg-muted" />
         <div className="h-72 animate-pulse rounded bg-muted/60" />
@@ -123,17 +123,19 @@ export function ReservationsCalendar({
 
   if (spaces.length === 0) {
     return (
-      <ReservationEmptyState
-        icon={<CalendarClock />}
-        title="Sin espacios configurados"
-        description={
-          canManage
-            ? "Configura al menos un espacio reservable para visualizar su calendario."
-            : canRequest
-              ? "Cuando el condominio habilite espacios aparecerán aquí."
-              : "El condominio aún no tiene espacios abiertos para reservar."
-        }
-      />
+      <div className="p-6 sm:p-8">
+        <ReservationEmptyState
+          icon={<CalendarClock />}
+          title="Sin espacios configurados"
+          description={
+            canManage
+              ? "Configura al menos un espacio reservable para visualizar su calendario."
+              : canRequest
+                ? "Cuando el condominio habilite espacios aparecerán aquí."
+                : "El condominio aún no tiene espacios abiertos para reservar."
+          }
+        />
+      </div>
     )
   }
 
@@ -143,8 +145,8 @@ export function ReservationsCalendar({
     : timeZone
 
   return (
-    <div className="flex min-w-0 flex-col gap-3">
-      <div className="max-w-full min-w-0 overflow-hidden rounded-lg border bg-card">
+    <div className="flex min-w-0 flex-col">
+      <div className="max-w-full min-w-0 overflow-hidden bg-card">
         <EventCalendar<ReservationItem>
           events={events}
           defaultView="month"
