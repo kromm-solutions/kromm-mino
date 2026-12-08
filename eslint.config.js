@@ -24,6 +24,12 @@ export default [
     },
   },
   {
-    ignores: ["eslint.config.js", ".prettierrc"],
+    ignores: [
+      "eslint.config.js",
+      ".prettierrc",
+      // External CLI-managed component primitives (shadcn/ui & ReUI); still checked by Prettier & tsc.
+      "src/components/ui/**",
+      "src/components/reui/**",
+    ],
   },
 ]
