@@ -10,7 +10,11 @@ import {
 } from "@/components/reui/frame"
 import { IconTile } from "@/components/reui/icon-tile"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group"
 import type { ParkingBuilding, ParkingDirectorySpace } from "./parking-api"
 import { ParkingSpaceRow } from "./parking-space-row"
 
@@ -125,27 +129,27 @@ export function ParkingDirectory({
         <div className="grid gap-1">
           <FrameTitle>Directorio de espacios</FrameTitle>
           <FrameDescription>
-            {counts.total} espacios · {counts.outOfService} fuera de servicio
+            {counts.total} {counts.total === 1 ? "espacio" : "espacios"} ·{" "}
+            {counts.outOfService} fuera de servicio
           </FrameDescription>
         </div>
-        <label className="relative flex w-full items-center sm:max-w-xs">
-          <Search
-            aria-hidden="true"
-            className="absolute left-2.5 size-4 text-muted-foreground"
-          />
-          <Input
-            className="pl-8"
+        <InputGroup className="w-full sm:max-w-xs">
+          <InputGroupAddon align="inline-start">
+            <Search aria-hidden="true" className="size-3.5" />
+          </InputGroupAddon>
+          <InputGroupInput
+            aria-label="Buscar edificio, espacio o filial"
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Buscar edificio, espacio o filial"
             type="search"
             value={query}
           />
-        </label>
+        </InputGroup>
       </FrameHeader>
       <FramePanel className="grid gap-4">
         <div
           aria-label="Filtrar espacios"
-          className="flex flex-wrap gap-2"
+          className="flex flex-wrap items-center gap-1"
           role="group"
         >
           {(Object.keys(filterLabels) as ParkingFilter[]).map((key) => (
@@ -154,9 +158,12 @@ export function ParkingDirectory({
               key={key}
               onClick={() => setFilter(key)}
               size="sm"
-              variant={filter === key ? "secondary" : "outline"}
+              variant={filter === key ? "secondary" : "ghost"}
             >
-              {filterLabels[key]} <span>{filterCounts[key]}</span>
+              {filterLabels[key]}
+              <span className="ml-1 text-xs text-muted-foreground tabular-nums">
+                {filterCounts[key]}
+              </span>
             </Button>
           ))}
         </div>
@@ -262,7 +269,7 @@ export function ParkingDirectory({
                       </Button>
                     )}
                   </div>
-                  <ul className="grid gap-2">
+                  <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     {visibleByBuilding.get(building.id)?.map((space) => (
                       <ParkingSpaceRow
                         canManage={canManage}
@@ -274,7 +281,7 @@ export function ParkingDirectory({
                       />
                     ))}
                     {!visibleByBuilding.has(building.id) && (
-                      <li className="rounded-lg border border-dashed p-3 text-sm text-muted-foreground">
+                      <li className="col-span-full rounded-lg border border-dashed p-3 text-sm text-muted-foreground">
                         Este edificio aún no tiene espacios.
                       </li>
                     )}

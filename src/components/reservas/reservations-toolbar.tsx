@@ -1,5 +1,10 @@
+import { Search } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group"
 import {
   reservationStatusFilters,
   type ReservationStatusFilter,
@@ -20,29 +25,38 @@ export function ReservationsToolbar({
 }) {
   return (
     <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-      <div className="flex flex-wrap gap-1" aria-label="Filtrar reservas">
+      <div
+        role="group"
+        className="flex flex-wrap items-center gap-1"
+        aria-label="Filtrar reservas"
+      >
         {reservationStatusFilters.map((filter) => (
           <Button
             key={filter.value}
+            type="button"
             aria-pressed={status === filter.value}
             onClick={() => onStatusChange(filter.value)}
             size="sm"
             variant={status === filter.value ? "secondary" : "ghost"}
           >
             {filter.label}
-            <span className="ml-1 text-xs text-muted-foreground">
+            <span className="ml-1 text-xs text-muted-foreground tabular-nums">
               {counts[filter.value]}
             </span>
           </Button>
         ))}
       </div>
-      <Input
-        aria-label="Buscar reservas"
-        className="w-full lg:max-w-xs"
-        onChange={(event) => onSearchChange(event.target.value)}
-        placeholder="Buscar por espacio, filial o nota"
-        value={search}
-      />
+      <InputGroup className="w-full lg:w-44 xl:w-52">
+        <InputGroupAddon align="inline-start">
+          <Search aria-hidden="true" />
+        </InputGroupAddon>
+        <InputGroupInput
+          aria-label="Buscar reservas"
+          onChange={(event) => onSearchChange(event.currentTarget.value)}
+          placeholder="Buscar espacio o filial…"
+          value={search}
+        />
+      </InputGroup>
     </div>
   )
 }

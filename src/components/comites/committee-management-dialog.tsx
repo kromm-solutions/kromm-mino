@@ -184,8 +184,8 @@ export function CommitteeManagementDialog({
   return (
     <>
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="flex h-dvh max-h-dvh max-w-full flex-col gap-0 overflow-hidden rounded-none p-0 sm:h-auto sm:max-h-[min(90dvh,54rem)] sm:max-w-3xl sm:rounded-xl">
-          <DialogHeader className="shrink-0 border-b p-5 pr-12 sm:p-6 sm:pr-14">
+        <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-3xl">
+          <DialogHeader>
             <div className="flex flex-wrap items-center gap-2">
               <DialogTitle>{committee?.name ?? "Comité"}</DialogTitle>
               {committee && (
@@ -205,7 +205,7 @@ export function CommitteeManagementDialog({
               Administra propietarios y accesos a informes.
             </DialogDescription>
           </DialogHeader>
-          <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-5 sm:p-6">
+          <div className="grid gap-5">
             {error && (
               <p role="alert" className="text-sm text-destructive">
                 {error}
@@ -248,7 +248,7 @@ export function CommitteeManagementDialog({
               }}
             />
           </div>
-          <DialogFooter className="shrink-0">
+          <DialogFooter>
             {committee && (
               <Button
                 type="button"

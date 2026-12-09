@@ -1,13 +1,12 @@
-import { CircleAlert, Mail, Send, Settings2 } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { CircleAlert, Send, Settings2 } from "lucide-react"
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-import { IconTile } from "@/components/reui/icon-tile"
+  PageHeader,
+  PageHeaderActions,
+  PageHeaderContent,
+  PageHeaderDescription,
+  PageHeaderTitle,
+} from "@/components/app-shell/page-header"
+import { Button } from "@/components/ui/button"
 
 export function MensajeriaPageHeader({
   condominiumName,
@@ -21,23 +20,16 @@ export function MensajeriaPageHeader({
   onPrepareCampaign: () => void
 }) {
   return (
-    <Card className="flex flex-col gap-4">
-      <CardHeader className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <div className="flex items-start gap-3 lg:col-span-8">
-          <IconTile variant="frame" size="lg" aria-hidden="true">
-            <Mail />
-          </IconTile>
-          <div className="grid gap-0.5">
-            <CardTitle className="text-xl font-semibold tracking-tight">
-              Mensajería
-            </CardTitle>
-            <CardDescription>
-              Plantillas, destinatarios y seguimiento de campañas de{" "}
-              {condominiumName}.
-            </CardDescription>
-          </div>
-        </div>
-        <div className="flex flex-wrap justify-end gap-2 lg:col-span-4">
+    <div className="grid gap-4">
+      <PageHeader>
+        <PageHeaderContent>
+          <PageHeaderTitle>Mensajería</PageHeaderTitle>
+          <PageHeaderDescription>
+            Plantillas, destinatarios y seguimiento de campañas de{" "}
+            {condominiumName}.
+          </PageHeaderDescription>
+        </PageHeaderContent>
+        <PageHeaderActions>
           <Button variant="outline" onClick={onOpenSettings}>
             <Settings2 aria-hidden="true" />
             Correo
@@ -46,34 +38,25 @@ export function MensajeriaPageHeader({
             <Send aria-hidden="true" />
             Preparar campaña
           </Button>
-        </div>
-      </CardHeader>
+        </PageHeaderActions>
+      </PageHeader>
 
-      <CardContent>
-        <div className="flex items-start gap-3 rounded-xl border border-warning/30 bg-warning/5 p-4 text-sm">
-          <CircleAlert
-            aria-hidden="true"
-            className="mt-0.5 size-4 shrink-0 text-warning-foreground"
-          />
-          <div>
-            <p className="font-medium">
-              El despacho requiere el worker de mensajería
-            </p>
-            <p className="mt-1 text-muted-foreground">
-              Las campañas confirmadas se envían a sus destinatarios cuando el
-              worker de mensajería está activo y el proveedor está configurado.
-            </p>
-          </div>
-          <Button
-            variant="outline"
-            size="sm"
-            className="ml-auto"
-            onClick={onOpenSettings}
-          >
-            Configurar
-          </Button>
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-warning/30 bg-warning/5 px-4 py-3 text-sm">
+        <CircleAlert
+          aria-hidden="true"
+          className="size-4 shrink-0 text-warning-foreground"
+        />
+        <div className="min-w-0 flex-1">
+          <p className="font-medium">Configura el servicio de correo</p>
+          <p className="text-muted-foreground">
+            Las campañas confirmadas se envían a sus destinatarios cuando el
+            remitente y la conexión de envío están activos.
+          </p>
         </div>
-      </CardContent>
-    </Card>
+        <Button variant="outline" size="sm" onClick={onOpenSettings}>
+          Configurar
+        </Button>
+      </div>
+    </div>
   )
 }

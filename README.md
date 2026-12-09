@@ -12,7 +12,18 @@ Prerequisites: Node.js 24, pnpm 12.26.0, and Docker (or local PostgreSQL) for th
 4. Optional: set `FIRST_USER_NAME`, `FIRST_USER_EMAIL` and `FIRST_USER_PASSWORD` in `.env` and run `pnpm db:seed` to create the first account. The seed does nothing once that email exists.
 5. Start the app with `pnpm dev`.
 
-Run `pnpm factory:check` before handing off a code change. It runs formatting (`pnpm check`), lint (`pnpm lint`), TypeScript (`pnpm typecheck`), automated domain tests (`pnpm test`), and the production build (`pnpm build`). Pull requests run the same gate in GitHub Actions.
+Run `pnpm factory:check` before handing off a code change. It runs formatting (`pnpm check`), lint (`pnpm lint`), TypeScript (`pnpm typecheck`), automated domain tests (`pnpm test`), and the production build (`pnpm build`). Pull requests run the same gate in GitHub Actions alongside a PostgreSQL migration and seed verification job.
+
+## Production checks and background workers
+
+- Health checks: `GET /api/health` (liveness) and `GET /api/health?check=db` (PostgreSQL readiness).
+- Background workers: `pnpm worker:reservations` and `pnpm worker:messaging`.
+- Container build: see [Dockerfile](Dockerfile) for reproducible multi-stage builds.
+
+## Project documentation
+
+- Architecture & domain: [ARCHITECTURE.md](ARCHITECTURE.md), [GLOSSARY.md](GLOSSARY.md), and [docs/adr/](docs/adr/).
+- Governance & release plan: [ROADMAP.md](ROADMAP.md), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and [CHANGELOG.md](CHANGELOG.md).
 
 ## AI-assisted workflow
 

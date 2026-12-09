@@ -16,7 +16,11 @@ import {
 } from "@/components/reui/frame"
 import { IconTile } from "@/components/reui/icon-tile"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group"
 import type { Checklist } from "./checklists-api"
 import {
   formatChecklistDate,
@@ -61,19 +65,17 @@ export function ChecklistListSection({
             Las rondas conservan la versión con la que se iniciaron.
           </FrameDescription>
         </div>
-        <label className="relative block w-full sm:max-w-xs">
-          <Search
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
-          />
-          <Input
+        <InputGroup className="w-full sm:max-w-xs">
+          <InputGroupAddon align="inline-start">
+            <Search aria-hidden="true" className="size-3.5" />
+          </InputGroupAddon>
+          <InputGroupInput
             value={query}
             onChange={(event) => onQueryChange(event.target.value)}
             placeholder="Buscar checklists"
             aria-label="Buscar checklists"
-            className="pl-9"
           />
-        </label>
+        </InputGroup>
       </FrameHeader>
       <FramePanel className="grid gap-3">
         {loading && checklists.length === 0 ? (
