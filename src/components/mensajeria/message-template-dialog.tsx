@@ -60,8 +60,8 @@ export function MessageTemplateDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex h-dvh max-h-dvh max-w-full flex-col gap-0 overflow-hidden rounded-none p-0 sm:h-auto sm:max-h-[min(90dvh,54rem)] sm:max-w-2xl sm:rounded-xl">
-        <DialogHeader className="shrink-0 border-b p-5 pr-12 sm:p-6 sm:pr-14">
+      <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-2xl">
+        <DialogHeader>
           <DialogTitle>
             {template ? "Nueva versión de plantilla" : "Nueva plantilla"}
           </DialogTitle>
@@ -75,66 +75,62 @@ export function MessageTemplateDialog({
         </DialogHeader>
         <form
           key={template?.id ?? "new"}
-          className="flex min-h-0 flex-1 flex-col"
+          className="grid gap-4"
           onSubmit={submit}
         >
-          <div className="grid flex-1 content-start gap-4 overflow-y-auto p-5 sm:p-6">
-            <label className="grid gap-1.5 text-sm font-medium">
-              Nombre
-              <Input
-                name="name"
-                required
-                minLength={1}
-                maxLength={120}
-                defaultValue={template?.name ?? ""}
-                placeholder="Ej. Aviso de mantenimiento"
-              />
-            </label>
-            <label className="grid gap-1.5 text-sm font-medium">
-              Asunto
-              <Input
-                name="subject"
-                required
-                minLength={1}
-                maxLength={200}
-                defaultValue={template?.subject ?? ""}
-                placeholder="Información importante para {{recipientName}}"
-              />
-            </label>
-            <label className="grid gap-1.5 text-sm font-medium">
-              Contenido
-              <Textarea
-                name="body"
-                required
-                minLength={1}
-                maxLength={20000}
-                rows={10}
-                defaultValue={template?.body ?? ""}
-                placeholder={
-                  "Hola {{recipientName}},\n\nTe compartimos una actualización de {{condominiumName}}."
-                }
-                className="min-h-56"
-              />
-            </label>
-            <div className="rounded-lg border bg-muted/30 p-3 text-xs text-muted-foreground">
-              <p className="font-medium text-foreground">
-                Variables disponibles
-              </p>
-              <p className="mt-1">
-                {"{{condominiumName}}"} · {"{{recipientName}}"} ·{" "}
-                {"{{filialCode}}"}
-              </p>
-              <p className="mt-1">
-                La variable de filial requiere una lista vinculada a unidades.
-              </p>
-            </div>
-            {error && (
-              <p role="alert" className="text-sm text-destructive">
-                {error}
-              </p>
-            )}
+          <label className="grid gap-1.5 text-sm font-medium">
+            Nombre
+            <Input
+              name="name"
+              required
+              minLength={1}
+              maxLength={120}
+              defaultValue={template?.name ?? ""}
+              placeholder="Ej. Aviso de mantenimiento"
+            />
+          </label>
+          <label className="grid gap-1.5 text-sm font-medium">
+            Asunto
+            <Input
+              name="subject"
+              required
+              minLength={1}
+              maxLength={200}
+              defaultValue={template?.subject ?? ""}
+              placeholder="Información importante para {{recipientName}}"
+            />
+          </label>
+          <label className="grid gap-1.5 text-sm font-medium">
+            Contenido
+            <Textarea
+              name="body"
+              required
+              minLength={1}
+              maxLength={20000}
+              rows={10}
+              defaultValue={template?.body ?? ""}
+              placeholder={
+                "Hola {{recipientName}},\n\nTe compartimos una actualización de {{condominiumName}}."
+              }
+              className="min-h-56"
+            />
+          </label>
+          <div className="rounded-lg border bg-muted/30 p-3 text-xs text-muted-foreground">
+            <p className="font-medium text-foreground">Variables disponibles</p>
+            <p className="mt-1">
+              {"{{condominiumName}}"} · {"{{recipientName}}"} ·{" "}
+              {"{{filialCode}}"}
+            </p>
+            <p className="mt-1">
+              La variable de filial requiere una lista vinculada a unidades.
+            </p>
           </div>
-          <DialogFooter className="shrink-0">
+          {error && (
+            <p role="alert" className="text-sm text-destructive">
+              {error}
+            </p>
+          )}
+          <DialogFooter>
             <Button
               type="button"
               variant="outline"

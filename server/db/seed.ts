@@ -69,6 +69,7 @@ const DEFAULT_PLANS = [
     name: "Inicial",
     description: "Ideal para condominios pequeños con hasta 5 asientos.",
     maxSeats: 5,
+    maxStorageBytes: 1_073_741_824, // 1 GB
     isDefault: true,
     isActive: true,
   },
@@ -77,6 +78,7 @@ const DEFAULT_PLANS = [
     name: "Profesional",
     description: "Para comunidades medianas con hasta 25 asientos.",
     maxSeats: 25,
+    maxStorageBytes: null,
     isDefault: false,
     isActive: true,
   },
@@ -85,6 +87,7 @@ const DEFAULT_PLANS = [
     name: "Empresarial",
     description: "Para condominios grandes o complejos con hasta 100 asientos.",
     maxSeats: 100,
+    maxStorageBytes: null,
     isDefault: false,
     isActive: true,
   },
@@ -93,6 +96,7 @@ const DEFAULT_PLANS = [
     name: "Ilimitado",
     description: "Sin límite de asientos para cuentas corporativas.",
     maxSeats: null,
+    maxStorageBytes: null,
     isDefault: false,
     isActive: true,
   },
@@ -104,13 +108,26 @@ async function ensurePlans() {
 
   for (const plan of DEFAULT_PLANS) {
     const existing = await db
-      .select({ id: plans.id, isDefault: plans.isDefault })
+      .select({
+        id: plans.id,
+        isDefault: plans.isDefault,
+        maxStorageBytes: plans.maxStorageBytes,
+      })
       .from(plans)
       .where(eq(plans.code, plan.code))
       .limit(1)
       .then((rows) => rows.at(0))
 
     if (existing) {
+      if (existing.maxStorageBytes === null && plan.maxStorageBytes !== null) {
+        await db
+          .update(plans)
+          .set({
+            maxStorageBytes: plan.maxStorageBytes,
+            updatedAt: new Date(),
+          })
+          .where(eq(plans.id, existing.id))
+      }
       if (plan.isDefault || existing.isDefault) {
         defaultPlanId ??= existing.id
       }

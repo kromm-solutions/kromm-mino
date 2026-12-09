@@ -96,7 +96,9 @@ export function RequestCategorySettings({ active }: { active: boolean }) {
                 onValueChange={(value) => setGroup(value as typeof group)}
               >
                 <SelectTrigger className="w-full">
-                  <SelectValue />
+                  <SelectValue>
+                    {() => requestCategoryGroupLabels[group]}
+                  </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   {Object.entries(requestCategoryGroupLabels).map(

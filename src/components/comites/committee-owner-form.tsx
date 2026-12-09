@@ -44,7 +44,17 @@ export function CommitteeOwnerForm({
               required
             >
               <SelectTrigger className="w-full">
-                <SelectValue placeholder="Selecciona una asignación vigente" />
+                <SelectValue placeholder="Selecciona una asignación vigente">
+                  {(value: string | null) => {
+                    if (!value) return "Selecciona una asignación vigente"
+                    const owner = availableOwners.find(
+                      (entry) => entry.id === value
+                    )
+                    return owner
+                      ? `${owner.name} · ${owner.building} · ${owner.number}`
+                      : value
+                  }}
+                </SelectValue>
               </SelectTrigger>
               <SelectContent>
                 {availableOwners.map((owner) => (

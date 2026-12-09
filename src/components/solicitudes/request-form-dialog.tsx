@@ -84,92 +84,103 @@ export function RequestFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex h-dvh max-h-dvh max-w-full flex-col gap-0 overflow-hidden rounded-none p-0 sm:h-auto sm:max-h-[min(90dvh,48rem)] sm:max-w-xl sm:rounded-xl">
-        <DialogHeader className="shrink-0 border-b p-5 pr-12 sm:p-6 sm:pr-14">
+      <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-xl">
+        <DialogHeader>
           <DialogTitle>Nueva solicitud</DialogTitle>
           <DialogDescription>
             Describe el caso y el equipo del condominio le dará seguimiento.
           </DialogDescription>
         </DialogHeader>
-        <form className="flex min-h-0 flex-1 flex-col" onSubmit={submit}>
-          <div className="grid flex-1 content-start gap-4 overflow-y-auto p-5 sm:p-6">
-            <label className="grid gap-1.5 text-sm font-medium">
-              Asunto
-              <Input
-                name="title"
-                required
-                minLength={3}
-                maxLength={160}
-                placeholder="Ej. Filtración en el pasillo"
-              />
-            </label>
-            <label className="grid gap-1.5 text-sm font-medium">
-              Categoría
-              <Select
-                required
-                value={categoryId || null}
-                onValueChange={(value) => setCategoryId(String(value ?? ""))}
-              >
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Selecciona una categoría" />
-                </SelectTrigger>
-                <SelectContent>
-                  {activeCategories.map((category) => (
-                    <SelectItem key={category.id} value={category.id}>
-                      {category.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </label>
-            <label className="grid gap-1.5 text-sm font-medium">
-              Unidad{resident ? "" : " · Opcional"}
-              <Select
-                required={resident}
-                value={unitId || null}
-                onValueChange={(value) => setUnitId(String(value ?? ""))}
-              >
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Sin unidad asociada" />
-                </SelectTrigger>
-                <SelectContent>
-                  {activeUnits.map((unit) => (
-                    <SelectItem key={unit.id} value={unit.id}>
-                      {unit.building} · {unit.number}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </label>
-            <label className="grid gap-1.5 text-sm font-medium">
-              Descripción
-              <Textarea
-                name="description"
-                required
-                minLength={5}
-                maxLength={5000}
-                rows={5}
-                placeholder="¿Qué ocurrió? ¿Dónde? ¿Desde cuándo?"
-              />
-            </label>
-            {activeCategories.length === 0 && (
-              <p className="text-sm text-muted-foreground">
-                No hay categorías disponibles para tu perfil.
-              </p>
-            )}
-            {resident && activeUnits.length === 0 && (
-              <p className="text-sm text-muted-foreground">
-                No tienes una unidad activa asignada. Contacta a la
-                administración para continuar.
-              </p>
-            )}
-            {error && (
-              <p role="alert" className="text-sm text-destructive">
-                {error}
-              </p>
-            )}
-          </div>
-          <DialogFooter className="mx-0 mb-0 shrink-0 rounded-none px-5 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:rounded-b-xl sm:px-6 sm:pb-4">
+        <form className="grid gap-4" onSubmit={submit}>
+          <label className="grid gap-1.5 text-sm font-medium">
+            Asunto
+            <Input
+              name="title"
+              required
+              minLength={3}
+              maxLength={160}
+              placeholder="Ej. Filtración en el pasillo"
+            />
+          </label>
+          <label className="grid gap-1.5 text-sm font-medium">
+            Categoría
+            <Select
+              required
+              value={categoryId || null}
+              onValueChange={(value) => setCategoryId(String(value ?? ""))}
+            >
+              <SelectTrigger className="w-full">
+                <SelectValue placeholder="Selecciona una categoría">
+                  {(value: string | null) =>
+                    value
+                      ? (activeCategories.find((entry) => entry.id === value)
+                          ?.name ?? value)
+                      : "Selecciona una categoría"
+                  }
+                </SelectValue>
+              </SelectTrigger>
+              <SelectContent>
+                {activeCategories.map((category) => (
+                  <SelectItem key={category.id} value={category.id}>
+                    {category.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </label>
+          <label className="grid gap-1.5 text-sm font-medium">
+            Unidad{resident ? "" : " · Opcional"}
+            <Select
+              required={resident}
+              value={unitId || null}
+              onValueChange={(value) => setUnitId(String(value ?? ""))}
+            >
+              <SelectTrigger className="w-full">
+                <SelectValue placeholder="Sin unidad asociada">
+                  {(value: string | null) => {
+                    if (!value) return "Sin unidad asociada"
+                    const unit = activeUnits.find((entry) => entry.id === value)
+                    return unit ? `${unit.building} · ${unit.number}` : value
+                  }}
+                </SelectValue>
+              </SelectTrigger>
+              <SelectContent>
+                {activeUnits.map((unit) => (
+                  <SelectItem key={unit.id} value={unit.id}>
+                    {unit.building} · {unit.number}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </label>
+          <label className="grid gap-1.5 text-sm font-medium">
+            Descripción
+            <Textarea
+              name="description"
+              required
+              minLength={5}
+              maxLength={5000}
+              rows={5}
+              placeholder="¿Qué ocurrió? ¿Dónde? ¿Desde cuándo?"
+            />
+          </label>
+          {activeCategories.length === 0 && (
+            <p className="text-sm text-muted-foreground">
+              No hay categorías disponibles para tu perfil.
+            </p>
+          )}
+          {resident && activeUnits.length === 0 && (
+            <p className="text-sm text-muted-foreground">
+              No tienes una unidad activa asignada. Contacta a la administración
+              para continuar.
+            </p>
+          )}
+          {error && (
+            <p role="alert" className="text-sm text-destructive">
+              {error}
+            </p>
+          )}
+          <DialogFooter>
             <Button
               type="button"
               variant="outline"

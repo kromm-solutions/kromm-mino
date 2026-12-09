@@ -142,14 +142,14 @@ export function MemberUnitDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex h-dvh max-h-dvh max-w-full flex-col gap-0 overflow-hidden rounded-none p-0 sm:h-auto sm:max-h-[min(90dvh,48rem)] sm:max-w-2xl sm:rounded-xl">
-        <DialogHeader className="shrink-0 border-b p-5 pr-12 sm:p-6 sm:pr-14">
+      <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-2xl">
+        <DialogHeader>
           <DialogTitle>Unidades de {member?.name}</DialogTitle>
           <DialogDescription>
             {member?.email} · Revisa y administra sus asignaciones.
           </DialogDescription>
         </DialogHeader>
-        <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-5 sm:p-6">
+        <div className="grid gap-4">
           {error && (
             <p role="alert" className="text-sm text-destructive">
               {error}
@@ -171,7 +171,17 @@ export function MemberUnitDialog({
                     }
                   >
                     <SelectTrigger className="w-full">
-                      <SelectValue placeholder="Selecciona una unidad" />
+                      <SelectValue placeholder="Selecciona una unidad">
+                        {(value: string | null) => {
+                          if (!value) return "Selecciona una unidad"
+                          const unit = availableUnits.find(
+                            (entry) => entry.id === value
+                          )
+                          return unit
+                            ? `${unit.building} · ${unit.number}`
+                            : value
+                        }}
+                      </SelectValue>
                     </SelectTrigger>
                     <SelectContent>
                       {availableUnits.map((unit) => (
@@ -191,7 +201,9 @@ export function MemberUnitDialog({
                     }
                   >
                     <SelectTrigger className="w-full">
-                      <SelectValue />
+                      <SelectValue>
+                        {() => (role === "owner" ? "Propietario" : "Residente")}
+                      </SelectValue>
                     </SelectTrigger>
                     <SelectContent>
                       {!manager && (

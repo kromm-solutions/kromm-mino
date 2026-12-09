@@ -1,11 +1,5 @@
 import { useMemo } from "react"
-import {
-  CircleAlert,
-  LoaderCircle,
-  Mail,
-  RefreshCw,
-  Search,
-} from "lucide-react"
+import { CircleAlert, LoaderCircle, Mail, Search } from "lucide-react"
 import { Badge } from "@/components/reui/badge"
 import {
   Frame,
@@ -58,7 +52,7 @@ export function CampaignsSection({
   return (
     <Frame spacing="sm">
       <FramePanel>
-        <FrameHeader className="flex flex-wrap items-center justify-between gap-3 p-0">
+        <FrameHeader className="flex-row flex-wrap items-center justify-between gap-3 p-0">
           <div className="grid gap-0.5">
             <FrameTitle>Campañas recientes</FrameTitle>
             <FrameDescription>
@@ -81,18 +75,6 @@ export function CampaignsSection({
                 className="pl-8"
               />
             </div>
-            <Button
-              variant="outline"
-              size="icon"
-              aria-label="Actualizar mensajería"
-              disabled={loading}
-              onClick={onRefresh}
-            >
-              <RefreshCw
-                aria-hidden="true"
-                className={loading ? "animate-spin" : undefined}
-              />
-            </Button>
           </div>
         </FrameHeader>
       </FramePanel>
@@ -100,10 +82,15 @@ export function CampaignsSection({
         {error && (
           <div
             role="alert"
-            className="flex items-center gap-2 border-b px-4 py-3 text-sm text-destructive"
+            className="flex items-center justify-between gap-2 border-b px-4 py-3 text-sm text-destructive"
           >
-            <CircleAlert aria-hidden="true" className="size-4 shrink-0" />
-            {error}
+            <span className="flex items-center gap-2">
+              <CircleAlert aria-hidden="true" className="size-4 shrink-0" />
+              {error}
+            </span>
+            <Button variant="outline" size="sm" onClick={onRefresh}>
+              Reintentar
+            </Button>
           </div>
         )}
         {loading && campaigns.length === 0 ? (

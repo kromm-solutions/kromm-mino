@@ -1,11 +1,4 @@
-import {
-  CircleAlert,
-  LoaderCircle,
-  Plus,
-  RefreshCw,
-  Search,
-  Users,
-} from "lucide-react"
+import { CircleAlert, LoaderCircle, Plus, Search, Users } from "lucide-react"
 import { Badge } from "@/components/reui/badge"
 import {
   Frame,
@@ -45,7 +38,7 @@ export function CommitteeDirectory({
   return (
     <Frame spacing="sm">
       <FramePanel>
-        <FrameHeader className="flex flex-wrap items-center justify-between gap-3 p-0">
+        <FrameHeader className="flex-row flex-wrap items-center justify-between gap-3 p-0">
           <div className="grid gap-0.5">
             <FrameTitle>Comités del condominio</FrameTitle>
             <FrameDescription>
@@ -68,18 +61,6 @@ export function CommitteeDirectory({
                 className="pl-8"
               />
             </div>
-            <Button
-              variant="outline"
-              size="icon"
-              aria-label="Actualizar comités"
-              onClick={onRefresh}
-              disabled={loading}
-            >
-              <RefreshCw
-                aria-hidden="true"
-                className={loading ? "animate-spin" : undefined}
-              />
-            </Button>
           </div>
         </FrameHeader>
       </FramePanel>

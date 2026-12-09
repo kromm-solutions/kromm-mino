@@ -103,7 +103,13 @@ export function ReservableSpaceSetupForm({
               value={policy.blockMode}
             >
               <SelectTrigger className="w-full" size="sm">
-                <SelectValue />
+                <SelectValue>
+                  {() =>
+                    policy.blockMode === "predefined"
+                      ? "Bloques definidos"
+                      : "Por hora"
+                  }
+                </SelectValue>
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="hourly">Por hora</SelectItem>

@@ -1,4 +1,5 @@
 import { LoaderCircle, Mail } from "lucide-react"
+import { PageLayout } from "@/components/app-shell/page-layout"
 import { Frame, FramePanel } from "@/components/reui/frame"
 import { IconTile } from "@/components/reui/icon-tile"
 
@@ -15,7 +16,7 @@ export function MensajeriaAccessState({
 }) {
   if (loading) {
     return (
-      <div className="mx-auto grid min-h-64 w-full max-w-6xl place-items-center p-4 sm:p-6 lg:p-8">
+      <PageLayout className="min-h-64 items-center justify-center">
         <p
           role="status"
           className="flex items-center gap-2 text-sm text-muted-foreground"
@@ -23,13 +24,13 @@ export function MensajeriaAccessState({
           <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
           Cargando tu espacio…
         </p>
-      </div>
+      </PageLayout>
     )
   }
 
   if (!condominiumId) {
     return (
-      <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 lg:p-8">
+      <PageLayout>
         <Frame>
           <FramePanel className="grid justify-items-start gap-4">
             <IconTile variant="frame" size="lg" aria-hidden="true">
@@ -46,13 +47,13 @@ export function MensajeriaAccessState({
             </div>
           </FramePanel>
         </Frame>
-      </div>
+      </PageLayout>
     )
   }
 
   if (!canManage) {
     return (
-      <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 lg:p-8">
+      <PageLayout>
         <Frame>
           <FramePanel className="grid justify-items-start gap-3">
             <IconTile variant="frame" size="lg" aria-hidden="true">
@@ -69,7 +70,7 @@ export function MensajeriaAccessState({
             </div>
           </FramePanel>
         </Frame>
-      </div>
+      </PageLayout>
     )
   }
 

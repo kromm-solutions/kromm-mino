@@ -21,14 +21,14 @@ export function ParkingSpaceRow({
   const outOfService = space.status === "out_of_service"
 
   return (
-    <li className="flex flex-col gap-3 rounded-lg border bg-card p-3 sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex min-w-0 items-center gap-3">
+    <li className="flex flex-col justify-between gap-3 rounded-xl border bg-card p-3.5 transition-colors hover:border-foreground/20">
+      <div className="flex min-w-0 items-start gap-3">
         <IconTile size="sm" variant="soft">
           <CarFront aria-hidden="true" />
         </IconTile>
-        <div className="grid min-w-0 gap-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-medium">{space.code}</span>
+        <div className="grid min-w-0 flex-1 gap-1">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-semibold tracking-tight">{space.code}</span>
             <Badge
               radius="full"
               variant={
@@ -54,7 +54,7 @@ export function ParkingSpaceRow({
         </div>
       </div>
       {canManage && (
-        <div className="flex flex-wrap gap-2 sm:justify-end">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-2.5">
           <Button
             disabled={outOfService || pending}
             onClick={onAssign}

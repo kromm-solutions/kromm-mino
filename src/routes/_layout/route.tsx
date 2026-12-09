@@ -9,6 +9,7 @@ import { cn } from "cn"
 import { authClient } from "@/api/auth-client"
 import { AppHeader } from "@/components/app-shell/app-header"
 import { AppSidebar } from "@/components/app-shell/app-sidebar"
+import { CommandPalette } from "@/components/app-shell/command-palette"
 import { CondominiumProvider } from "@/components/app-shell/condominium-context"
 import { SettingsDialog } from "@/components/app-shell/settings-dialog"
 import {
@@ -19,6 +20,7 @@ import {
   Sidebar,
   SidebarInset,
   SidebarProvider,
+  SidebarTrigger,
   useSidebar,
 } from "@/components/ui/sidebar"
 import { ScrollArea } from "@/components/ui/scroll-area"
@@ -113,6 +115,7 @@ function SidebarPanels({
   isPlatformAdmin: boolean
 }) {
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const [commandOpen, setCommandOpen] = useState(false)
   const { isMobile, setOpenMobile } = useSidebar()
   const { mode } = useSidebarDesign()
 
@@ -121,8 +124,19 @@ function SidebarPanels({
     setSettingsOpen(true)
   }, [isMobile, setOpenMobile])
 
+  const openCommand = useCallback(() => {
+    if (isMobile) setOpenMobile(false)
+    setCommandOpen(true)
+  }, [isMobile, setOpenMobile])
+
   return (
     <>
+      <CommandPalette
+        open={commandOpen}
+        onOpenChange={setCommandOpen}
+        onOpenSettings={openSettings}
+        isPlatformAdmin={isPlatformAdmin}
+      />
       <SettingsDialog
         open={settingsOpen}
         onOpenChange={(nextOpen) => {
@@ -135,15 +149,21 @@ function SidebarPanels({
         variant={mode === "modern" ? "inset" : "sidebar"}
       >
         <AppSidebar
+          onOpenSearch={openCommand}
           onOpenSettings={openSettings}
           user={user}
           isPlatformAdmin={isPlatformAdmin}
         />
       </Sidebar>
-      <SidebarInset>
+      <SidebarInset className="min-w-0">
         <header className="h-12 shrink-0 border-b">
-          <div className={cn("flex h-full w-full items-center pr-2 pl-4")}>
-            <AppHeader />
+          <div
+            className={cn(
+              "flex h-full w-full items-center gap-2 pr-2 pl-3 sm:pl-4"
+            )}
+          >
+            <SidebarTrigger className="md:hidden" />
+            <AppHeader onOpenSearch={openCommand} />
           </div>
         </header>
         <ScrollArea className="min-h-0 flex-1">

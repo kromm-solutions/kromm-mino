@@ -1,4 +1,5 @@
 import {
+  bigint,
   boolean,
   integer,
   pgTable,
@@ -14,6 +15,7 @@ export const plans = pgTable("plan", {
   name: varchar("name", { length: 80 }).notNull(),
   description: text("description").notNull().default(""),
   maxSeats: integer("max_seats"),
+  maxStorageBytes: bigint("max_storage_bytes", { mode: "number" }),
   isDefault: boolean("is_default").notNull().default(false),
   isActive: boolean("is_active").notNull().default(true),
   createdAt: timestamp("created_at", { withTimezone: true })
