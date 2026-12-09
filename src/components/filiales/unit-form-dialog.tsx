@@ -136,7 +136,11 @@ export function UnitFormDialog({
               <Field label="Estado">
                 <Select name="status" defaultValue={filial.status}>
                   <SelectTrigger className="w-full" size="sm">
-                    <SelectValue />
+                    <SelectValue>
+                      {(value) =>
+                        value === "inactive" ? "Inactiva" : "Activa"
+                      }
+                    </SelectValue>
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="active">Activa</SelectItem>

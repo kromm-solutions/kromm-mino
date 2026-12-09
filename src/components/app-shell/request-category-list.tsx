@@ -112,7 +112,13 @@ export function RequestCategoryList({
                       disabled={saving}
                     >
                       <SelectTrigger className="w-full">
-                        <SelectValue />
+                        <SelectValue>
+                          {(value) =>
+                            requestCategoryGroupLabels[
+                              value as keyof typeof requestCategoryGroupLabels
+                            ]
+                          }
+                        </SelectValue>
                       </SelectTrigger>
                       <SelectContent>
                         {Object.entries(requestCategoryGroupLabels).map(

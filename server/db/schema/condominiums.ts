@@ -1,5 +1,6 @@
 import { relations, sql } from "drizzle-orm"
 import {
+  bigint,
   index,
   integer,
   pgEnum,
@@ -26,6 +27,9 @@ export const condominiums = pgTable("condominium", {
   name: varchar("name", { length: 120 }).notNull(),
   planId: uuid("plan_id").references(() => plans.id, { onDelete: "set null" }),
   seatLimitOverride: integer("seat_limit_override"),
+  storageLimitOverrideBytes: bigint("storage_limit_override_bytes", {
+    mode: "number",
+  }),
   createdAt: timestamp("created_at", { withTimezone: true })
     .defaultNow()
     .notNull(),

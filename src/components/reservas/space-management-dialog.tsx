@@ -51,7 +51,7 @@ export function SpaceManagementDialog({
         </DialogHeader>
 
         {!controller.creating ? (
-          <div className="min-h-0 flex-1 overflow-y-auto">
+          <div className="min-h-0 min-w-0 flex-1 overflow-y-auto">
             <ReservableSpacesSection
               spaces={spaces}
               error={controller.error}

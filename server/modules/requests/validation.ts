@@ -27,7 +27,13 @@ export const updateRequestCategorySchema = z
 export const updateRequestSchema = z
   .object({
     status: z.enum(["new", "in_progress", "resolved", "closed"]).optional(),
-    assigneeEmail: z.email().trim().toLowerCase().nullable().optional(),
+    assigneeEmail: z
+      .string()
+      .trim()
+      .toLowerCase()
+      .pipe(z.email())
+      .nullable()
+      .optional(),
     note: z.string().trim().min(2).max(1000).optional(),
   })
   .refine((input) => Object.keys(input).length > 0, {

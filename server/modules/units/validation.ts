@@ -26,7 +26,7 @@ export const updateUnitSchema = createUnitSchema
 
 export const assignUnitMemberSchema = z
   .object({
-    email: z.email().trim().toLowerCase(),
+    email: z.string().trim().toLowerCase().pipe(z.email()),
     role: z.enum(["owner", "resident", "tenant"]),
     validFrom: z.iso.datetime({ offset: true }).optional(),
     validUntil: z.iso.datetime({ offset: true }).nullable().optional(),

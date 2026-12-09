@@ -30,6 +30,19 @@ type MailInput = {
   credentialReference?: string | null
 }
 
+const providerLabels: Record<MailInput["provider"], string> = {
+  smtp: "SMTP",
+  sendgrid: "SendGrid",
+  mailgun: "Mailgun",
+  postmark: "Postmark",
+}
+
+const encryptionLabels: Record<MailInput["encryption"], string> = {
+  starttls: "STARTTLS",
+  ssl: "SSL",
+  none: "Sin cifrado",
+}
+
 export function MailSettingsDialog({
   open,
   onOpenChange,
@@ -55,20 +68,30 @@ export function MailSettingsDialog({
   const [provider, setProvider] = useState<MailInput["provider"]>(
     settings?.provider ?? "smtp"
   )
+  const [encryption, setEncryption] = useState<MailInput["encryption"]>(
+    settings?.encryption ?? "starttls"
+  )
 
   useEffect(() => {
     if (open) {
       setError(null)
       setCheckStatus(null)
       setProvider(settings?.provider ?? "smtp")
+      setEncryption(settings?.encryption ?? "starttls")
     }
-  }, [open, settings?.id, settings?.provider, settings?.updatedAt])
+  }, [
+    open,
+    settings?.encryption,
+    settings?.id,
+    settings?.provider,
+    settings?.updatedAt,
+  ])
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const form = new FormData(event.currentTarget)
     const selectedProvider = String(
-      form.get("provider")
+      form.get("provider") ?? provider
     ) as MailInput["provider"]
     const host = String(form.get("host") ?? "").trim()
     const portValue = String(form.get("port") ?? "").trim()
@@ -83,9 +106,7 @@ export function MailSettingsDialog({
       fromEmail: String(form.get("fromEmail") ?? "").trim(),
       host: isSmtp || selectedProvider === "mailgun" ? host || null : null,
       port: isSmtp && portValue ? Number(portValue) : null,
-      encryption: isSmtp
-        ? (String(form.get("encryption")) as MailInput["encryption"])
-        : "starttls",
+      encryption: isSmtp ? encryption : "starttls",
       username: isSmtp ? username || null : null,
       ...(credentialReference ? { credentialReference } : {}),
     }
@@ -109,7 +130,7 @@ export function MailSettingsDialog({
       const result = await onCheck()
       setCheckStatus(
         result.status === "connected"
-          ? "La conexión respondió correctamente. Esta comprobación no envía correo; las campañas confirmadas se despachan con el worker activo."
+          ? "La conexión respondió correctamente. Esta comprobación no envía correos; los envíos reales ocurren al confirmar una campaña."
           : result.status === "failed"
             ? result.errorCode === "credential_missing"
               ? "El secreto indicado no está disponible en la configuración del servidor."
@@ -132,155 +153,156 @@ export function MailSettingsDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex h-dvh max-h-dvh max-w-full flex-col gap-0 overflow-hidden rounded-none p-0 sm:h-auto sm:max-h-[min(90dvh,54rem)] sm:max-w-2xl sm:rounded-xl">
-        <DialogHeader className="shrink-0 border-b p-5 pr-12 sm:p-6 sm:pr-14">
+      <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-2xl">
+        <DialogHeader>
           <DialogTitle>Configuración de correo</DialogTitle>
           <DialogDescription>
             Define el remitente y la referencia del secreto que administra el
             servidor.
           </DialogDescription>
         </DialogHeader>
-        <form className="flex min-h-0 flex-1 flex-col" onSubmit={submit}>
-          <div className="grid flex-1 content-start gap-4 overflow-y-auto p-5 sm:p-6">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <label className="grid gap-1.5 text-sm font-medium">
-                Proveedor
-                <Select
-                  name="provider"
-                  value={provider}
-                  onValueChange={(value) =>
-                    setProvider(value as MailInput["provider"])
-                  }
-                >
-                  <SelectTrigger className="w-full">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="smtp">SMTP</SelectItem>
-                    <SelectItem value="sendgrid">SendGrid</SelectItem>
-                    <SelectItem value="mailgun">Mailgun</SelectItem>
-                    <SelectItem value="postmark">Postmark</SelectItem>
-                  </SelectContent>
-                </Select>
-              </label>
-              <label className="grid gap-1.5 text-sm font-medium">
-                Nombre del remitente
-                <Input
-                  name="fromName"
-                  required
-                  maxLength={120}
-                  defaultValue={settings?.fromName ?? ""}
-                  placeholder="Administración"
-                />
-              </label>
-              <label className="grid gap-1.5 text-sm font-medium">
-                Correo del remitente
-                <Input
-                  name="fromEmail"
-                  required
-                  type="email"
-                  maxLength={254}
-                  defaultValue={settings?.fromEmail ?? ""}
-                  placeholder="avisos@condominio.com"
-                />
-              </label>
-              <label className="grid gap-1.5 text-sm font-medium">
-                {provider === "mailgun" ? "Dominio de envío" : "Servidor SMTP"}
-                <Input
-                  name="host"
-                  required={provider === "smtp" || provider === "mailgun"}
-                  maxLength={provider === "mailgun" ? 253 : 255}
-                  defaultValue={settings?.host ?? ""}
-                  placeholder={
-                    provider === "mailgun"
-                      ? "mg.example.com"
-                      : "smtp.example.com"
-                  }
-                />
-              </label>
-              {provider === "smtp" && (
-                <>
-                  <label className="grid gap-1.5 text-sm font-medium">
-                    Puerto SMTP
-                    <Input
-                      name="port"
-                      type="number"
-                      min={1}
-                      max={65535}
-                      defaultValue={settings?.port ?? ""}
-                      placeholder="587"
-                    />
-                  </label>
-                  <label className="grid gap-1.5 text-sm font-medium">
-                    Cifrado
-                    <Select
-                      name="encryption"
-                      defaultValue={settings?.encryption ?? "starttls"}
-                    >
-                      <SelectTrigger className="w-full">
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="starttls">STARTTLS</SelectItem>
-                        <SelectItem value="ssl">SSL</SelectItem>
-                        <SelectItem value="none">Sin cifrado</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </label>
-                  <label className="grid gap-1.5 text-sm font-medium">
-                    Usuario del proveedor
-                    <Input
-                      name="username"
-                      maxLength={255}
-                      defaultValue={settings?.username ?? ""}
-                      placeholder="Usuario SMTP"
-                    />
-                  </label>
-                </>
-              )}
-              <label className="grid gap-1.5 text-sm font-medium">
-                Referencia del secreto
-                <Input
-                  name="credentialReference"
-                  maxLength={255}
-                  placeholder={
-                    settings?.credentialConfigured
-                      ? "Se conserva la referencia actual"
-                      : "secretref://mensajeria/condominio"
-                  }
-                />
-              </label>
-            </div>
-            <div className="rounded-lg border border-warning/30 bg-warning/5 p-3 text-sm text-muted-foreground">
-              <p className="font-medium text-foreground">
-                El despacho requiere el worker de mensajería
-              </p>
-              <p className="mt-1">
-                Verificar la conexión no envía correo. Al confirmar una campaña,
-                el worker activo la enviará a sus destinatarios con Postmark,
-                SendGrid, Mailgun o el servidor SMTP configurado.
-              </p>
-            </div>
-            {error && (
-              <p
-                role="alert"
-                className="flex items-center gap-2 text-sm text-destructive"
-              >
-                <CircleAlert aria-hidden="true" className="size-4" />
-                {error}
-              </p>
-            )}
-            {checkStatus && (
-              <p
-                role="status"
-                className="flex items-center gap-2 text-sm text-muted-foreground"
-              >
-                <MailCheck aria-hidden="true" className="size-4" />
-                {checkStatus}
-              </p>
-            )}
+        <form className="grid gap-4" onSubmit={submit}>
+          <div className="rounded-lg border border-warning/30 bg-warning/5 p-3 text-sm text-muted-foreground">
+            <p className="font-medium text-foreground">
+              Comprobación sin envío real
+            </p>
+            <p className="mt-1">
+              Verificar la conexión solo valida el acceso del remitente y no
+              envía correos de prueba. Los envíos se realizan únicamente al
+              confirmar una campaña.
+            </p>
           </div>
-          <DialogFooter className="shrink-0">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className="grid gap-1.5 text-sm font-medium">
+              Proveedor
+              <Select
+                name="provider"
+                value={provider}
+                onValueChange={(value) =>
+                  setProvider(value as MailInput["provider"])
+                }
+              >
+                <SelectTrigger className="w-full">
+                  <SelectValue>{() => providerLabels[provider]}</SelectValue>
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="smtp">SMTP</SelectItem>
+                  <SelectItem value="sendgrid">SendGrid</SelectItem>
+                  <SelectItem value="mailgun">Mailgun</SelectItem>
+                  <SelectItem value="postmark">Postmark</SelectItem>
+                </SelectContent>
+              </Select>
+            </label>
+            <label className="grid gap-1.5 text-sm font-medium">
+              Nombre del remitente
+              <Input
+                name="fromName"
+                required
+                maxLength={120}
+                defaultValue={settings?.fromName ?? ""}
+                placeholder="Administración"
+              />
+            </label>
+            <label className="grid gap-1.5 text-sm font-medium">
+              Correo del remitente
+              <Input
+                name="fromEmail"
+                required
+                type="email"
+                maxLength={254}
+                defaultValue={settings?.fromEmail ?? ""}
+                placeholder="avisos@condominio.com"
+              />
+            </label>
+            <label className="grid gap-1.5 text-sm font-medium">
+              {provider === "mailgun" ? "Dominio de envío" : "Servidor SMTP"}
+              <Input
+                name="host"
+                required={provider === "smtp" || provider === "mailgun"}
+                maxLength={provider === "mailgun" ? 253 : 255}
+                defaultValue={settings?.host ?? ""}
+                placeholder={
+                  provider === "mailgun" ? "mg.example.com" : "smtp.example.com"
+                }
+              />
+            </label>
+            {provider === "smtp" && (
+              <>
+                <label className="grid gap-1.5 text-sm font-medium">
+                  Puerto SMTP
+                  <Input
+                    name="port"
+                    type="number"
+                    min={1}
+                    max={65535}
+                    defaultValue={settings?.port ?? ""}
+                    placeholder="587"
+                  />
+                </label>
+                <label className="grid gap-1.5 text-sm font-medium">
+                  Cifrado
+                  <Select
+                    name="encryption"
+                    value={encryption}
+                    onValueChange={(value) =>
+                      setEncryption(value as MailInput["encryption"])
+                    }
+                  >
+                    <SelectTrigger className="w-full">
+                      <SelectValue>
+                        {() => encryptionLabels[encryption]}
+                      </SelectValue>
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="starttls">STARTTLS</SelectItem>
+                      <SelectItem value="ssl">SSL</SelectItem>
+                      <SelectItem value="none">Sin cifrado</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </label>
+                <label className="grid gap-1.5 text-sm font-medium">
+                  Usuario del proveedor
+                  <Input
+                    name="username"
+                    maxLength={255}
+                    defaultValue={settings?.username ?? ""}
+                    placeholder="Usuario SMTP"
+                  />
+                </label>
+              </>
+            )}
+            <label className="grid gap-1.5 text-sm font-medium">
+              Referencia del secreto
+              <Input
+                name="credentialReference"
+                maxLength={255}
+                placeholder={
+                  settings?.credentialConfigured
+                    ? "Se conserva la referencia actual"
+                    : "secretref://mensajeria/condominio"
+                }
+              />
+            </label>
+          </div>
+          {error && (
+            <p
+              role="alert"
+              className="flex items-center gap-2 text-sm text-destructive"
+            >
+              <CircleAlert aria-hidden="true" className="size-4" />
+              {error}
+            </p>
+          )}
+          {checkStatus && (
+            <p
+              role="status"
+              className="flex items-center gap-2 text-sm text-muted-foreground"
+            >
+              <MailCheck aria-hidden="true" className="size-4" />
+              {checkStatus}
+            </p>
+          )}
+          <DialogFooter>
             <Button
               type="button"
               variant="outline"
@@ -296,11 +318,11 @@ export function MailSettingsDialog({
             </Button>
             <Button
               type="button"
-              variant="ghost"
+              variant="outline"
               onClick={() => onOpenChange(false)}
               disabled={saving}
             >
-              Cerrar
+              Cancelar
             </Button>
             <Button type="submit" disabled={saving}>
               {saving ? (
