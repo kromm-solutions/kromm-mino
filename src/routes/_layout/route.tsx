@@ -11,7 +11,7 @@ import { AppHeader } from "@/components/app-shell/app-header"
 import { AppSidebar } from "@/components/app-shell/app-sidebar"
 import { CommandPalette } from "@/components/app-shell/command-palette"
 import { CondominiumProvider } from "@/components/app-shell/condominium-context"
-import { SettingsDialog } from "@/components/app-shell/settings-dialog"
+import { SettingsDialog } from "@/features/settings"
 import {
   SidebarDesignProvider,
   useSidebarDesign,

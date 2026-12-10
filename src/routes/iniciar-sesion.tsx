@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router"
-import { AuthPage } from "@/components/auth/auth-page"
+import { AuthPage } from "@/features/auth"
 
 export const Route = createFileRoute("/iniciar-sesion")({
   component: AuthPage,
