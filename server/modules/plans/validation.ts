@@ -12,6 +12,13 @@ export const createPlanSchema = z.object({
   name: z.string().trim().min(2).max(80),
   description: z.string().trim().max(400).default(""),
   maxSeats: z.number().int().min(1).max(100000).nullable(),
+  maxStorageBytes: z
+    .number()
+    .int()
+    .min(1024 * 1024)
+    .max(1024 * 1024 * 1024 * 1024)
+    .nullable()
+    .optional(),
   isDefault: z.boolean().default(false),
   isActive: z.boolean().default(true),
 })
@@ -21,6 +28,13 @@ export const updatePlanSchema = z
     name: z.string().trim().min(2).max(80).optional(),
     description: z.string().trim().max(400).optional(),
     maxSeats: z.number().int().min(1).max(100000).nullable().optional(),
+    maxStorageBytes: z
+      .number()
+      .int()
+      .min(1024 * 1024)
+      .max(1024 * 1024 * 1024 * 1024)
+      .nullable()
+      .optional(),
     isDefault: z.boolean().optional(),
     isActive: z.boolean().optional(),
   })
@@ -35,6 +49,13 @@ export const updatePlanSchema = z
 export const updateCondominiumPlanSchema = z.object({
   planId: z.uuid().nullable(),
   seatLimitOverride: z.number().int().min(1).max(100000).nullable(),
+  storageLimitOverrideBytes: z
+    .number()
+    .int()
+    .min(1024 * 1024)
+    .max(1024 * 1024 * 1024 * 1024)
+    .nullable()
+    .optional(),
 })
 
 export const updateUserPlatformAdminSchema = z.object({

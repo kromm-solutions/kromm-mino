@@ -1,6 +1,4 @@
-import { Megaphone } from "lucide-react"
-import { Frame, FramePanel } from "@/components/reui/frame"
-import { IconTile } from "@/components/reui/icon-tile"
+import { KpiStrip } from "@/components/app-shell/kpi-strip"
 import type { AnnouncementCounts } from "./comunicados-model"
 
 export function AnnouncementSummary({
@@ -9,29 +7,28 @@ export function AnnouncementSummary({
   counts: AnnouncementCounts
 }) {
   return (
-    <section
-      aria-label="Resumen de comunicados"
-      className="grid gap-3 sm:grid-cols-3"
-    >
-      <SummaryCard label="Publicados" value={counts.published} />
-      <SummaryCard label="Programados" value={counts.scheduled} />
-      <SummaryCard label="Borradores" value={counts.draft} />
-    </section>
-  )
-}
-
-function SummaryCard({ label, value }: { label: string; value: number }) {
-  return (
-    <Frame spacing="xs">
-      <FramePanel className="flex items-center gap-3">
-        <IconTile variant="soft">
-          <Megaphone aria-hidden="true" />
-        </IconTile>
-        <div className="grid gap-0.5">
-          <p className="text-xl font-semibold tabular-nums">{value}</p>
-          <p className="text-xs text-muted-foreground">{label}</p>
-        </div>
-      </FramePanel>
-    </Frame>
+    <KpiStrip
+      columns={3}
+      ariaLabel="Resumen de comunicados"
+      items={[
+        {
+          label: "Publicados",
+          value: counts.published,
+          detail: "Visibles actualmente",
+          tone: "success",
+        },
+        {
+          label: "Programados",
+          value: counts.scheduled,
+          detail: "Pendientes de publicación",
+          tone: counts.scheduled > 0 ? "info" : "default",
+        },
+        {
+          label: "Borradores",
+          value: counts.draft,
+          detail: `${counts.archived} archivados`,
+        },
+      ]}
+    />
   )
 }

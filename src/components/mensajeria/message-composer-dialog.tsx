@@ -104,15 +104,15 @@ export function MessageComposerDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex h-dvh max-h-dvh max-w-full flex-col gap-0 overflow-hidden rounded-none p-0 sm:h-auto sm:max-h-[min(90dvh,56rem)] sm:max-w-3xl sm:rounded-xl">
-        <DialogHeader className="shrink-0 border-b p-5 pr-12 sm:p-6 sm:pr-14">
+      <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-3xl">
+        <DialogHeader>
           <DialogTitle>Preparar campaña</DialogTitle>
           <DialogDescription>
             Elige una plantilla y una lista. Revisa el contenido y la cantidad
             de destinatarios antes de registrarla.
           </DialogDescription>
         </DialogHeader>
-        <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-5 sm:p-6">
+        <div className="grid gap-5">
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="grid gap-1.5 text-sm font-medium">
               Plantilla
@@ -124,7 +124,17 @@ export function MessageComposerDialog({
                 }}
               >
                 <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Selecciona una plantilla" />
+                  <SelectValue placeholder="Selecciona una plantilla">
+                    {(value: string | null) => {
+                      if (!value) return "Selecciona una plantilla"
+                      const template = activeTemplates.find(
+                        (entry) => entry.id === value
+                      )
+                      return template
+                        ? `${template.name} · v${template.version}`
+                        : value
+                    }}
+                  </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   {activeTemplates.map((template) => (
@@ -145,7 +155,15 @@ export function MessageComposerDialog({
                 }}
               >
                 <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Selecciona una lista" />
+                  <SelectValue placeholder="Selecciona una lista">
+                    {(value: string | null) => {
+                      if (!value) return "Selecciona una lista"
+                      const list = activeLists.find(
+                        (entry) => entry.id === value
+                      )
+                      return list ? `${list.name} · v${list.version}` : value
+                    }}
+                  </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   {activeLists.map((list) => (
@@ -246,12 +264,11 @@ export function MessageComposerDialog({
               {preview.canConfirm && (
                 <div className="rounded-lg border border-warning/30 bg-warning/5 p-3 text-xs text-muted-foreground">
                   <p className="font-medium text-foreground">
-                    Entrega deshabilitada por ahora
+                    El envío de correo aún no está configurado
                   </p>
                   <p className="mt-1">
-                    El adaptador del servidor está sin configurar. Registrar la
-                    campaña no enviará correos; permitirá conservar la vista
-                    previa y su estado para seguimiento.
+                    Registrar la campaña conservará la vista previa para
+                    seguimiento y no enviará correos todavía.
                   </p>
                 </div>
               )}
@@ -263,7 +280,7 @@ export function MessageComposerDialog({
             </p>
           )}
         </div>
-        <DialogFooter className="shrink-0">
+        <DialogFooter>
           <Button
             type="button"
             variant="outline"

@@ -81,103 +81,99 @@ export function CommitteeFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex h-dvh max-h-dvh max-w-full flex-col gap-0 overflow-hidden rounded-none p-0 sm:h-auto sm:max-h-[min(90dvh,52rem)] sm:max-w-2xl sm:rounded-xl">
-        <DialogHeader className="shrink-0 border-b p-5 pr-12 sm:p-6 sm:pr-14">
+      <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-2xl">
+        <DialogHeader>
           <DialogTitle>Crear comité</DialogTitle>
           <DialogDescription>
             Define qué informes podrá consultar y agrega al menos un propietario
             vigente.
           </DialogDescription>
         </DialogHeader>
-        <form className="flex min-h-0 flex-1 flex-col" onSubmit={submit}>
-          <div className="grid flex-1 content-start gap-5 overflow-y-auto p-5 sm:p-6">
-            <label className="grid gap-1.5 text-sm font-medium">
-              Nombre del comité
-              <Input
-                name="name"
-                required
-                minLength={2}
-                maxLength={120}
-                placeholder="Ej. Comité de finanzas"
+        <form className="grid gap-4" onSubmit={submit}>
+          <label className="grid gap-1.5 text-sm font-medium">
+            Nombre del comité
+            <Input
+              name="name"
+              required
+              minLength={2}
+              maxLength={120}
+              placeholder="Ej. Comité de finanzas"
+            />
+          </label>
+          <fieldset className="grid gap-3">
+            <legend className="text-sm font-medium">
+              Permisos de informes
+            </legend>
+            <label className="flex items-start gap-2 text-sm">
+              <input
+                name="administrativeReports"
+                type="checkbox"
+                className="mt-0.5 accent-primary"
               />
+              <span>
+                <span className="block font-medium">
+                  Informes administrativos
+                </span>
+                <span className="text-xs text-muted-foreground">
+                  Acceso a informes de administración.
+                </span>
+              </span>
             </label>
-            <fieldset className="grid gap-3">
-              <legend className="text-sm font-medium">
-                Permisos de informes
-              </legend>
-              <label className="flex items-start gap-2 text-sm">
-                <input
-                  name="administrativeReports"
-                  type="checkbox"
-                  className="mt-0.5 accent-primary"
-                />
-                <span>
-                  <span className="block font-medium">
-                    Informes administrativos
-                  </span>
-                  <span className="text-xs text-muted-foreground">
-                    Acceso a informes de administración.
-                  </span>
+            <label className="flex items-start gap-2 text-sm">
+              <input
+                name="financialReports"
+                type="checkbox"
+                className="mt-0.5 accent-primary"
+              />
+              <span>
+                <span className="block font-medium">Informes financieros</span>
+                <span className="text-xs text-muted-foreground">
+                  Acceso a informes de finanzas.
                 </span>
-              </label>
-              <label className="flex items-start gap-2 text-sm">
-                <input
-                  name="financialReports"
-                  type="checkbox"
-                  className="mt-0.5 accent-primary"
-                />
-                <span>
-                  <span className="block font-medium">
-                    Informes financieros
-                  </span>
-                  <span className="text-xs text-muted-foreground">
-                    Acceso a informes de finanzas.
-                  </span>
-                </span>
-              </label>
-            </fieldset>
-            <fieldset className="grid gap-2">
-              <legend className="text-sm font-medium">
-                Propietarios del comité
-              </legend>
-              {owners.length === 0 ? (
-                <p className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
-                  No hay propietarios con una asignación vigente a una unidad
-                  activa.
-                </p>
-              ) : (
-                <div className="max-h-64 divide-y overflow-y-auto rounded-lg border">
-                  {owners.map((owner) => (
-                    <label
-                      key={owner.id}
-                      className="flex cursor-pointer items-center gap-3 p-3 hover:bg-muted/40"
-                    >
-                      <input
-                        type="checkbox"
-                        checked={selectedOwners.includes(owner.id)}
-                        onChange={() => toggleOwner(owner.id)}
-                        className="accent-primary"
-                      />
-                      <span className="grid min-w-0 flex-1">
-                        <span className="truncate text-sm font-medium">
-                          {owner.name}
-                        </span>
-                        <span className="truncate text-xs text-muted-foreground">
-                          {owner.email} · {owner.building} · {owner.number}
-                        </span>
-                      </span>
-                    </label>
-                  ))}
-                </div>
-              )}
-            </fieldset>
-            {error && (
-              <p role="alert" className="text-sm text-destructive">
-                {error}
+              </span>
+            </label>
+          </fieldset>
+          <fieldset className="grid gap-2">
+            <legend className="text-sm font-medium">
+              Propietarios del comité
+            </legend>
+            {owners.length === 0 ? (
+              <p className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
+                No hay propietarios con una asignación vigente a una unidad
+                activa.
               </p>
+            ) : (
+              <div className="max-h-64 divide-y overflow-y-auto rounded-lg border">
+                {owners.map((owner) => (
+                  <label
+                    key={owner.id}
+                    className="flex cursor-pointer items-center gap-3 p-3 hover:bg-muted/40"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={selectedOwners.includes(owner.id)}
+                      onChange={() => toggleOwner(owner.id)}
+                      className="accent-primary"
+                    />
+                    <span className="grid min-w-0 flex-1">
+                      <span className="truncate text-sm font-medium">
+                        {owner.name}
+                      </span>
+                      <span className="truncate text-xs text-muted-foreground">
+                        {owner.email} · {owner.building} · {owner.number}
+                      </span>
+                    </span>
+                  </label>
+                ))}
+              </div>
             )}
-          </div>
-          <DialogFooter className="shrink-0">
+          </fieldset>
+          {error && (
+            <p role="alert" className="text-sm text-destructive">
+              {error}
+            </p>
+          )}
+          <DialogFooter>
             <Button
               type="button"
               variant="outline"

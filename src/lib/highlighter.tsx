@@ -61,7 +61,7 @@ function getLanguage(language: string): keyof typeof languages | "ansi" | null {
     return name as keyof typeof languages
   }
 
-  return aliases[name] ?? null
+  return Object.hasOwn(aliases, name) ? aliases[name] : null
 }
 
 // Loads a language and returns a highlighter for it, or null for a language
@@ -118,7 +118,7 @@ export async function loadHighlighter(language: string) {
 
 // Returns one React node per line, or null for a language that is not listed.
 export async function highlightCode(code: string, language: string) {
-  const highlighter = await loadHighlighter(language)
+  const loadedHighlighter = await loadHighlighter(language)
 
-  return highlighter ? highlighter.highlight(code).lines : null
+  return loadedHighlighter ? loadedHighlighter.highlight(code).lines : null
 }

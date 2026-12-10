@@ -1,25 +1,27 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import {
-  Building2,
-  CarFront,
-  CircleAlert,
-  LoaderCircle,
-  Plus,
-  ShieldCheck,
-  Users,
-} from "lucide-react"
+import { Building2, Plus, ShieldCheck } from "lucide-react"
 import { useCondominium } from "@/components/app-shell/condominium-context"
+import { KpiStrip } from "@/components/app-shell/kpi-strip"
+import { PageEmpty } from "@/components/app-shell/page-empty"
 import {
-  Frame,
-  FrameDescription,
-  FramePanel,
-  FrameTitle,
-} from "@/components/reui/frame"
+  PageHeader,
+  PageHeaderActions,
+  PageHeaderContent,
+  PageHeaderDescription,
+  PageHeaderTitle,
+} from "@/components/app-shell/page-header"
+import { PageLayout } from "@/components/app-shell/page-layout"
+import { PageLoading } from "@/components/app-shell/page-loading"
+import { PageNotice } from "@/components/app-shell/page-notice"
 import { IconTile } from "@/components/reui/icon-tile"
 import { Button } from "@/components/ui/button"
+import {
+  EmptyDescription,
+  EmptyHeader,
+  EmptyTitle,
+} from "@/components/ui/empty"
 import { ParkingAssignmentDialog } from "./parking-assignment-dialog"
 import { ParkingDirectory } from "./parking-directory"
-import { ParkingSummaryCard } from "./parking-summary-card"
 import {
   listParkingBuildings,
   listParkingDirectory,
@@ -140,98 +142,94 @@ export function EstacionamientosPage() {
 
   if (condominiumsLoading) {
     return (
-      <div className="mx-auto flex min-h-48 w-full max-w-6xl items-center justify-center p-6 text-sm text-muted-foreground">
-        <LoaderCircle aria-hidden="true" className="mr-2 size-4 animate-spin" />
-        Cargando el espacio de trabajo…
-      </div>
+      <PageLayout>
+        <PageLoading>Cargando tu espacio…</PageLoading>
+      </PageLayout>
     )
   }
 
   if (!activeCondominiumId || !activeCondominium) {
     return (
-      <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 lg:p-8">
-        <Frame spacing="sm">
-          <FramePanel className="grid justify-items-center gap-3 py-10 text-center">
-            <IconTile>
-              <Building2 aria-hidden="true" />
+      <PageLayout>
+        <PageEmpty>
+          <EmptyHeader className="items-start">
+            <IconTile variant="frame" size="lg" aria-hidden="true">
+              <Building2 />
             </IconTile>
-            <FrameTitle>Selecciona un condominio</FrameTitle>
-            <FrameDescription>
+            <EmptyTitle>Selecciona un condominio</EmptyTitle>
+            <EmptyDescription>
               Elige un condominio para consultar sus estacionamientos.
-            </FrameDescription>
-          </FramePanel>
-        </Frame>
-      </div>
+            </EmptyDescription>
+          </EmptyHeader>
+        </PageEmpty>
+      </PageLayout>
     )
   }
 
   if (!canViewDirectory) {
     return (
-      <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 lg:p-8">
-        <Frame spacing="sm">
-          <FramePanel className="grid justify-items-center gap-3 py-10 text-center">
-            <IconTile>
-              <ShieldCheck aria-hidden="true" />
+      <PageLayout>
+        <PageEmpty>
+          <EmptyHeader className="items-start">
+            <IconTile variant="frame" size="lg" aria-hidden="true">
+              <ShieldCheck />
             </IconTile>
-            <FrameTitle>Acceso no disponible</FrameTitle>
-            <FrameDescription>
+            <EmptyTitle>Acceso no disponible</EmptyTitle>
+            <EmptyDescription>
               Tu perfil no tiene acceso al directorio de estacionamientos.
-            </FrameDescription>
-          </FramePanel>
-        </Frame>
-      </div>
+            </EmptyDescription>
+          </EmptyHeader>
+        </PageEmpty>
+      </PageLayout>
     )
   }
 
+  const buildingCountLabel = buildings.length === 1 ? "edificio" : "edificios"
+
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 sm:p-6 lg:p-8">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div className="grid gap-1">
-          <h1 className="text-2xl font-semibold tracking-tight">
-            Estacionamientos
-          </h1>
-          <p className="text-sm text-muted-foreground">
+    <PageLayout>
+      <PageHeader>
+        <PageHeaderContent>
+          <PageHeaderTitle>Estacionamientos</PageHeaderTitle>
+          <PageHeaderDescription>
             Espacios y asignaciones de {activeCondominium.name}.
-          </p>
-        </div>
+          </PageHeaderDescription>
+        </PageHeaderContent>
         {canManage && (
-          <Button onClick={startCreateBuilding}>
-            <Plus aria-hidden="true" />
-            Agregar edificio
-          </Button>
+          <PageHeaderActions>
+            <Button onClick={startCreateBuilding}>
+              <Plus aria-hidden="true" />
+              Agregar edificio
+            </Button>
+          </PageHeaderActions>
         )}
-      </header>
+      </PageHeader>
 
-      {error && (
-        <div
-          className="flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive"
-          role="alert"
-        >
-          <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-          <span>{error}</span>
-        </div>
-      )}
+      {error && <PageNotice role="alert">{error}</PageNotice>}
 
-      <section
-        aria-label="Resumen de estacionamientos"
-        className="grid gap-3 sm:grid-cols-3"
-      >
-        <ParkingSummaryCard
-          label="Espacios registrados"
-          value={counts.total}
-          icon={<CarFront aria-hidden="true" />}
-        />
-        <ParkingSummaryCard
-          label="Asignados"
-          value={counts.assigned}
-          icon={<Users aria-hidden="true" />}
-        />
-        <ParkingSummaryCard
-          label="Disponibles"
-          value={counts.available}
-          icon={<ShieldCheck aria-hidden="true" />}
-        />
-      </section>
+      <KpiStrip
+        columns={3}
+        ariaLabel="Resumen de estacionamientos"
+        items={[
+          {
+            label: "Espacios registrados",
+            value: counts.total,
+            detail: `${buildings.length} ${buildingCountLabel}`,
+          },
+          {
+            label: "Asignados",
+            value: counts.assigned,
+            detail: "Con filial vinculada",
+            tone: "info",
+          },
+          {
+            label: "Disponibles",
+            value: counts.available,
+            detail: "Operativos sin asignar",
+            tone: "success",
+          },
+        ]}
+      />
 
       <ParkingDirectory
         buildings={buildings}
@@ -269,6 +267,6 @@ export function EstacionamientosPage() {
           )}
         </>
       )}
-    </div>
+    </PageLayout>
   )
 }

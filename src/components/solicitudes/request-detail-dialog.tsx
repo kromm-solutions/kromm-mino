@@ -3,19 +3,20 @@ import { CircleAlert, LoaderCircle, MessageSquare, Send } from "lucide-react"
 import { Badge } from "@/components/reui/badge"
 import { Button } from "@/components/ui/button"
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog"
-import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet"
 import { Textarea } from "@/components/ui/textarea"
 import type { CondominiumMember } from "@/components/miembros/miembros-api"
 import { RequestActivitySection } from "./request-activity-section"
@@ -174,26 +175,29 @@ export function RequestDetailDialog({
   }
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex h-dvh max-h-dvh max-w-full flex-col gap-0 overflow-hidden rounded-none p-0 sm:h-auto sm:max-h-[min(90dvh,54rem)] sm:max-w-3xl sm:rounded-xl">
-        <DialogHeader className="shrink-0 border-b p-5 pr-12 sm:p-6 sm:pr-14">
+    <Sheet open={open} onOpenChange={onOpenChange}>
+      <SheetContent
+        side="right"
+        className="w-full overflow-y-auto p-6 sm:max-w-xl"
+      >
+        <SheetHeader className="p-0 pr-8">
           <div className="flex flex-wrap items-center gap-2">
-            <DialogTitle className="mr-1">
+            <SheetTitle className="mr-1">
               {request?.title ?? "Solicitud"}
-            </DialogTitle>
+            </SheetTitle>
             {request && (
               <Badge variant={statusVariants[request.status]} radius="full">
                 {statusLabels[request.status]}
               </Badge>
             )}
           </div>
-          <DialogDescription>
+          <SheetDescription>
             {category?.name ?? "Solicitud"}
             {unitLabel ? ` · ${unitLabel}` : ""}
             {request ? ` · Creada ${formatRequestDate(request.createdAt)}` : ""}
-          </DialogDescription>
-        </DialogHeader>
-        <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-5 sm:p-6">
+          </SheetDescription>
+        </SheetHeader>
+        <div className="grid gap-5">
           <section className="grid gap-2">
             <h3 className="text-sm font-semibold">Descripción</h3>
             <p className="text-sm leading-6 whitespace-pre-wrap text-muted-foreground">
@@ -231,7 +235,13 @@ export function RequestDetailDialog({
                       <SelectTrigger className="w-full">
                         <SelectValue
                           placeholder={`Sin cambio · ${statusLabels[request.status]}`}
-                        />
+                        >
+                          {(value: string | null) =>
+                            value
+                              ? statusLabels[value as RequestStatus]
+                              : `Sin cambio · ${statusLabels[request.status]}`
+                          }
+                        </SelectValue>
                       </SelectTrigger>
                       <SelectContent>
                         {transitions[request.status].map((status) => (
@@ -252,7 +262,17 @@ export function RequestDetailDialog({
                         }
                       >
                         <SelectTrigger className="w-full">
-                          <SelectValue placeholder="Sin asignar" />
+                          <SelectValue placeholder="Sin asignar">
+                            {(value: string | null) => {
+                              if (!value) return "Sin asignar"
+                              const member = eligibleMembers.find(
+                                (entry) => entry.id === value
+                              )
+                              return member
+                                ? `${member.name} · ${member.email}`
+                                : value
+                            }}
+                          </SelectValue>
                         </SelectTrigger>
                         <SelectContent>
                           {eligibleMembers.map((member) => (
@@ -280,7 +300,15 @@ export function RequestDetailDialog({
                   }
                 />
               </label>
-              <div className="flex justify-end">
+              <SheetFooter className="mt-2 flex-row justify-end gap-2 p-0">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => onOpenChange(false)}
+                  disabled={saving}
+                >
+                  Cerrar
+                </Button>
                 <Button type="submit" disabled={saving}>
                   {saving ? (
                     <LoaderCircle aria-hidden="true" className="animate-spin" />
@@ -291,11 +319,11 @@ export function RequestDetailDialog({
                   )}
                   {resident ? "Enviar comentario" : "Guardar cambios"}
                 </Button>
-              </div>
+              </SheetFooter>
             </form>
           )}
         </div>
-      </DialogContent>
-    </Dialog>
+      </SheetContent>
+    </Sheet>
   )
 }

@@ -18,7 +18,7 @@ export function ReservableSpacesSection({
   onCreate: () => void
 }) {
   return (
-    <div className="grid gap-3">
+    <div className="grid min-w-0 gap-3">
       {spaces.length === 0 ? (
         <div className="flex flex-col items-center gap-2 py-8 text-center">
           <IconTile
@@ -37,13 +37,13 @@ export function ReservableSpacesSection({
           </p>
         </div>
       ) : (
-        <div className="divide-y rounded-lg border">
+        <div className="min-w-0 divide-y overflow-hidden rounded-lg border">
           {spaces.map((space) => (
             <div
               key={space.id}
-              className="flex items-center justify-between gap-3 px-3 py-3"
+              className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 px-3 py-3 transition-colors hover:bg-muted/30"
             >
-              <div className="flex min-w-0 items-center gap-3">
+              <div className="flex min-w-0 flex-1 basis-56 items-center gap-3">
                 <IconTile aria-hidden="true" size="sm" variant="outline">
                   <Building2 />
                 </IconTile>
@@ -54,6 +54,7 @@ export function ReservableSpacesSection({
                   </p>
                 </div>
                 <Badge
+                  className="shrink-0"
                   radius="full"
                   size="sm"
                   variant={space.isActive ? "success-light" : "outline"}
@@ -66,6 +67,7 @@ export function ReservableSpacesSection({
                 disabled={togglingSpaceId !== null}
                 onClick={() => onToggle(space)}
                 size="sm"
+                className="shrink-0"
                 variant="outline"
               >
                 {togglingSpaceId === space.id ? (

@@ -1,0 +1,39 @@
+name: Reporte de error (Bug)
+description: Reporta un comportamiento inesperado o regresión reproducible en Krommino.
+title: "[Bug] "
+labels: [bug, needs-triage]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Descripción del error
+      description: Qué ocurrió y qué esperabas que ocurriera.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Pasos para reproducir
+      placeholder: |
+        1. Ir a '...'
+        2. Hacer clic en '...'
+        3. Observar el error
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área afectada
+      options:
+        - Interfaz / UX
+        - Backend / API
+        - Base de datos / Migraciones
+        - Workers / Mensajería
+        - CI / Build
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Entorno y evidencias
+      description: Navegador, resolución (desktop/móvil) o salida de consola sin incluir secretos ni datos personales.

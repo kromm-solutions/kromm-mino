@@ -1,6 +1,4 @@
-import { Clock3, Send, Users } from "lucide-react"
-import { Frame, FramePanel } from "@/components/reui/frame"
-import { IconTile } from "@/components/reui/icon-tile"
+import { KpiStrip } from "@/components/app-shell/kpi-strip"
 
 export function MensajeriaSummary({
   campaignCount,
@@ -12,44 +10,31 @@ export function MensajeriaSummary({
   residentCount: number
 }) {
   return (
-    <Frame className="grid grid-cols-1 gap-2 sm:grid-cols-3" spacing="sm">
-      <FramePanel className="flex items-center gap-3">
-        <IconTile variant="soft" size="sm" aria-hidden="true">
-          <Send />
-        </IconTile>
-        <div className="grid gap-0.5">
-          <span className="text-xs text-muted-foreground">Campañas</span>
-          <span className="text-lg font-semibold tabular-nums">
-            {campaignCount}
-          </span>
-        </div>
-      </FramePanel>
-      <FramePanel className="flex items-center gap-3">
-        <IconTile variant="soft" size="sm" aria-hidden="true">
-          <Clock3 />
-        </IconTile>
-        <div className="grid gap-0.5">
-          <span className="text-xs text-muted-foreground">
-            Pendientes de entrega
-          </span>
-          <span className="text-lg font-semibold tabular-nums">
-            {activeCampaignCount}
-          </span>
-        </div>
-      </FramePanel>
-      <FramePanel className="flex items-center gap-3">
-        <IconTile variant="soft" size="sm" aria-hidden="true">
-          <Users />
-        </IconTile>
-        <div className="grid gap-0.5">
-          <span className="text-xs text-muted-foreground">
-            Residentes disponibles
-          </span>
-          <span className="text-lg font-semibold tabular-nums">
-            {residentCount}
-          </span>
-        </div>
-      </FramePanel>
-    </Frame>
+    <KpiStrip
+      columns={3}
+      ariaLabel="Resumen de mensajería"
+      items={[
+        {
+          label: "Campañas",
+          value: campaignCount,
+          detail: "Historial de envíos",
+        },
+        {
+          label: "Pendientes de entrega",
+          value: activeCampaignCount,
+          detail:
+            activeCampaignCount > 0
+              ? "En cola activa"
+              : "Sin envíos pendientes",
+          tone: activeCampaignCount > 0 ? "warning" : "default",
+        },
+        {
+          label: "Residentes disponibles",
+          value: residentCount,
+          detail: "Elegibles en listas",
+          tone: "info",
+        },
+      ]}
+    />
   )
 }

@@ -128,7 +128,15 @@ export function ParkingAssignmentDialog({
               value={filialId || null}
             >
               <SelectTrigger className="w-full" size="sm">
-                <SelectValue placeholder="Selecciona una filial" />
+                <SelectValue placeholder="Selecciona una filial">
+                  {(value: string | null) => {
+                    if (!value) return "Selecciona una filial"
+                    const unit = units.find((entry) => entry.id === value)
+                    return unit
+                      ? `${unit.building} · ${unit.number} (${unit.code})`
+                      : value
+                  }}
+                </SelectValue>
               </SelectTrigger>
               <SelectContent>
                 {units.map((unit) => (

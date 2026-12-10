@@ -116,11 +116,16 @@ function MemberRoleSelect({
     <Select
       name={name}
       value={value}
-      onValueChange={(value) => onValueChange(value as MemberRole)}
+      onValueChange={(nextValue) => onValueChange(nextValue as MemberRole)}
       disabled={disabled}
     >
       <SelectTrigger aria-label="Rol del miembro">
-        <SelectValue placeholder="Seleccionar rol" />
+        <SelectValue>
+          {() =>
+            options.find((role) => role.value === value)?.label ??
+            "Seleccionar rol"
+          }
+        </SelectValue>
       </SelectTrigger>
 
       <SelectContent>
