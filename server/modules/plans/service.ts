@@ -27,6 +27,7 @@ import type {
 type QueryExecutor = Pick<Database, "select" | "update" | "insert">
 
 export const DEFAULT_FALLBACK_SEATS = 5
+export const DEFAULT_FALLBACK_STORAGE_BYTES = 1_073_741_824 // 1 GB
 
 const ACTIVE_INVITATION_STATUSES = [
   "pending",
@@ -56,6 +57,35 @@ export async function isPlatformAdmin(userId: string) {
     .limit(1)
     .then((rows) => rows.at(0))
   return row?.isPlatformAdmin ?? false
+}
+
+export function resolveSeatLimit(input: {
+  seatLimitOverride: number | null
+  planMaxSeats: number | null
+  hasAssignedPlan: boolean
+  fallbackMaxSeats: number | null
+  hasFallbackPlan: boolean
+}): number | null {
+  if (input.seatLimitOverride !== null) return input.seatLimitOverride
+  if (input.hasAssignedPlan) return input.planMaxSeats
+  if (input.hasFallbackPlan) return input.fallbackMaxSeats
+  return DEFAULT_FALLBACK_SEATS
+}
+
+export function computeSeatMetrics(input: {
+  seatLimit: number | null
+  activeMembers: number
+  activeInvitations: number
+}) {
+  const usedSeats = input.activeMembers + input.activeInvitations
+  const availableSeats =
+    input.seatLimit === null ? null : Math.max(0, input.seatLimit - usedSeats)
+
+  return {
+    usedSeats,
+    availableSeats,
+    isAtLimit: input.seatLimit !== null && usedSeats >= input.seatLimit,
+  }
 }
 
 export async function getDefaultPlan(executor: QueryExecutor) {
@@ -102,14 +132,13 @@ export async function getCondominiumSeatSummary(
   const planId = condo.resolvedPlanId ?? fallbackPlan?.id ?? null
   const planCode = condo.planCode ?? fallbackPlan?.code ?? null
   const planName = condo.planName ?? fallbackPlan?.name ?? "Sin plan"
-  const seatLimit =
-    condo.seatLimitOverride !== null
-      ? condo.seatLimitOverride
-      : condo.resolvedPlanId
-        ? condo.planMaxSeats
-        : fallbackPlan
-          ? fallbackPlan.maxSeats
-          : DEFAULT_FALLBACK_SEATS
+  const seatLimit = resolveSeatLimit({
+    seatLimitOverride: condo.seatLimitOverride,
+    planMaxSeats: condo.planMaxSeats,
+    hasAssignedPlan: Boolean(condo.resolvedPlanId),
+    fallbackMaxSeats: fallbackPlan?.maxSeats ?? null,
+    hasFallbackPlan: Boolean(fallbackPlan),
+  })
 
   const [memberRow] = await executor
     .select({ count: count() })
@@ -134,9 +163,11 @@ export async function getCondominiumSeatSummary(
 
   const activeMembers = Number(memberRow.count)
   const activeInvitations = Number(invitationRow.count)
-  const usedSeats = activeMembers + activeInvitations
-  const availableSeats =
-    seatLimit === null ? null : Math.max(0, seatLimit - usedSeats)
+  const metrics = computeSeatMetrics({
+    seatLimit,
+    activeMembers,
+    activeInvitations,
+  })
 
   return {
     planId,
@@ -146,9 +177,7 @@ export async function getCondominiumSeatSummary(
     seatLimit,
     activeMembers,
     activeInvitations,
-    usedSeats,
-    availableSeats,
-    isAtLimit: seatLimit !== null && usedSeats >= seatLimit,
+    ...metrics,
   }
 }
 
@@ -325,6 +354,10 @@ export async function createPlan(input: CreatePlanInput) {
         name: input.name,
         description: input.description,
         maxSeats: input.maxSeats,
+        maxStorageBytes:
+          input.maxStorageBytes !== undefined
+            ? input.maxStorageBytes
+            : DEFAULT_FALLBACK_STORAGE_BYTES,
         isDefault: input.isDefault,
         isActive: input.isActive,
       })
@@ -358,6 +391,10 @@ export async function updatePlan(planId: string, input: UpdatePlanInput) {
         description: input.description ?? existing.description,
         maxSeats:
           input.maxSeats !== undefined ? input.maxSeats : existing.maxSeats,
+        maxStorageBytes:
+          input.maxStorageBytes !== undefined
+            ? input.maxStorageBytes
+            : existing.maxStorageBytes,
         isDefault: input.isDefault ?? existing.isDefault,
         isActive: input.isActive ?? existing.isActive,
         updatedAt: new Date(),
@@ -389,6 +426,9 @@ export async function updateCondominiumPlan(
     .set({
       planId: input.planId,
       seatLimitOverride: input.seatLimitOverride,
+      ...(input.storageLimitOverrideBytes !== undefined
+        ? { storageLimitOverrideBytes: input.storageLimitOverrideBytes }
+        : {}),
       updatedAt: new Date(),
     })
     .where(eq(condominiums.id, condominiumId))

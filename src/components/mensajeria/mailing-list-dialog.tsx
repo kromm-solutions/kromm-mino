@@ -81,88 +81,86 @@ export function MailingListDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex h-dvh max-h-dvh max-w-full flex-col gap-0 overflow-hidden rounded-none p-0 sm:h-auto sm:max-h-[min(90dvh,54rem)] sm:max-w-2xl sm:rounded-xl">
-        <DialogHeader className="shrink-0 border-b p-5 pr-12 sm:p-6 sm:pr-14">
+      <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-2xl">
+        <DialogHeader>
           <DialogTitle>Nueva lista de correo</DialogTitle>
           <DialogDescription>
             Selecciona residentes activos. Se guardará una versión de la lista.
           </DialogDescription>
         </DialogHeader>
-        <form className="flex min-h-0 flex-1 flex-col" onSubmit={submit}>
-          <div className="grid min-h-0 flex-1 content-start gap-4 overflow-y-auto p-5 sm:p-6">
-            <label className="grid gap-1.5 text-sm font-medium">
-              Nombre de la lista
-              <Input
-                name="name"
-                required
-                minLength={1}
-                maxLength={120}
-                placeholder="Ej. Residentes de Mirador"
-              />
-            </label>
-            <label className="grid gap-1.5 text-sm font-medium">
-              Buscar residentes
-              <Input
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Nombre o correo"
-              />
-            </label>
-            <div className="flex items-center justify-between text-xs text-muted-foreground">
-              <span>{selected.length} seleccionados</span>
-              <Button
-                type="button"
-                size="sm"
-                variant="ghost"
-                onClick={() =>
-                  setSelected(
-                    selected.length === residents.length
-                      ? []
-                      : residents.map((resident) => resident.id)
-                  )
-                }
-              >
-                {selected.length === residents.length
-                  ? "Quitar selección"
-                  : "Seleccionar todos"}
-              </Button>
-            </div>
-            {residents.length === 0 ? (
-              <p className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
-                No hay residentes activos disponibles.
-              </p>
-            ) : (
-              <div className="max-h-72 divide-y overflow-y-auto rounded-lg border">
-                {visibleResidents.map((resident) => (
-                  <label
-                    key={resident.id}
-                    className="flex cursor-pointer items-center gap-3 p-3 hover:bg-muted/40"
-                  >
-                    <input
-                      type="checkbox"
-                      checked={selected.includes(resident.id)}
-                      onChange={() => toggle(resident.id)}
-                      className="accent-primary"
-                    />
-                    <span className="grid min-w-0 flex-1">
-                      <span className="truncate text-sm font-medium">
-                        {resident.name}
-                      </span>
-                      <span className="truncate text-xs text-muted-foreground">
-                        {resident.email}
-                      </span>
-                    </span>
-                  </label>
-                ))}
-              </div>
-            )}
-            {error && (
-              <p role="alert" className="text-sm text-destructive">
-                {error}
-              </p>
-            )}
+        <form className="grid gap-4" onSubmit={submit}>
+          <label className="grid gap-1.5 text-sm font-medium">
+            Nombre de la lista
+            <Input
+              name="name"
+              required
+              minLength={1}
+              maxLength={120}
+              placeholder="Ej. Residentes de Mirador"
+            />
+          </label>
+          <label className="grid gap-1.5 text-sm font-medium">
+            Buscar residentes
+            <Input
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Nombre o correo"
+            />
+          </label>
+          <div className="flex items-center justify-between text-xs text-muted-foreground">
+            <span>{selected.length} seleccionados</span>
+            <Button
+              type="button"
+              size="sm"
+              variant="ghost"
+              onClick={() =>
+                setSelected(
+                  selected.length === residents.length
+                    ? []
+                    : residents.map((resident) => resident.id)
+                )
+              }
+            >
+              {selected.length === residents.length
+                ? "Quitar selección"
+                : "Seleccionar todos"}
+            </Button>
           </div>
-          <DialogFooter className="shrink-0">
+          {residents.length === 0 ? (
+            <p className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
+              No hay residentes activos disponibles.
+            </p>
+          ) : (
+            <div className="max-h-72 divide-y overflow-y-auto rounded-lg border">
+              {visibleResidents.map((resident) => (
+                <label
+                  key={resident.id}
+                  className="flex cursor-pointer items-center gap-3 p-3 hover:bg-muted/40"
+                >
+                  <input
+                    type="checkbox"
+                    checked={selected.includes(resident.id)}
+                    onChange={() => toggle(resident.id)}
+                    className="accent-primary"
+                  />
+                  <span className="grid min-w-0 flex-1">
+                    <span className="truncate text-sm font-medium">
+                      {resident.name}
+                    </span>
+                    <span className="truncate text-xs text-muted-foreground">
+                      {resident.email}
+                    </span>
+                  </span>
+                </label>
+              ))}
+            </div>
+          )}
+          {error && (
+            <p role="alert" className="text-sm text-destructive">
+              {error}
+            </p>
+          )}
+          <DialogFooter>
             <Button
               type="button"
               variant="outline"

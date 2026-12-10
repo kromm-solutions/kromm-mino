@@ -6,7 +6,6 @@ import {
   type AnnouncementCounts,
   type AnnouncementFilter,
 } from "./comunicados-model"
-import { Badge } from "@/components/reui/badge"
 import {
   Frame,
   FrameDescription,
@@ -42,17 +41,23 @@ export function AnnouncementListSection({
   onEdit: (announcement: Announcement) => void
   onPublish: (announcement: Announcement) => void
 }) {
+  const recordLabel = counts.all === 1 ? "registro" : "registros"
+  const expiredLabel = counts.expired === 1 ? "vencido" : "vencidos"
+  const archivedLabel = counts.archived === 1 ? "archivado" : "archivados"
+  const availableLabel =
+    counts.all === 1 ? "comunicado disponible" : "comunicados disponibles"
+
   return (
     <Frame spacing="sm" stacked>
       <FrameHeader className="flex flex-col gap-1">
         <FrameTitle>Comunicados del condominio</FrameTitle>
         <FrameDescription>
           {canManage
-            ? `${counts.all} registros · ${counts.expired} vencidos · ${counts.archived} archivados`
-            : `${counts.all} comunicados disponibles para la comunidad`}
+            ? `${counts.all} ${recordLabel} · ${counts.expired} ${expiredLabel} · ${counts.archived} ${archivedLabel}`
+            : `${counts.all} ${availableLabel} para la comunidad`}
         </FrameDescription>
       </FrameHeader>
-      <FramePanel className="flex flex-wrap gap-2">
+      <FramePanel className="flex flex-wrap items-center gap-1">
         {(Object.keys(announcementFilterLabels) as AnnouncementFilter[])
           .filter((key) => canManage || (key !== "draft" && key !== "archived"))
           .map((key) => (
@@ -61,12 +66,12 @@ export function AnnouncementListSection({
               key={key}
               onClick={() => onFilterChange(key)}
               size="sm"
-              variant={filter === key ? "secondary" : "outline"}
+              variant={filter === key ? "secondary" : "ghost"}
             >
               {announcementFilterLabels[key]}
-              <Badge className="ml-1" radius="full" variant="outline">
+              <span className="ml-1 text-xs text-muted-foreground tabular-nums">
                 {counts[key]}
-              </Badge>
+              </span>
             </Button>
           ))}
       </FramePanel>
@@ -103,17 +108,25 @@ export function AnnouncementListSection({
           )}
         </FramePanel>
       ) : (
-        announcements.map((announcement) => (
-          <AnnouncementCard
-            announcement={announcement}
-            canManage={canManage}
-            key={announcement.id}
-            onArchive={() => onArchive(announcement)}
-            onEdit={() => onEdit(announcement)}
-            onPublish={() => onPublish(announcement)}
-            pending={pendingId === announcement.id}
-          />
-        ))
+        <FramePanel
+          className={
+            announcements.length === 1
+              ? "grid grid-cols-1 gap-4"
+              : "grid gap-4 md:grid-cols-2"
+          }
+        >
+          {announcements.map((announcement) => (
+            <AnnouncementCard
+              announcement={announcement}
+              canManage={canManage}
+              key={announcement.id}
+              onArchive={() => onArchive(announcement)}
+              onEdit={() => onEdit(announcement)}
+              onPublish={() => onPublish(announcement)}
+              pending={pendingId === announcement.id}
+            />
+          ))}
+        </FramePanel>
       )}
     </Frame>
   )

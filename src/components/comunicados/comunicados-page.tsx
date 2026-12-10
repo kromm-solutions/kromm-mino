@@ -1,6 +1,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { LoaderCircle, Megaphone, Plus, RefreshCw } from "lucide-react"
+import { Megaphone, Plus } from "lucide-react"
 import { useCondominium } from "@/components/app-shell/condominium-context"
+import { PageEmpty } from "@/components/app-shell/page-empty"
+import {
+  PageHeader,
+  PageHeaderActions,
+  PageHeaderContent,
+  PageHeaderDescription,
+  PageHeaderTitle,
+} from "@/components/app-shell/page-header"
+import { PageLayout } from "@/components/app-shell/page-layout"
+import { PageLoading } from "@/components/app-shell/page-loading"
+import { PageNotice } from "@/components/app-shell/page-notice"
 import { getAnnouncementViewStatus } from "./announcement-card"
 import { AnnouncementArchiveDialog } from "./announcement-archive-dialog"
 import { AnnouncementFormDialog } from "./announcement-form-dialog"
@@ -15,14 +26,13 @@ import {
   type AnnouncementCounts,
   type AnnouncementFilter,
 } from "./comunicados-model"
-import {
-  Frame,
-  FrameDescription,
-  FramePanel,
-  FrameTitle,
-} from "@/components/reui/frame"
 import { IconTile } from "@/components/reui/icon-tile"
 import { Button } from "@/components/ui/button"
+import {
+  EmptyDescription,
+  EmptyHeader,
+  EmptyTitle,
+} from "@/components/ui/empty"
 
 export function ComunicadosPage() {
   const {
@@ -162,71 +172,50 @@ export function ComunicadosPage() {
 
   if (condominiumsLoading) {
     return (
-      <div className="mx-auto flex min-h-48 w-full max-w-6xl items-center justify-center p-6 text-sm text-muted-foreground">
-        <LoaderCircle aria-hidden="true" className="mr-2 size-4 animate-spin" />
-        Cargando el espacio de trabajo…
-      </div>
+      <PageLayout>
+        <PageLoading>Cargando tu espacio…</PageLoading>
+      </PageLayout>
     )
   }
 
   if (!activeCondominiumId || !activeCondominium) {
     return (
-      <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 lg:p-8">
-        <Frame spacing="sm">
-          <FramePanel className="grid justify-items-center gap-3 py-10 text-center">
-            <IconTile>
-              <Megaphone aria-hidden="true" />
+      <PageLayout>
+        <PageEmpty>
+          <EmptyHeader className="items-start">
+            <IconTile variant="frame" size="lg" aria-hidden="true">
+              <Megaphone />
             </IconTile>
-            <FrameTitle>Selecciona un condominio</FrameTitle>
-            <FrameDescription>
+            <EmptyTitle>Selecciona un condominio</EmptyTitle>
+            <EmptyDescription>
               Elige un condominio para consultar sus comunicados.
-            </FrameDescription>
-          </FramePanel>
-        </Frame>
-      </div>
+            </EmptyDescription>
+          </EmptyHeader>
+        </PageEmpty>
+      </PageLayout>
     )
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 sm:p-6 lg:p-8">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div className="grid gap-1">
-          <h1 className="text-2xl font-semibold tracking-tight">Comunicados</h1>
-          <p className="text-sm text-muted-foreground">
+    <PageLayout>
+      <PageHeader>
+        <PageHeaderContent>
+          <PageHeaderTitle>Comunicados</PageHeaderTitle>
+          <PageHeaderDescription>
             Avisos para las personas de {activeCondominium.name}.
-          </p>
-        </div>
-        <div className="flex gap-2">
-          <Button
-            disabled={loading}
-            onClick={() => void refresh()}
-            size="sm"
-            variant="outline"
-          >
-            {loading ? (
-              <LoaderCircle aria-hidden="true" className="animate-spin" />
-            ) : (
-              <RefreshCw aria-hidden="true" />
-            )}
-            <span className="sr-only sm:not-sr-only">Actualizar</span>
-          </Button>
-          {canManage && (
+          </PageHeaderDescription>
+        </PageHeaderContent>
+        {canManage && (
+          <PageHeaderActions>
             <Button onClick={startCreate}>
               <Plus aria-hidden="true" />
               Nuevo comunicado
             </Button>
-          )}
-        </div>
-      </header>
+          </PageHeaderActions>
+        )}
+      </PageHeader>
 
-      {error && (
-        <p
-          className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive"
-          role="alert"
-        >
-          {error}
-        </p>
-      )}
+      {error && <PageNotice role="alert">{error}</PageNotice>}
 
       <AnnouncementSummary counts={counts} />
 
@@ -266,6 +255,6 @@ export function ComunicadosPage() {
           />
         </>
       )}
-    </div>
+    </PageLayout>
   )
 }

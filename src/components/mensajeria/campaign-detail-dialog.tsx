@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react"
-import { CircleAlert, LoaderCircle, Mail, RefreshCw } from "lucide-react"
+import { CircleAlert, LoaderCircle, Mail } from "lucide-react"
 import { Badge } from "@/components/reui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -116,8 +116,8 @@ export function CampaignDetailDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex h-dvh max-h-dvh max-w-full flex-col gap-0 overflow-hidden rounded-none p-0 sm:h-auto sm:max-h-[min(90dvh,54rem)] sm:max-w-3xl sm:rounded-xl">
-        <DialogHeader className="shrink-0 border-b p-5 pr-12 sm:p-6 sm:pr-14">
+      <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-3xl">
+        <DialogHeader>
           <div className="flex flex-wrap items-center gap-2">
             <DialogTitle>Campaña de correo</DialogTitle>
             {campaign && (
@@ -147,7 +147,7 @@ export function CampaignDetailDialog({
               : "Detalle de la campaña"}
           </DialogDescription>
         </DialogHeader>
-        <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-5 sm:p-6">
+        <div className="grid gap-4">
           {campaign?.status === "provider_unconfigured" && (
             <div className="flex items-start gap-2 rounded-lg border border-warning/30 bg-warning/5 p-3 text-sm text-muted-foreground">
               <CircleAlert
@@ -155,17 +155,32 @@ export function CampaignDetailDialog({
                 className="mt-0.5 size-4 shrink-0 text-warning-foreground"
               />
               <p>
-                La campaña quedó registrada, pero el servidor aún no tiene un
-                adaptador conectado para entregar los correos.
+                La campaña quedó registrada. Configura el servicio de correo del
+                condominio para habilitar el envío.
               </p>
             </div>
           )}
           {error && (
-            <p role="alert" className="text-sm text-destructive">
-              {error}
-            </p>
+            <div
+              role="alert"
+              className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive"
+            >
+              <span className="flex items-start gap-2">
+                <CircleAlert aria-hidden="true" className="mt-0.5 size-4" />
+                {error}
+              </span>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => void refresh()}
+                disabled={loading}
+              >
+                Reintentar
+              </Button>
+            </div>
           )}
-          {loading ? (
+          {loading && recipients.length === 0 ? (
             <p
               role="status"
               className="flex items-center gap-2 text-sm text-muted-foreground"
@@ -238,16 +253,7 @@ export function CampaignDetailDialog({
             </div>
           )}
         </div>
-        <DialogFooter className="shrink-0">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() => void refresh()}
-            disabled={loading}
-          >
-            <RefreshCw aria-hidden="true" />
-            Actualizar
-          </Button>
+        <DialogFooter>
           <Button
             type="button"
             variant="ghost"

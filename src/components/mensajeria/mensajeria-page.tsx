@@ -1,3 +1,15 @@
+import { Check } from "lucide-react"
+import { PageLayout } from "@/components/app-shell/page-layout"
+import { Frame, FramePanel } from "@/components/reui/frame"
+import {
+  Stepper,
+  StepperIndicator,
+  StepperItem,
+  StepperNav,
+  StepperSeparator,
+  StepperTitle,
+  StepperTrigger,
+} from "@/components/reui/stepper"
 import { CampaignsSection } from "./campaigns-section"
 import { MailingListsSection } from "./mailing-lists-section"
 import { MessageTemplatesSection } from "./message-templates-section"
@@ -25,19 +37,90 @@ export function MensajeriaPage() {
     )
   }
 
+  const hasTemplate = controller.templates.some(
+    (template) => template.status === "active"
+  )
+  const hasList = controller.lists.some((list) => list.status === "active")
+  const hasMailSettings = Boolean(controller.mailSettings?.fromEmail)
+  const hasCampaigns = controller.campaigns.length > 0
+  const canPrepareCampaign = hasTemplate && hasList
+  const currentStep = !hasMailSettings ? 1 : !hasTemplate ? 2 : !hasList ? 3 : 4
+
   return (
     <>
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 sm:p-6 lg:p-8">
+      <PageLayout>
         <MensajeriaPageHeader
           condominiumName={controller.activeCondominium?.name ?? ""}
-          canPrepareCampaign={
-            controller.templates.some(
-              (template) => template.status === "active"
-            ) && controller.lists.some((list) => list.status === "active")
-          }
+          canPrepareCampaign={canPrepareCampaign}
           onOpenSettings={() => controller.setSettingsOpen(true)}
           onPrepareCampaign={() => controller.setComposerOpen(true)}
         />
+
+        <Frame spacing="sm">
+          <FramePanel className="overflow-x-auto">
+            <Stepper
+              value={currentStep}
+              indicators={{
+                completed: <Check className="size-3.5" aria-hidden="true" />,
+              }}
+            >
+              <StepperNav className="min-w-xl gap-3">
+                <StepperItem step={1} completed={hasMailSettings}>
+                  <StepperTrigger
+                    onClick={() => controller.setSettingsOpen(true)}
+                  >
+                    <StepperIndicator>1</StepperIndicator>
+                    <StepperTitle className="text-xs sm:text-sm">
+                      Configura correo
+                    </StepperTitle>
+                  </StepperTrigger>
+                  <StepperSeparator />
+                </StepperItem>
+                <StepperItem step={2} completed={hasTemplate}>
+                  <StepperTrigger
+                    onClick={() => {
+                      controller.setEditingTemplate(null)
+                      controller.setTemplateOpen(true)
+                    }}
+                  >
+                    <StepperIndicator>2</StepperIndicator>
+                    <StepperTitle className="text-xs sm:text-sm">
+                      Crea plantilla
+                    </StepperTitle>
+                  </StepperTrigger>
+                  <StepperSeparator />
+                </StepperItem>
+                <StepperItem
+                  step={3}
+                  completed={hasList}
+                  disabled={controller.residents.length === 0}
+                >
+                  <StepperTrigger onClick={() => controller.setListOpen(true)}>
+                    <StepperIndicator>3</StepperIndicator>
+                    <StepperTitle className="text-xs sm:text-sm">
+                      Define lista
+                    </StepperTitle>
+                  </StepperTrigger>
+                  <StepperSeparator />
+                </StepperItem>
+                <StepperItem
+                  step={4}
+                  completed={hasCampaigns}
+                  disabled={!canPrepareCampaign}
+                >
+                  <StepperTrigger
+                    onClick={() => controller.setComposerOpen(true)}
+                  >
+                    <StepperIndicator>4</StepperIndicator>
+                    <StepperTitle className="text-xs sm:text-sm">
+                      Prepara campaña
+                    </StepperTitle>
+                  </StepperTrigger>
+                </StepperItem>
+              </StepperNav>
+            </Stepper>
+          </FramePanel>
+        </Frame>
 
         <MensajeriaSummary
           campaignCount={controller.campaigns.length}
@@ -77,7 +160,7 @@ export function MensajeriaPage() {
           onRefresh={() => void controller.refresh()}
           onSelect={(campaign) => controller.setSelectedCampaignId(campaign.id)}
         />
-      </div>
+      </PageLayout>
 
       <MensajeriaDialogs
         condominiumId={controller.activeCondominiumId}

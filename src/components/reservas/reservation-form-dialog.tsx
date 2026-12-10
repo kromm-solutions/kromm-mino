@@ -5,6 +5,7 @@ import {
   Dialog,
   DialogContent,
   DialogDescription,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
@@ -115,172 +116,188 @@ export function ReservationFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-xl">
-        <DialogHeader>
-          <DialogTitle>Nueva reserva</DialogTitle>
-          <DialogDescription>
-            Elige un espacio, un horario y la filial responsable. La
-            disponibilidad se confirma al enviar.
-          </DialogDescription>
-        </DialogHeader>
-        <form className="grid gap-4" onSubmit={submit}>
-          <label className="grid gap-1.5 text-sm font-medium">
-            Espacio
-            <Select
-              onValueChange={(value) => setSpaceId(String(value ?? ""))}
-              required
-              value={spaceId || null}
-            >
-              <SelectTrigger className="w-full">
-                <SelectValue placeholder="Selecciona un espacio" />
-              </SelectTrigger>
-              <SelectContent>
-                {spaces.map((item) => (
-                  <SelectItem key={item.id} value={item.id}>
-                    {item.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </label>
-          <label className="grid gap-1.5 text-sm font-medium">
-            Filial
-            <Select
-              onValueChange={(value) => setUnitId(String(value ?? ""))}
-              required
-              value={unitId || null}
-            >
-              <SelectTrigger className="w-full">
-                <SelectValue placeholder="Selecciona una filial" />
-              </SelectTrigger>
-              <SelectContent>
-                {units.map((unit) => (
-                  <SelectItem key={unit.id} value={unit.id}>
-                    {unit.building} · {unit.number}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </label>
-          <label className="grid gap-1.5 text-sm font-medium">
-            Fecha
-            <Input
-              min={policy ? dateInTimezone(policy.timezone) : undefined}
-              onChange={(event) => setDate(event.target.value)}
-              required
-              type="date"
-              value={date}
-            />
-          </label>
-          <div className="grid grid-cols-2 gap-3">
+      <DialogContent className="max-h-[90dvh] overflow-hidden sm:max-w-xl">
+        <form className="grid min-h-0 gap-4" onSubmit={submit}>
+          <DialogHeader>
+            <DialogTitle>Nueva reserva</DialogTitle>
+            <DialogDescription>
+              Elige un espacio, un horario y la filial responsable. La
+              disponibilidad se confirma al enviar.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="-mx-4 flex max-h-[70vh] flex-col gap-4 overflow-y-auto px-4">
             <label className="grid gap-1.5 text-sm font-medium">
-              Desde
+              Espacio
               <Select
-                aria-label="Hora de inicio"
-                disabled={
-                  isLoadingAvailability || availableStartTimes.length === 0
-                }
-                onValueChange={(value) => setStartTime(String(value ?? ""))}
+                onValueChange={(value) => setSpaceId(String(value ?? ""))}
                 required
-                value={startTime || null}
+                value={spaceId || null}
               >
                 <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Elige una hora" />
+                  <SelectValue placeholder="Selecciona un espacio">
+                    {(value: string | null) =>
+                      value
+                        ? (spaces.find((entry) => entry.id === value)?.name ??
+                          value)
+                        : "Selecciona un espacio"
+                    }
+                  </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
-                  {availableStartTimes.map((time) => (
-                    <SelectItem key={time} value={time}>
-                      {time}
+                  {spaces.map((item) => (
+                    <SelectItem key={item.id} value={item.id}>
+                      {item.name}
                     </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
             </label>
             <label className="grid gap-1.5 text-sm font-medium">
-              Hasta
+              Filial
               <Select
-                aria-label="Hora de finalización"
-                disabled={availableEndTimes.length === 0}
-                onValueChange={(value) => setEndTime(String(value ?? ""))}
+                onValueChange={(value) => setUnitId(String(value ?? ""))}
                 required
-                value={endTime || null}
+                value={unitId || null}
               >
                 <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Elige una hora" />
+                  <SelectValue placeholder="Selecciona una filial">
+                    {(value: string | null) => {
+                      if (!value) return "Selecciona una filial"
+                      const unit = units.find((entry) => entry.id === value)
+                      return unit ? `${unit.building} · ${unit.number}` : value
+                    }}
+                  </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
-                  {availableEndTimes.map((time) => (
-                    <SelectItem key={time} value={time}>
-                      {time}
+                  {units.map((unit) => (
+                    <SelectItem key={unit.id} value={unit.id}>
+                      {unit.building} · {unit.number}
                     </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
             </label>
-          </div>
-          {policy && (
-            <ReservationAvailabilitySummary
-              policy={policy}
-              schedule={daySchedule}
-              holidays={dayHolidays}
-              busyPeriods={dayBookings}
-              loading={isLoadingAvailability}
-              error={availabilityError}
-              candidateSlotCount={candidateSlots.length}
-            />
-          )}
-          <label className="grid gap-1.5 text-sm font-medium">
-            Personas asistentes
-            <Input
-              max={policy?.maxPeople}
-              min={1}
-              onChange={(event) => setAttendeeCount(event.target.value)}
-              required
-              type="number"
-              value={attendeeCount}
-            />
-          </label>
-          <label className="grid gap-1.5 text-sm font-medium">
-            Nota{" "}
-            <span className="font-normal text-muted-foreground">
-              (opcional)
-            </span>
-            <Textarea
-              maxLength={500}
-              onChange={(event) => setNote(event.target.value)}
-              value={note}
-            />
-          </label>
-          {policy && (
-            <label className="flex items-start gap-2 rounded-lg border p-3 text-sm">
-              <input
-                checked={acceptTerms}
-                className="mt-0.5 accent-primary"
-                onChange={(event) => setAcceptTerms(event.target.checked)}
+            <label className="grid gap-1.5 text-sm font-medium">
+              Fecha
+              <Input
+                min={policy ? dateInTimezone(policy.timezone) : undefined}
+                onChange={(event) => setDate(event.target.value)}
                 required
-                type="checkbox"
+                type="date"
+                value={date}
               />
-              <span>
-                Acepto las condiciones de uso
-                <span className="mt-1 block text-xs whitespace-pre-wrap text-muted-foreground">
-                  {policy.terms}
-                </span>
+            </label>
+            <div className="grid grid-cols-2 gap-3">
+              <label className="grid gap-1.5 text-sm font-medium">
+                Desde
+                <Select
+                  aria-label="Hora de inicio"
+                  disabled={
+                    isLoadingAvailability || availableStartTimes.length === 0
+                  }
+                  onValueChange={(value) => setStartTime(String(value ?? ""))}
+                  required
+                  value={startTime || null}
+                >
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Elige una hora" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {availableStartTimes.map((time) => (
+                      <SelectItem key={time} value={time}>
+                        {time}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </label>
+              <label className="grid gap-1.5 text-sm font-medium">
+                Hasta
+                <Select
+                  aria-label="Hora de finalización"
+                  disabled={availableEndTimes.length === 0}
+                  onValueChange={(value) => setEndTime(String(value ?? ""))}
+                  required
+                  value={endTime || null}
+                >
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Elige una hora" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {availableEndTimes.map((time) => (
+                      <SelectItem key={time} value={time}>
+                        {time}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </label>
+            </div>
+            {policy && (
+              <ReservationAvailabilitySummary
+                policy={policy}
+                schedule={daySchedule}
+                holidays={dayHolidays}
+                busyPeriods={dayBookings}
+                loading={isLoadingAvailability}
+                error={availabilityError}
+                candidateSlotCount={candidateSlots.length}
+              />
+            )}
+
+            <label className="grid gap-1.5 text-sm font-medium">
+              Personas asistentes
+              <Input
+                max={policy?.maxPeople}
+                min={1}
+                onChange={(event) => setAttendeeCount(event.target.value)}
+                required
+                type="number"
+                value={attendeeCount}
+              />
+            </label>
+            <label className="grid gap-1.5 text-sm font-medium">
+              Nota{" "}
+              <span className="font-normal text-muted-foreground">
+                (opcional)
               </span>
-            </label>
-          )}
-          {error && (
-            <p
-              role="alert"
-              className="flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive"
-            >
-              <AlertCircle
-                aria-hidden="true"
-                className="mt-0.5 size-4 shrink-0"
+              <Textarea
+                maxLength={500}
+                onChange={(event) => setNote(event.target.value)}
+                value={note}
               />
-              {error}
-            </p>
-          )}
-          <div className="flex justify-end gap-2">
+            </label>
+            {policy && (
+              <label className="flex items-start gap-2 rounded-lg border p-3 text-sm">
+                <input
+                  checked={acceptTerms}
+                  className="mt-0.5 accent-primary"
+                  onChange={(event) => setAcceptTerms(event.target.checked)}
+                  required
+                  type="checkbox"
+                />
+                <span>
+                  Acepto las condiciones de uso
+                  <span className="mt-1 block text-xs whitespace-pre-wrap text-muted-foreground">
+                    {policy.terms}
+                  </span>
+                </span>
+              </label>
+            )}
+            {error && (
+              <p
+                role="alert"
+                className="flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive"
+              >
+                <AlertCircle
+                  aria-hidden="true"
+                  className="mt-0.5 size-4 shrink-0"
+                />
+                {error}
+              </p>
+            )}
+          </div>
+          <DialogFooter className="mx-0 mb-0 flex-row rounded-none border-0 bg-transparent p-0">
             <Button
               onClick={() => onOpenChange(false)}
               type="button"
@@ -305,7 +322,7 @@ export function ReservationFormDialog({
               )}
               Enviar solicitud
             </Button>
-          </div>
+          </DialogFooter>
         </form>
       </DialogContent>
     </Dialog>

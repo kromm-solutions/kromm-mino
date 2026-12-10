@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react"
-import { LoaderCircle, Plus, RefreshCw, UserRound, Users } from "lucide-react"
+import { LoaderCircle, Plus, UserRound, Users } from "lucide-react"
 import { authClient } from "@/api/auth-client"
 import { useCondominium } from "@/components/app-shell/condominium-context"
 import { ConfirmActionDialog } from "@/components/app-shell/confirm-action-dialog"
@@ -159,30 +159,18 @@ export function MemberSettings({ active }: { active: boolean }) {
       <div className="grid gap-4">
         <Frame spacing="sm">
           <FramePanel>
-            <FrameHeader className="flex flex-wrap items-center justify-between gap-3 p-0">
+            <FrameHeader className="flex-row flex-wrap items-center justify-between gap-3 p-0">
               <div className="grid gap-0.5">
                 <FrameTitle>Directorio del condominio</FrameTitle>
                 <FrameDescription>
                   {loading
                     ? "Actualizando miembros…"
                     : seats
-                      ? `${members.length} miembros en ${activeCondominium.name} · ${seats.usedSeats}/${seats.seatLimit ?? "∞"} asientos (${seats.planName})`
-                      : `${members.length} miembros en ${activeCondominium.name}`}
+                      ? `${members.length} ${members.length === 1 ? "miembro" : "miembros"} en ${activeCondominium.name} · ${seats.usedSeats}/${seats.seatLimit ?? "∞"} asientos (${seats.planName})`
+                      : `${members.length} ${members.length === 1 ? "miembro" : "miembros"} en ${activeCondominium.name}`}
                 </FrameDescription>
               </div>
               <div className="flex gap-2">
-                <Button
-                  variant="outline"
-                  size="icon"
-                  aria-label="Actualizar miembros"
-                  onClick={() => void refresh()}
-                  disabled={loading}
-                >
-                  <RefreshCw
-                    aria-hidden="true"
-                    className={loading ? "animate-spin" : undefined}
-                  />
-                </Button>
                 <Button size="sm" onClick={() => setFormOpen(true)}>
                   <Plus aria-hidden="true" />
                   Agregar

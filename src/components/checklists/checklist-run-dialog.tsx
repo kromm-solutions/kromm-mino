@@ -107,8 +107,8 @@ export function ChecklistRunDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex h-dvh max-h-dvh max-w-full flex-col gap-0 overflow-hidden rounded-none p-0 sm:h-auto sm:max-h-[min(90dvh,52rem)] sm:max-w-2xl sm:rounded-xl">
-        <DialogHeader className="shrink-0 border-b p-5 pr-12 sm:p-6 sm:pr-14">
+      <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-2xl">
+        <DialogHeader>
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="grid gap-2">
               <DialogTitle>{run?.name ?? "Ronda de checklist"}</DialogTitle>
@@ -133,7 +133,7 @@ export function ChecklistRunDialog({
           </div>
         </DialogHeader>
 
-        <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-5 sm:p-6">
+        <div className="grid gap-4">
           {loading && !run ? (
             <div className="flex min-h-40 items-center justify-center gap-2 text-sm text-muted-foreground">
               <LoaderCircle

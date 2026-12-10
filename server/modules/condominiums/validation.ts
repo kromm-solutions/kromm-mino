@@ -9,7 +9,7 @@ export const updateCondominiumSchema = z.object({
 })
 
 export const addCondominiumMemberSchema = z.object({
-  email: z.email().trim().toLowerCase(),
+  email: z.string().trim().toLowerCase().pipe(z.email()),
   role: z.enum(["owner", "manager", "finance", "security", "resident"]),
 })
 
