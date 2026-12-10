@@ -19,6 +19,7 @@ import { PageLayout } from "@/components/app-shell/page-layout"
 import { Frame, FramePanel } from "@/components/reui/frame"
 import { Button } from "@/components/ui/button"
 import { toast } from "@/components/ui/toast"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { ReservationEmptyState } from "./reservation-empty-state"
 import { ReservationFormDialog } from "./reservation-form-dialog"
 import { ReservationsCalendar } from "./reservations-calendar"
@@ -195,42 +196,30 @@ export function ReservasPage() {
                   onSearchChange={setSearch}
                 />
               </div>
-              <div
-                role="group"
-                aria-label="Modo de visualización de reservas"
-                className="inline-flex w-fit shrink-0 items-center rounded-lg border bg-muted/40 p-0.5"
+              <ToggleGroup
+                aria-label="Vista"
+                size="sm"
+                variant="outline"
+                value={[viewMode]}
+                onValueChange={(value) =>
+                  setViewMode(
+                    (value[0] ?? "gantt") as "gantt" | "calendar" | "list"
+                  )
+                }
               >
-                <Button
-                  type="button"
-                  size="sm"
-                  variant={viewMode === "gantt" ? "secondary" : "ghost"}
-                  aria-pressed={viewMode === "gantt"}
-                  onClick={() => setViewMode("gantt")}
-                >
+                <ToggleGroupItem value="gantt">
                   <CalendarRange aria-hidden="true" />
                   Cronograma
-                </Button>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant={viewMode === "calendar" ? "secondary" : "ghost"}
-                  aria-pressed={viewMode === "calendar"}
-                  onClick={() => setViewMode("calendar")}
-                >
+                </ToggleGroupItem>
+                <ToggleGroupItem value="calendar">
                   <CalendarDays aria-hidden="true" />
                   Calendario
-                </Button>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant={viewMode === "list" ? "secondary" : "ghost"}
-                  aria-pressed={viewMode === "list"}
-                  onClick={() => setViewMode("list")}
-                >
+                </ToggleGroupItem>
+                <ToggleGroupItem value="list">
                   <LayoutList aria-hidden="true" />
                   Lista
-                </Button>
-              </div>
+                </ToggleGroupItem>
+              </ToggleGroup>
             </FramePanel>
 
             <FramePanel className="overflow-hidden p-0">
@@ -291,7 +280,7 @@ export function ReservasPage() {
           condominiumId={activeCondominiumId}
           spaces={bookableSpaces}
           units={units}
-          onCreated={() => refresh(true)}
+          onCreated={() => refresh()}
         />
       )}
       {canManage && activeCondominiumId && (
@@ -300,7 +289,7 @@ export function ReservasPage() {
           onOpenChange={setSpaceManagementOpen}
           condominiumId={activeCondominiumId}
           spaces={spaces}
-          onSaved={() => refresh(true)}
+          onSaved={() => refresh()}
         />
       )}
     </PageLayout>

@@ -1,14 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { useCallback, useMemo, useState } from "react"
 import { useCondominium } from "@/components/app-shell/condominium-context"
 import {
-  listReservableSpaces,
-  listReservationUnits,
-  listReservations,
-  updateReservation,
-  type ReservationItem,
-  type ReservableSpace,
-  type ReservationUnit,
-} from "./reservas-api"
+  useReservationsQuery,
+  useReservableSpacesQuery,
+  useReservationUnitsQuery,
+  useUpdateReservationMutation,
+} from "./reservas-queries"
 import {
   isReservationManager,
   reservationMatches,
@@ -17,64 +14,60 @@ import {
 
 export function useReservationsController() {
   const { activeCondominium, activeCondominiumId } = useCondominium()
-  const [reservations, setReservations] = useState<ReservationItem[]>([])
-  const [spaces, setSpaces] = useState<ReservableSpace[]>([])
-  const [units, setUnits] = useState<ReservationUnit[]>([])
   const [status, setStatus] = useState<ReservationStatusFilter>("all")
   const [search, setSearch] = useState("")
-  const [isLoading, setIsLoading] = useState(true)
-  const [isRefreshing, setIsRefreshing] = useState(false)
-  const [error, setError] = useState<string | null>(null)
   const [requestOpen, setRequestOpen] = useState(false)
   const [spaceManagementOpen, setSpaceManagementOpen] = useState(false)
-  const requestSequence = useRef(0)
+  const [error, setError] = useState<string | null>(null)
 
   const canManage = isReservationManager(activeCondominium?.role)
   const canUse = canManage || activeCondominium?.role === "resident"
+  const enabled = Boolean(activeCondominiumId && canUse)
 
-  const refresh = useCallback(
-    async (quiet = false) => {
-      const sequence = ++requestSequence.current
-      if (!activeCondominiumId || !canUse) {
-        setReservations([])
-        setSpaces([])
-        setUnits([])
-        setIsLoading(false)
-        return
-      }
-      if (quiet) setIsRefreshing(true)
-      else setIsLoading(true)
-      setError(null)
-      try {
-        const [reservationData, spaceData, unitData] = await Promise.all([
-          listReservations(activeCondominiumId),
-          listReservableSpaces(activeCondominiumId),
-          listReservationUnits(activeCondominiumId),
-        ])
-        if (sequence !== requestSequence.current) return
-        setReservations(reservationData)
-        setSpaces(spaceData)
-        setUnits(unitData)
-      } catch (cause) {
-        if (sequence !== requestSequence.current) return
-        setError(
-          cause instanceof Error
-            ? cause.message
-            : "No se pudieron cargar las reservas."
-        )
-      } finally {
-        if (sequence === requestSequence.current) {
-          setIsLoading(false)
-          setIsRefreshing(false)
-        }
-      }
-    },
-    [activeCondominiumId, canUse]
-  )
+  const reservationsQuery = useReservationsQuery(activeCondominiumId ?? "", {
+    enabled,
+  })
+  const spacesQuery = useReservableSpacesQuery(activeCondominiumId ?? "", {
+    enabled,
+  })
+  const unitsQuery = useReservationUnitsQuery(activeCondominiumId ?? "", {
+    enabled,
+  })
+  const updateMutation = useUpdateReservationMutation(activeCondominiumId ?? "")
 
-  useEffect(() => {
-    void refresh()
-  }, [refresh])
+  const isLoading =
+    reservationsQuery.isLoading || spacesQuery.isLoading || unitsQuery.isLoading
+  const isRefreshing =
+    reservationsQuery.isFetching ||
+    spacesQuery.isFetching ||
+    unitsQuery.isFetching
+  const queryError =
+    reservationsQuery.error?.message ??
+    spacesQuery.error?.message ??
+    unitsQuery.error?.message ??
+    null
+
+  const reservations = reservationsQuery.data ?? []
+  const spaces = spacesQuery.data ?? []
+  const units = unitsQuery.data ?? []
+
+  const refresh = useCallback(async () => {
+    if (!enabled) return
+    setError(null)
+    try {
+      await Promise.all([
+        reservationsQuery.refetch(),
+        spacesQuery.refetch(),
+        unitsQuery.refetch(),
+      ])
+    } catch (cause) {
+      setError(
+        cause instanceof Error
+          ? cause.message
+          : "No se pudieron actualizar las reservas."
+      )
+    }
+  }, [enabled, reservationsQuery, spacesQuery, unitsQuery])
 
   const filtered = useMemo(
     () =>
@@ -108,11 +101,11 @@ export function useReservationsController() {
     reviewNote?: string
   ) {
     if (!activeCondominiumId) return
-    await updateReservation(activeCondominiumId, reservationId, {
+    await updateMutation.mutateAsync({
+      reservationId,
       status: nextStatus,
       ...(reviewNote ? { reviewNote } : {}),
     })
-    await refresh(true)
   }
 
   return {
@@ -127,7 +120,7 @@ export function useReservationsController() {
     setSearch,
     isLoading,
     isRefreshing,
-    error,
+    error: queryError ?? error,
     requestOpen,
     setRequestOpen,
     spaceManagementOpen,
