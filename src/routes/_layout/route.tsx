@@ -3,6 +3,7 @@ import {
   Navigate,
   Outlet,
   useLocation,
+  useMatch,
 } from "@tanstack/react-router"
 import { useCallback, useEffect, useState, type CSSProperties } from "react"
 import { cn } from "cn"
@@ -30,6 +31,10 @@ export const Route = createFileRoute("/_layout")({ component: AppLayout })
 function AppLayout() {
   const width = DEFAULT_SIDEBAR_WIDTH
   const { pathname } = useLocation()
+  const settingsRoute = useMatch({
+    from: "/_layout/configuracion",
+    shouldThrow: false,
+  })
   const { data: session, isPending } = authClient.useSession()
   const [isLoading, setIsLoading] = useState(true)
   const [hasNoCondominiums, setHasNoCondominiums] = useState(false)
@@ -91,15 +96,19 @@ function AppLayout() {
   return (
     <CondominiumProvider>
       <SidebarDesignProvider>
-        <SidebarProvider
-          className="relative h-dvh overflow-hidden"
-          style={{ "--sidebar-width": `${width}px` } as CSSProperties}
-        >
-          <SidebarPanels
-            user={session.user}
-            isPlatformAdmin={isPlatformAdmin}
-          />
-        </SidebarProvider>
+        {settingsRoute ? (
+          <Outlet />
+        ) : (
+          <SidebarProvider
+            className="relative h-dvh overflow-hidden"
+            style={{ "--sidebar-width": `${width}px` } as CSSProperties}
+          >
+            <SidebarPanels
+              user={session.user}
+              isPlatformAdmin={isPlatformAdmin}
+            />
+          </SidebarProvider>
+        )}
       </SidebarDesignProvider>
     </CondominiumProvider>
   )
