@@ -183,8 +183,8 @@ export function AppSidebar({
 
   return (
     <>
-      <SidebarHeader className="gap-2 p-0">
-        <div className="flex h-12 shrink-0 items-center justify-between px-3">
+      <SidebarHeader className="!h-12 !max-h-12 !min-h-12 gap-2 !p-0">
+        <div className="flex h-full shrink-0 items-center justify-between px-3">
           <span className="truncate font-heading text-base font-medium group-data-[collapsible=icon]:hidden">
             Krommmino
           </span>
