@@ -35,3 +35,4 @@ export function formatRequestShortDate(value: string) {
     year: "numeric",
   }).format(new Date(value))
 }
+
