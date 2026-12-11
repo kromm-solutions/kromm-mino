@@ -183,14 +183,17 @@ export function AppSidebar({
 
   return (
     <>
-      <SidebarHeader className="gap-2 pb-1">
-        <div className="flex h-12 items-center justify-between px-1">
+      <SidebarHeader className="gap-2 p-0">
+        <div className="flex h-12 shrink-0 items-center justify-between px-3">
           <span className="truncate font-heading text-base font-medium group-data-[collapsible=icon]:hidden">
             Krommmino
           </span>
           <SidebarTrigger />
         </div>
-        <SidebarMenu>
+      </SidebarHeader>
+
+      <SidebarContent className="gap-1">
+        <SidebarMenu className="px-2 pt-2">
           <SidebarMenuItem>
             <SidebarMenuButton
               type="button"
@@ -215,9 +218,6 @@ export function AppSidebar({
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
-      </SidebarHeader>
-
-      <SidebarContent className="gap-1">
         {visibleGroups.map((group) => {
           const menuItems = (
             <SidebarMenu className="gap-1">
