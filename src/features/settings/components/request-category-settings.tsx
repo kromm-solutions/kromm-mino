@@ -91,10 +91,7 @@ export function RequestCategorySettings({ active }: { active: boolean }) {
             </label>
             <label className="grid gap-1.5 text-sm font-medium">
               Equipo responsable
-              <Select
-                value={group}
-                onValueChange={setGroup}
-              >
+              <Select value={group} onValueChange={setGroup}>
                 <SelectTrigger className="w-full">
                   <SelectValue>
                     {() => requestCategoryGroupLabels[group]}
