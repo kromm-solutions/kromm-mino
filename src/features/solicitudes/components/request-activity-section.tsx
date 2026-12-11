@@ -128,4 +128,3 @@ function activityIcon(type: RequestActivity["type"]) {
   }
   return <MessageSquare aria-hidden="true" className={className} />
 }
-
