@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { authClient } from "@/api/auth-client"
+import { authClient } from "@/services/auth-client"
 import { useCondominium } from "@/components/app-shell/condominium-context"
 import {
   addMember,

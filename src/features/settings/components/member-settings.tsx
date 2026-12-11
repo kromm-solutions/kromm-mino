@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { LoaderCircle, Plus, UserRound, Users } from "lucide-react"
-import { authClient } from "@/api/auth-client"
+import { authClient } from "@/services/auth-client"
 import { useCondominium } from "@/components/app-shell/condominium-context"
 import { ConfirmActionDialog } from "@/components/app-shell/confirm-action-dialog"
 import { Badge } from "@/components/reui/badge"

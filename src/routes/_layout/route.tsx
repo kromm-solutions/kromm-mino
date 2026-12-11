@@ -6,7 +6,7 @@ import {
 } from "@tanstack/react-router"
 import { useCallback, useEffect, useState, type CSSProperties } from "react"
 import { cn } from "cn"
-import { authClient } from "@/api/auth-client"
+import { authClient } from "@/services/auth-client"
 import { AppHeader } from "@/components/app-shell/app-header"
 import { AppSidebar } from "@/components/app-shell/app-sidebar"
 import { CommandPalette } from "@/components/app-shell/command-palette"

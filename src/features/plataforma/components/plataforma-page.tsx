@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { CircleAlert, Plus, ShieldCheck } from "lucide-react"
-import { authClient } from "@/api/auth-client"
+import { authClient } from "@/services/auth-client"
 import { SearchInput } from "@/components/input-search"
 import { PageEmpty } from "@/components/app-shell/page-empty"
 import {

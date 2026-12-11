@@ -1,6 +1,6 @@
 import { createFileRoute, Navigate } from "@tanstack/react-router"
 import { Building2, LogOut } from "lucide-react"
-import { authClient } from "@/api/auth-client"
+import { authClient } from "@/services/auth-client"
 import { CondominiumProvider } from "@/components/app-shell/condominium-context"
 import { CondominiumSetup } from "@/components/app-shell/condominium-setup"
 import { Button } from "@/components/ui/button"

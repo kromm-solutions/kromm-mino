@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react"
 import { useNavigate } from "@tanstack/react-router"
 import { AlertCircle, Building2, LoaderCircle, MailCheck } from "lucide-react"
-import { authClient } from "@/api/auth-client"
+import { authClient } from "@/services/auth-client"
 import {
   Card,
   CardContent,

@@ -12,7 +12,7 @@ import {
   Settings2,
   Sun,
 } from "lucide-react"
-import { authClient } from "@/api/auth-client"
+import { authClient } from "@/services/auth-client"
 import { useCondominium } from "@/components/app-shell/condominium-context"
 import { SeatUsageBar } from "@/components/app-shell/seat-usage-bar"
 import { useTheme } from "@/components/theme-provider"
@@ -20,7 +20,7 @@ import {
   getCondominiumSeats,
   type CondominiumPlanOption,
   type CondominiumSeatSummary,
-} from "@/components/miembros/miembros-api"
+} from "@/features/miembros/services/miembros-api"
 import { Badge } from "@/components/reui/badge"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
