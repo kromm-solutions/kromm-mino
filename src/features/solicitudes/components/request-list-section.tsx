@@ -1,5 +1,248 @@
-1Îa°—1qÍmäâÀäw∂∂«ú∂*'∂Ãl±©ïßr´◊úÖ™ı—»ZØ]¢{ﬁ¨&ßûã\¢{ﬁÆ÷´ÇÈûû⁄%t(ZØ≠Üˆ•πÁË≠©ïß∂ãr•‰≤≤◊¶
-´	©Á¢◊(û˜´∂ˆ•πÎh∑*^K+-z`°j±+Æä“∂∏ßÇk¨µ∑û≈ß-ó*'y»Z≠ß-zπhûñ◊˜'B∞¢6ó&6∆T∆W'B¿¢6∆ó&ˆ&D∆ó7B¿¢∆ˆFW$6ó&6∆R¿¢«W2¿¢6V&6Ç¿ß“g&ˆ“&«V6ñFR◊&V7B ¶ñ◊˜'B≤&FvR“g&ˆ“$ˆ6ˆ◊ˆÊVÁG2˜&WVíˆ&FvR ¶ñ◊˜'B∞¢g&÷R¿¢g&÷TFW67&óFñˆ‚¿¢g&÷TÜVFW"¿¢g&÷UÊV¬¿¢g&÷UFóF∆R¿ß“g&ˆ“$ˆ6ˆ◊ˆÊVÁG2˜&WVíˆg&÷R ¶ñ◊˜'B≤ñ6ˆÂFñ∆R“g&ˆ“$ˆ6ˆ◊ˆÊVÁG2˜&WVíˆñ6ˆ‚◊Fñ∆R ¶ñ◊˜'B≤'WGFˆ‚“g&ˆ“$ˆ6ˆ◊ˆÊVÁG2˜Víˆ'WGFˆ‚ ¶ñ◊˜'B≤ñÁWB“g&ˆ“$ˆ6ˆ◊ˆÊVÁG2˜VíˆñÁWB ¶ñ◊˜'BGóR∞¢&WVW7D6FVv˜'í¿¢&WVW7EVÊóB¿¢6W'fñ6U&WVW7B¿ß“g&ˆ“"‚‚˜6W'fñ6W2˜6ˆ∆ñ6óGVFW2÷í ¶ñ◊˜'B∞¢f˜&÷E&WVW7DFFR¿¢7FGW4∆&V«2¿¢7FGW5f&ñÁG2¿¢GóR&WVW7D6˜VÁG2¿¢GóR7FGW4fñ«FW"¿ß“g&ˆ“"‚‚˜GóW2˜6ˆ∆ñ6óGVFW2÷÷ˆFV¬ †¶Wá˜'BgVÊ7Fñˆ‚&WVW7D∆ó7E6V7Fñˆ‚á∞¢&WVW7G2¿¢fó6ñ&∆U&WVW7G2¿¢6FVv˜&ñW2¿¢VÊóG2¿¢∆ˆFñÊr¿¢W'&˜"¿¢VW'í¿¢ˆÂVW'î6ÜÊvR¿¢fñ«FW"¿¢ˆ‰fñ«FW$6ÜÊvR¿¢6˜VÁG2¿¢&W6ñFVÁB¿¢7FófT6FVv˜&ñW4fñ∆&∆R¿¢ˆÂ&Vg&W6Ç¿¢ˆ‰7&VFR¿¢ˆÂ6V∆V7E&WVW7B¿¢V÷&VFFVB“f«6R¿ß”¢∞¢&WVW7G3¢6W'fñ6U&WVW7Eµ–¢fó6ñ&∆U&WVW7G3¢6W'fñ6U&WVW7Eµ–¢6FVv˜&ñW3¢&WVW7D6FVv˜'ïµ–¢VÊóG3¢&WVW7EVÊóEµ–¢∆ˆFñÊs¢&ˆˆ∆V‡¢W'&˜#¢7G&ñÊr¬ÁV∆¿¢VW'ì¢7G&ñÊp¢ˆÂVW'î6ÜÊvS¢áVW'ì¢7G&ñÊrí”‚fˆñ@¢fñ«FW#¢7FGW4fñ«FW ¢ˆ‰fñ«FW$6ÜÊvS¢Üfñ«FW#¢7FGW4fñ«FW"í”‚fˆñ@¢6˜VÁG3¢&WVW7D6˜VÁG0¢&W6ñFVÁC¢&ˆˆ∆V‡¢7FófT6FVv˜&ñW4fñ∆&∆S¢&ˆˆ∆V‡¢ˆÂ&Vg&W6É¢Çí”‚fˆñ@¢ˆ‰7&VFS¢Çí”‚fˆñ@¢ˆÂ6V∆V7E&WVW7C¢á&WVW7DñC¢7G&ñÊrí”‚fˆñ@¢V÷&VFFVCÛ¢&ˆˆ∆V‡ß“í∞¢6ˆÁ7BF˜Fƒ∆&V¬“&WVW7G2Ê∆VÊwFÇ””“Ú'6ˆ∆ñ6óGVB"¢'6ˆ∆ñ6óGVFW2 ¢6ˆÁ7B7FGW4fñ«FW%ñ∆«2“Ä¢∆Fó`¢6∆74Ê÷S“&f∆WÇf∆WÇ◊w&óFV◊2÷6VÁFW"v” ¢&ñ÷∆&V√“$fñ«G&"6ˆ∆ñ6óGVFW2˜"W7FFÚ ¢‡¢≤Ö≤&∆¬"¬&ÊWr"¬&ñÂ˜&ˆw&W72"¬'&W6ˆ«fVB"¬&6∆˜6VB%“26ˆÁ7BíÊ÷Ä¢á7FGW2í”‚Ä¢ƒ'WGFˆ‡¢∂Wì◊∑7FGW7–¢GóS“&'WGFˆ‚ ¢6ó¶S“'6“ ¢f&ñÁC◊∂fñ«FW"””“7FGW2Ú'6V6ˆÊF'í"¢&vÜ˜7B'–¢&ñ◊&W76VC◊∂fñ«FW"””“7FGW7–¢ˆ‰6∆ñ6≥◊≤Çí”‚ˆ‰fñ«FW$6ÜÊvRá7FGW2ó–¢‡¢∑7FGW2””“&∆¬"Ú%FˆF2"¢7FGW4∆&V«5∑7FGW5◊–¢«7‚6∆74Ê÷S“&÷¬”FWáB◊á2FWáB÷◊WFVB÷f˜&Vw&˜VÊBF'V∆"÷ÁV◊2#‡¢∂6˜VÁG5∑7FGW5◊–¢¬˜7„‡¢¬Ù'WGFˆ„‡¢ê¢ó–¢¬ˆFóc‡¢ê†¢6ˆÁ7B6ˆÁFVÁB“Ä¢√‡¢∂V÷&VFFVBÚÄ¢∆Fób6∆74Ê÷S“&f∆WÇf∆WÇ◊w&óFV◊2÷6VÁFW"ßW7Fñgí÷&WGvVV‚v”"&˜&FW"÷"Ç”Bí”"„R#‡¢∑7FGW4fñ«FW%ñ∆«7–¢«7‚6∆74Ê÷S“'FWáB◊á2FWáB÷◊WFVB÷f˜&Vw&˜VÊBF'V∆"÷ÁV◊2#‡¢∂∆ˆFñÊp¢Ú$7GV∆ó¶ÊFÚ∆ó7FF˛(
-b ¢¢G∑fó6ñ&∆U&WVW7G2Ê∆VÊwFá“FRG∑&WVW7G2Ê∆VÊwFá“G∑F˜Fƒ∆&V«÷–¢¬˜7„‡¢¬ˆFóc‡¢í¢Ä¢∆Fóc‡¢ƒg&÷TÜVFW"6∆74Ê÷S“&f∆WÇ◊&˜rf∆WÇ◊w&óFV◊2÷6VÁFW"ßW7Fñgí÷&WGvVV‚v”2”#‡¢∆Fób6∆74Ê÷S“&w&ñBv”„R#‡¢ƒg&÷UFóF∆S‡¢∑&W6ñFVÁBÚ$÷ó26ˆ∆ñ6óGVFW2"¢$6ˆ∆FR6ˆ∆ñ6óGVFW2'–¢¬Ùg&÷UFóF∆S‡¢ƒg&÷TFW67&óFñˆ„‡¢∂∆ˆFñÊp¢Ú$7GV∆ó¶ÊFÚ∆ó7FF˛(
-b ¢¢G∑fó6ñ&∆U&WVW7G2Ê∆VÊwFá“FRG∑&WVW7G2Ê∆VÊwFá“G∑F˜Fƒ∆&V«÷–¢¬Ùg&÷TFW67&óFñˆ„‡¢¬ˆFóc‡¢∆Fób6∆74Ê÷S“&f∆WÇr÷gV∆¬óFV◊2÷6VÁFW"v”"6”ßr÷WFÚ#‡¢∆Fób6∆74Ê÷S“'&V∆FófR÷ñ‚◊r”f∆WÇ”6”ßr”cB6”¶f∆WÇ÷ÊˆÊR#‡¢≈6V&6Ä¢&ñ÷ÜñFFV„“'G'VR ¢6∆74Ê÷S“&'6ˆ«WFRF˜”Û"∆VgB”"„R6ó¶R”B◊G&Á6∆FR◊í”Û"FWáB÷◊WFVB÷f˜&Vw&˜VÊB ¢Û‡¢ƒñÁW@¢f«VS◊∑VW'ó–¢ˆ‰6ÜÊvS◊≤ÜWfVÁBí”‚ˆÂVW'î6ÜÊvRÜWfVÁBÊ7W'&VÁEF&vWBÁf«VRó–¢∆6VÜˆ∆FW#“$'W66"6ˆ∆ñ6óGVFW2 ¢&ñ÷∆&V√“$'W66"6ˆ∆ñ6óGVFW2 ¢6∆74Ê÷S“'¬”Ç ¢Û‡¢¬ˆFóc‡¢¬ˆFóc‡¢¬Ùg&÷TÜVFW#‡¢∆Fób6∆74Ê÷S“&◊B”B#Á∑7FGW4fñ«FW%ñ∆«7”¬ˆFóc‡¢¬ˆFóc‡¢ó–¢∆Fób6∆74Ê÷S◊∂V÷&VFFVBÚVÊFVfñÊVB¢'&˜VÊFVB÷∆r&˜&FW"'”‡¢∂W'&˜"bbÄ¢∆Fó`¢&ˆ∆S“&∆W'B ¢6∆74Ê÷S“&f∆WÇóFV◊2÷6VÁFW"v”"&˜&FW"÷"Ç”Bí”2FWáB◊6“FWáB÷FW7G'V7FófR ¢‡¢ƒ6ó&6∆T∆W'B&ñ÷ÜñFFV„“'G'VR"6∆74Ê÷S“'6ó¶R”B6á&ñÊ≤”"Û‡¢∂W'&˜'–¢ƒ'WGFˆ‡¢f&ñÁC“&˜WF∆ñÊR ¢6ó¶S“'6“ ¢6∆74Ê÷S“&÷¬÷WFÚ ¢ˆ‰6∆ñ6≥◊∂ˆÂ&Vg&W6á–¢‡¢&VñÁFVÁF ¢¬Ù'WGFˆ„‡¢¬ˆFóc‡¢ó–¢∂∆ˆFñÊrbb&WVW7G2Ê∆VÊwFÇ””“ÚÄ¢∆Fó`¢&ˆ∆S“'7FGW2 ¢6∆74Ê÷S“&f∆WÇóFV◊2÷6VÁFW"v”"”RFWáB◊6“FWáB÷◊WFVB÷f˜&Vw&˜VÊB ¢‡¢ƒ∆ˆFW$6ó&6∆R&ñ÷ÜñFFV„“'G'VR"6∆74Ê÷S“'6ó¶R”BÊñ÷FR◊7ñ‚"Û‡¢6&vÊFÚ6ˆ∆ñ6óGVFW>(
-`¢¬ˆFóc‡¢í¢fó6ñ&∆U&WVW7G2Ê∆VÊwFÇ””“ÚÄ¢∆Fób6∆74Ê÷S“&w&ñBßW7Fñgí÷óFV◊2◊7F'Bv”2”R#‡¢«6∆74Ê÷S“'FWáB◊6“fˆÁB÷÷VFóV“#‡¢∑VW'í«¬fñ«FW"”“&∆¬ ¢Ú$ÊÚÜí6ˆ∆ñ6óGVFW2&W7FRfñ«G&Ú‚ ¢¢%FˆFl:÷ÊÚÜí6ˆ∆ñ6óGVFW2‚'–¢¬˜‡¢«6∆74Ê÷S“'FWáB◊6“FWáB÷◊WFVB÷f˜&Vw&˜VÊB#‡¢∑VW'í«¬fñ«FW"”“&∆¬ ¢Ú$6÷&ñV¬W7FFÚÚ∆,;ß7VVF&fW"˜G&˜2&W7V«FF˜2‚ ¢¢%&Vvó7G&V‚66Ú&ñÊñ6ñ"V¬6VwVñ÷ñVÁFÚ‚'–¢¬˜‡¢∑&WVW7G2Ê∆VÊwFÇ””“bbÄ¢ƒ'WGFˆ‚ˆ‰6∆ñ6≥◊∂ˆ‰7&VFW“Fó6&∆VC◊≤7FófT6FVv˜&ñW4fñ∆&∆W”‡¢≈«W2&ñ÷ÜñFFV„“'G'VR"Û‡¢ÁVWf6ˆ∆ñ6óGV@¢¬Ù'WGFˆ„‡¢ó–¢¬ˆFóc‡¢í¢Ä¢∆Fób6∆74Ê÷S“&FófñFR◊í#‡¢∑fó6ñ&∆U&WVW7G2Ê÷ÇÜóFV“í”‚∞¢6ˆÁ7B6FVv˜'í“6FVv˜&ñW2ÊfñÊBÄ¢ÜVÁG'íí”‚VÁG'íÊñB””“óFV“Ê6FVv˜'îñ@¢ê¢6ˆÁ7BVÊóB“VÊóG2ÊfñÊBÇÜVÁG'íí”‚VÁG'íÊñB””“óFV“ÁVÊóDñBê¢&WGW&‚Ä¢∆'WGFˆ‡¢∂Wì◊∂óFV“ÊñG–¢GóS“&'WGFˆ‚ ¢ˆ‰6∆ñ6≥◊≤Çí”‚ˆÂ6V∆V7E&WVW7BÜóFV“ÊñBó–¢6∆74Ê÷S“&f∆WÇr÷gV∆¬f∆WÇ◊w&óFV◊2◊7F'Bv”2Ç”Bí”BFWáB÷∆VgBG&Á6óFñˆ‚÷6ˆ∆˜'2˜WF∆ñÊR÷ÊˆÊRÜ˜fW#¶&r÷◊WFVBÛCfˆ7W2◊fó6ñ&∆S¶&r÷◊WFVBÛSfˆ7W2◊fó6ñ&∆Sß&ñÊr”"fˆ7W2◊fó6ñ&∆Sß&ñÊr◊&ñÊr ¢‡¢ƒñ6ˆÂFñ∆P¢f&ñÁC“'6ˆgB ¢6ó¶S“'6“ ¢6∆74Ê÷S“&◊B”„R ¢&ñ÷ÜñFFV„“'G'VR ¢‡¢ƒ6∆ó&ˆ&D∆ó7BÛ‡¢¬Ùñ6ˆÂFñ∆S‡¢«7‚6∆74Ê÷S“&w&ñB÷ñ‚◊r”f∆WÇ”v”#‡¢«7‚6∆74Ê÷S“&f∆WÇf∆WÇ◊w&óFV◊2÷6VÁFW"v”"#‡¢«7‚6∆74Ê÷S“'G'VÊ6FRFWáB◊6“fˆÁB÷÷VFóV“#‡¢∂óFV“ÁFóF∆W–¢¬˜7„‡¢ƒ&FvP¢f&ñÁC◊∑7FGW5f&ñÁG5∂óFV“Á7FGW5◊–¢&FóW3“&gV∆¬ ¢‡¢∑7FGW4∆&V«5∂óFV“Á7FGW5◊–¢¬Ù&FvS‡¢¬˜7„‡¢«7‚6∆74Ê÷S“&∆ñÊR÷6∆◊”"FWáB◊6“FWáB÷◊WFVB÷f˜&Vw&˜VÊB#‡¢∂óFV“ÊFW67&óFñˆÁ–¢¬˜7„‡¢«7‚6∆74Ê÷S“&f∆WÇf∆WÇ◊w&v◊Ç”2v◊í”FWáB◊á2FWáB÷◊WFVB÷f˜&Vw&˜VÊB#‡¢«7„Á∂6FVv˜'ìÚÊÊ÷RÛÚ$6FVv˜,:÷'”¬˜7„‡¢∑VÊóBbbÄ¢«7„‡¢∑VÊóBÊ'Vñ∆FñÊw“+r∑VÊóBÊÁV÷&W'–¢¬˜7„‡¢ó–¢«7„‡¢7GV∆ó¶F∂f˜&÷E&WVW7DFFRÜóFV“ÁWFFVDBó–¢¬˜7„‡¢¬˜7„‡¢¬˜7„‡¢¬ˆ'WGFˆ„‡¢ê¢“ó–¢¬ˆFóc‡¢ó–¢¬ˆFóc‡¢¬Û‡¢ê†¢ñbÜV÷&VFFVBí&WGW&‚6ˆÁFVÁ@†¢&WGW&‚Ä¢ƒg&÷R76ñÊs“'6“#‡¢ƒg&÷UÊV¬6∆74Ê÷S“&˜fW&f∆˜r÷ÜñFFV‚”#Á∂6ˆÁFVÁG”¬Ùg&÷UÊV√‡¢¬Ùg&÷S‡¢êß–
+import {
+  CircleAlert,
+  ClipboardList,
+  LoaderCircle,
+  Plus,
+  Search,
+} from "lucide-react"
+import { Badge } from "@/components/reui/badge"
+import {
+  Frame,
+  FrameDescription,
+  FrameHeader,
+  FramePanel,
+  FrameTitle,
+} from "@/components/reui/frame"
+import { IconTile } from "@/components/reui/icon-tile"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import type {
+  RequestCategory,
+  RequestUnit,
+  ServiceRequest,
+} from "../services/solicitudes-api"
+import {
+  formatRequestDate,
+  statusLabels,
+  statusVariants,
+  type RequestCounts,
+  type StatusFilter,
+} from "../types/solicitudes-model"
+
+export function RequestListSection({
+  requests,
+  visibleRequests,
+  categories,
+  units,
+  loading,
+  error,
+  query,
+  onQueryChange,
+  filter,
+  onFilterChange,
+  counts,
+  resident,
+  activeCategoriesAvailable,
+  onRefresh,
+  onCreate,
+  onSelectRequest,
+  embedded = false,
+}: {
+  requests: ServiceRequest[]
+  visibleRequests: ServiceRequest[]
+  categories: RequestCategory[]
+  units: RequestUnit[]
+  loading: boolean
+  error: string | null
+  query: string
+  onQueryChange: (query: string) => void
+  filter: StatusFilter
+  onFilterChange: (filter: StatusFilter) => void
+  counts: RequestCounts
+  resident: boolean
+  activeCategoriesAvailable: boolean
+  onRefresh: () => void
+  onCreate: () => void
+  onSelectRequest: (requestId: string) => void
+  embedded?: boolean
+}) {
+  const totalLabel = requests.length === 1 ? "solicitud" : "solicitudes"
+  const statusFilterPills = (
+    <div
+      className="flex flex-wrap items-center gap-1"
+      aria-label="Filtrar solicitudes por estado"
+    >
+      {(["all", "new", "in_progress", "resolved", "closed"] as const).map(
+        (status) => (
+          <Button
+            key={status}
+            type="button"
+            size="sm"
+            variant={filter === status ? "secondary" : "ghost"}
+            aria-pressed={filter === status}
+            onClick={() => onFilterChange(status)}
+          >
+            {status === "all" ? "Todas" : statusLabels[status]}
+            <span className="ml-1 text-xs text-muted-foreground tabular-nums">
+              {counts[status]}
+            </span>
+          </Button>
+        )
+      )}
+    </div>
+  )
+
+  const content = (
+    <>
+      {embedded ? (
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2.5">
+          {statusFilterPills}
+          <span className="text-xs text-muted-foreground tabular-nums">
+            {loading
+              ? "Actualizando listado‚Ä¶"
+              : `${visibleRequests.length} de ${requests.length} ${totalLabel}`}
+          </span>
+        </div>
+      ) : (
+        <div>
+          <FrameHeader className="flex-row flex-wrap items-center justify-between gap-3 p-0">
+            <div className="grid gap-0.5">
+              <FrameTitle>
+                {resident ? "Mis solicitudes" : "Cola de solicitudes"}
+              </FrameTitle>
+              <FrameDescription>
+                {loading
+                  ? "Actualizando listado‚Ä¶"
+                  : `${visibleRequests.length} de ${requests.length} ${totalLabel}`}
+              </FrameDescription>
+            </div>
+            <div className="flex w-full items-center gap-2 sm:w-auto">
+              <div className="relative min-w-0 flex-1 sm:w-64 sm:flex-none">
+                <Search
+                  aria-hidden="true"
+                  className="absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"
+                />
+                <Input
+                  value={query}
+                  onChange={(event) => onQueryChange(event.currentTarget.value)}
+                  placeholder="Buscar solicitudes"
+                  aria-label="Buscar solicitudes"
+                  className="pl-8"
+                />
+              </div>
+            </div>
+          </FrameHeader>
+          <div className="mt-4">{statusFilterPills}</div>
+        </div>
+      )}
+      <div className={embedded ? undefined : "rounded-lg border"}>
+        {error && (
+          <div
+            role="alert"
+            className="flex items-center gap-2 border-b px-4 py-3 text-sm text-destructive"
+          >
+            <CircleAlert aria-hidden="true" className="size-4 shrink-0" />
+            {error}
+            <Button
+              variant="outline"
+              size="sm"
+              className="ml-auto"
+              onClick={onRefresh}
+            >
+              Reintentar
+            </Button>
+          </div>
+        )}
+        {loading && requests.length === 0 ? (
+          <div
+            role="status"
+            className="flex items-center gap-2 p-5 text-sm text-muted-foreground"
+          >
+            <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
+            Cargando solicitudes‚Ä¶
+          </div>
+        ) : visibleRequests.length === 0 ? (
+          <div className="grid justify-items-start gap-3 p-5">
+            <p className="text-sm font-medium">
+              {query || filter !== "all"
+                ? "No hay solicitudes para este filtro."
+                : "Todav√≠a no hay solicitudes."}
+            </p>
+            <p className="text-sm text-muted-foreground">
+              {query || filter !== "all"
+                ? "Cambia el estado o la b√∫squeda para ver otros resultados."
+                : "Registra un caso para iniciar el seguimiento."}
+            </p>
+            {requests.length === 0 && (
+              <Button onClick={onCreate} disabled={!activeCategoriesAvailable}>
+                <Plus aria-hidden="true" />
+                Nueva solicitud
+              </Button>
+            )}
+          </div>
+        ) : (
+          <div className="divide-y">
+            {visibleRequests.map((item) => {
+              const category = categories.find(
+                (entry) => entry.id === item.categoryId
+              )
+              const unit = units.find((entry) => entry.id === item.unitId)
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onSelectRequest(item.id)}
+                  className="flex w-full flex-wrap items-start gap-3 px-4 py-4 text-left transition-colors outline-none hover:bg-muted/40 focus-visible:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <IconTile
+                    variant="soft"
+                    size="sm"
+                    className="mt-0.5"
+                    aria-hidden="true"
+                  >
+                    <ClipboardList />
+                  </IconTile>
+                  <span className="grid min-w-0 flex-1 gap-1">
+                    <span className="flex flex-wrap items-center gap-2">
+                      <span className="truncate text-sm font-medium">
+                        {item.title}
+                      </span>
+                      <Badge
+                        variant={statusVariants[item.status]}
+                        radius="full"
+                      >
+                        {statusLabels[item.status]}
+                      </Badge>
+                    </span>
+                    <span className="line-clamp-2 text-sm text-muted-foreground">
+                      {item.description}
+                    </span>
+                    <span className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                      <span>{category?.name ?? "Categor√≠a"}</span>
+                      {unit && (
+                        <span>
+                          {unit.building} ¬∑ {unit.number}
+                        </span>
+                      )}
+                      <span>
+                        Actualizada {formatRequestDate(item.updatedAt)}
+                      </span>
+                    </span>
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+        )}
+      </div>
+    </>
+  )
+
+  if (embedded) return content
+
+  return (
+    <Frame spacing="sm">
+      <FramePanel className="overflow-hidden p-0">{content}</FramePanel>
+    </Frame>
+  )
+}

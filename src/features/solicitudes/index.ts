@@ -1,2 +1,1 @@
-1ëa¡Ñ1qêmŠ‰ËŠw¶¹×¬ş)İ{l²Ä^¦VœyÈZ¯]şr«×G!j½t
-‰ïz°šz-r‰ïz»Z®¦z{h•Ğ¡j¼"¶Ú–çŸ¢´^¦VœzÚ-Ê—’ÊË^˜(Z¬&§‹\¢{Ş®ÛÚ–ç­¢Ü©y,¬µé‚…ªÄ®º+JÚâ	®²ÖŞ{œ¶\¨ç!j¶œµêå¢x^ÜÈÛÛXÚ]Y\ÔYÙHHœ›ÛH‹‹ØÛÛ\Û™[ËÜÛÛXÚ]Y\Ë\YÙH‚
+export { SolicitudesPage } from "./components/solicitudes-page"

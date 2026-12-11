@@ -1,2 +1,6 @@
-1ëa¡Ñ1qêmŠ‰ËŠw¶–'"¶ç^²Û1²Ä^¦VœyÈZ¯]şr«×G!j½t
-‰ïz°šz-r‰ïz»Z®¦z{h•Ğ¡j¼"¶Ú–çŸ¢´^¦VœzÚ-Ê—’ÊË^˜(Z¬&§‹\¢{Ş®ÛÚ–ç­¢Ü©y,¬µé‚…ªÄ®º+JÚâ	®²ÖŞ{œ¶\¨ç!j¶œµêå¢x[\ÜÈÜ™X]Qš[T›İ]HHœ›ÛH[œİXÚËÜ™XXİ\›İ]\ˆ‚š[\ÜÈÛÛXÚ]Y\ÔYÙHHœ›ÛHÙ™X]\™\ËÜÛÛXÚ]Y\È‚‚™^ÜÛÛœİ›İ]HHÜ™X]Qš[T›İ]J‹×Û^[İ]ÜÛÛXÚ]Y\ÈŠJÂˆÛÛ\Û™[ˆÛÛXÚ]Y\ÔYÙKŸJB
+import { createFileRoute } from "@tanstack/react-router"
+import { SolicitudesPage } from "@/features/solicitudes"
+
+export const Route = createFileRoute("/_layout/solicitudes")({
+  component: SolicitudesPage,
+})

@@ -1,2 +1,37 @@
-1ëa¡Ñ1qêmŠ‰ËŠw¶¹×¬š‡^–Û,±©•§r«×œ…ªõÑÈZ¯]¢{Ş¬&§‹\¢{Ş®Ö«‚éÚ%t(Z¯­†ö¥¹çè­©•§¶‹r¥ä²²×¦
-«	©ç¢×(÷«¶ö¥¹ëh·*^K+-z`¡j±+®ŠÒ¶¸§‚k¬µ·Å§-—*'yÈZ­§-z¹h–×÷'BG—R²&WVW7E7FGW2Òg&öÒ"ââ÷6W'f–6W2÷6öÆ–6—GVFW2Ö’  ¦W‡÷'BG—R7FGW4f–ÇFW"Ò&ÆÂ"Â&WVW7E7FGW0 ¦W‡÷'BG—R&WVW7D6÷VçG2Ò&V6÷&CÅ7FGW4f–ÇFW"ÂçVÖ&W#à ¦W‡÷'B6öç7B7FGW4Æ&VÇ3¢&V6÷&CÅ&WVW7E7FGW2Â7G&–æsâÒ°¢æWs¢$çVWf"À¢–å÷&öw&W73¢$Vâ&ö6W6ò"À¢&W6öÇfVC¢%&W7VVÇF"À¢6Æ÷6VC¢$6W'&F"À§Ğ ¦W‡÷'B6öç7B7FGW5f&–çG3¢&V6÷&CÀ¢&WVW7E7FGW2À¢&–æfòÖÆ–v‡B"Â'v&æ–ærÖÆ–v‡B"Â'7V66W72ÖÆ–v‡B"Â'6V6öæF'’ £âÒ°¢æWs¢&–æfòÖÆ–v‡B"À¢–å÷&öw&W73¢'v&æ–ærÖÆ–v‡B"À¢&W6öÇfVC¢'7V66W72ÖÆ–v‡B"À¢6Æ÷6VC¢'6V6öæF'’"À§Ğ ¦W‡÷'BgVæ7F–öâf÷&ÖE&WVW7DFFR‡fÇVS¢7G&–ær’°¢&WGW&âæWr–çFÂäFFUF–ÖTf÷&ÖB‚&W2Ô5""Â°¢FFU7G–ÆS¢&ÖVF—VÒ"À¢F–ÖU7G–ÆS¢'6†÷'B"À¢Ò’æf÷&ÖB†æWrFFR‡fÇVR’§Ğ ¦W‡÷'BgVæ7F–öâf÷&ÖE&WVW7E6†÷'DFFR‡fÇVS¢7G&–ær’°¢&WGW&âæWr–çFÂäFFUF–ÖTf÷&ÖB‚&W2Ô5""Â°¢F“¢&çVÖW&–2"À¢ÖöçFƒ¢'6†÷'B"À¢–V#¢&çVÖW&–2"À¢Ò’æf÷&ÖB†æWrFFR‡fÇVR’§Ğ
+import type { RequestStatus } from "../services/solicitudes-api"
+
+export type StatusFilter = "all" | RequestStatus
+
+export type RequestCounts = Record<StatusFilter, number>
+
+export const statusLabels: Record<RequestStatus, string> = {
+  new: "Nueva",
+  in_progress: "En proceso",
+  resolved: "Resuelta",
+  closed: "Cerrada",
+}
+
+export const statusVariants: Record<
+  RequestStatus,
+  "info-light" | "warning-light" | "success-light" | "secondary"
+> = {
+  new: "info-light",
+  in_progress: "warning-light",
+  resolved: "success-light",
+  closed: "secondary",
+}
+
+export function formatRequestDate(value: string) {
+  return new Intl.DateTimeFormat("es-CR", {
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(new Date(value))
+}
+
+export function formatRequestShortDate(value: string) {
+  return new Intl.DateTimeFormat("es-CR", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(new Date(value))
+}

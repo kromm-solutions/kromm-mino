@@ -1,2 +1,244 @@
-1ëa¡Ñ1qêmŠ‰ËŠw¶Çœ¶*'¶Ìl±©•§r«×œ…ªõÑÈZ¯]¢{Ş¬&§‹\¢{Ş®Ö«‚éÚ%t(Z¯­†ö¥¹çè­©•§¶‹r¥ä²²×¦
-«	©ç¢×(÷«¶ö¥¹ëh·*^K+-z`¡j±+®ŠÒ¶¸§‚k¬µ·Å§-—*'yÈZ­§-z¹h–×÷'B²W6TVffV7BÂW6TÖVÖòÂW6U7FFRÒg&öÒ'&V7B ¦–×÷'B²w&—fW'F–6ÂÒg&öÒ&ÇV6–FR×&V7B ¦–×÷'B²&FvRÒg&öÒ$ö6ö×öæVçG2÷&WV’ö&FvR ¦–×÷'B²Fö7BÒg&öÒ$ö6ö×öæVçG2÷V’÷Fö7B ¦–×÷'B°¢¶æ&âÀ¢¶æ&ä&ö&BÀ¢¶æ&ä6öÇVÖâÀ¢¶æ&ä6öÇVÖä6öçFVçBÀ¢¶æ&ä—FVÒÀ¢¶æ&ä—FVÔ†æFÆRÀ¢¶æ&ä÷fW&Æ’À¢G—R¶æ&ä6öÖÖ—DÖWFÀ§Òg&öÒ$ö6ö×öæVçG2÷&WV’ö¶æ&â ¦–×÷'BG—R°¢&WVW7D6FVv÷'’À¢&WVW7E7FGW2À¢&WVW7EVæ—BÀ¢6W'f–6U&WVW7BÀ§Òg&öÒ"ââ÷6W'f–6W2÷6öÆ–6—GVFW2Ö’ ¦–×÷'B°¢f÷&ÖE&WVW7E6†÷'DFFRÀ¢7FGW4Æ&VÇ2À¢7FGW5f&–çG2À§Òg&öÒ"ââ÷G—W2÷6öÆ–6—GVFW2ÖÖöFVÂ  ¦6öç7B$ô$Eõ5DEU4U3¢&WVW7E7FGW5µÒÒ°¢&æWr"À¢&–å÷&öw&W72"À¢'&W6öÇfVB"À¢&6Æ÷6VB"À¥Ğ ¦6öç7BÄÄõtTEõE$å4•D”ôå3¢&V6÷&CÅ&WVW7E7FGW2Â&WVW7E7FGW5µÓâÒ°¢æWs¢²&–å÷&öw&W72"Â&6Æ÷6VB%ÒÀ¢–å÷&öw&W73¢²&æWr"Â'&W6öÇfVB"Â&6Æ÷6VB%ÒÀ¢&W6öÇfVC¢²&–å÷&öw&W72"Â&6Æ÷6VB%ÒÀ¢6Æ÷6VC¢²&–å÷&öw&W72%ÒÀ§Ğ ¦gVæ7F–öâw&÷W&WVW7G4'•7FGW2€¢&WVW7G3¢6W'f–6U&WVW7EµĞ¢“¢&V6÷&CÇ7G&–ærÂ6W'f–6U&WVW7EµÓâ°¢6öç7Bw&÷WVC¢&V6÷&CÇ7G&–ærÂ6W'f–6U&WVW7EµÓâÒ°¢æWs¢µÒÀ¢–å÷&öw&W73¢µÒÀ¢&W6öÇfVC¢µÒÀ¢6Æ÷6VC¢µÒÀ¢Ğ¢f÷"†6öç7B—FVÒöb&WVW7G2’°¢–b„ö&¦V7Bæ†4÷vâ†w&÷WVBÂ—FVÒç7FGW2’’°¢w&÷WVE¶—FVÒç7FGW5ÒçW6‚†—FVÒ¢Ğ¢Ğ¢&WGW&âw&÷WV@§Ğ ¦–çFW&f6R&WVW7D¶æ&å6V7F–öå&÷2°¢&WVW7G3¢6W'f–6U&WVW7EµĞ¢6FVv÷&–W3¢&WVW7D6FVv÷'•µĞ¢Væ—G3¢&WVW7EVæ—EµĞ¢6äÖævS¢&ööÆVà¢öå6VÆV7E&WVW7C¢‡&WVW7D–C¢7G&–ær’Óâfö–@¢öäÖ÷fU7FGW3¢‡&WVW7D–C¢7G&–ærÂæW‡E7FGW3¢&WVW7E7FGW2’Óâ&öÖ—6SÇfö–Cà§Ğ ¦W‡÷'BgVæ7F–öâ&WVW7D¶æ&å6V7F–öâ‡°¢&WVW7G2À¢6FVv÷&–W2À¢Væ—G2À¢6äÖævRÀ¢öå6VÆV7E&WVW7BÀ¢öäÖ÷fU7FGW2À§Ó¢&WVW7D¶æ&å6V7F–öå&÷2’°¢6öç7B¶6öÇVÖç2Â6WD6öÇVÖç5ÒÒW6U7FFSÅ&V6÷&CÇ7G&–ærÂ6W'f–6U&WVW7EµÓãâ‚‚’Óà¢w&÷W&WVW7G4'•7FGW2‡&WVW7G2¢ ¢W6TVffV7B‚‚’Óâ°¢6WD6öÇVÖç2†w&÷W&WVW7G4'•7FGW2‡&WVW7G2’¢ÒÂ·&WVW7G5Ò ¢6öç7B6FVv÷'”ÖÒW6TÖVÖò€¢‚’ÓâæWrÖ†6FVv÷&–W2æÖ‚†VçG'’’Óâ¶VçG'’æ–BÂVçG'’ææÖUÒ’’À¢¶6FVv÷&–W5Ğ¢¢6öç7BVæ—DÖÒW6TÖVÖò€¢‚’Óà¢æWrÖ€¢Væ—G2æÖ‚†VçG'’’Óâ¶VçG'’æ–BÂG¶VçG'’æ'V–ÆF–æwÒ+rG¶VçG'’æçVÖ&W'ÖÒ¢’À¢·Væ—G5Ğ¢¢6öç7B&WVW7DÖÒW6TÖVÖò€¢‚’ÓâæWrÖ‡&WVW7G2æÖ‚†VçG'’’Óâ¶VçG'’æ–BÂVçG'•Ò’’À¢·&WVW7G5Ğ¢ ¢7–æ2gVæ7F–öâ†æFÆT6öÖÖ—B€¢æW‡D6öÇVÖç3¢&V6÷&CÇ7G&–ærÂ6W'f–6U&WVW7EµÓâÀ¢ÖWF¢¶æ&ä6öÖÖ—DÖWFÅ6W'f–6U&WVW7Cà¢’°¢–b‚6äÖævRÇÂÖWFæ¶–æBÓÒ&—FVÒ"’°¢6WD6öÇVÖç2†ÖWFç&Wf–÷W5fÇVR¢&WGW&à¢Ğ¢–b†ÖWFæ7F—fT6öçF–æW"ÓÓÒÖWFæ÷fW$6öçF–æW"’&WGW&à¢6öç7BF&vWD6öÇVÖâÒæW‡D6öÇVÖç5¶ÖWFæ÷fW$6öçF–æW%Ò0¢6W'f–6U&WVW7EµÒÂVæFVf–æV@¢6öç7BÖ÷fVD—FVÒÒF&vWD6öÇVÖãòå¶ÖWFæ÷fW$–æFW…Ğ¢–b‚Ö÷fVD—FVÒ’&WGW&à ¢6öç7Bg&öÕ7FGW2ÒÖWFæ7F—fT6öçF–æW"2&WVW7E7FGW0¢6öç7BæW‡E7FGW2ÒÖWFæ÷fW$6öçF–æW"2&WVW7E7FGW0¢–b‚ÄÄõtTEõE$å4•D”ôå5¶g&öÕ7FGW5Òæ–æ6ÇVFW2†æW‡E7FGW2’’°¢6WD6öÇVÖç2†ÖWFç&Wf–÷W5fÇVR¢6öç7BÆÆ÷vVDæÖW2ÒÄÄõtTEõE$å4•D”ôå5¶g&öÕ7FGW5Ğ¢æÖ‚‡7FGW2’Óâ7FGW4Æ&VÇ5·7FGW5Ò¢æ¦ö–â‚"ò"¢Fö7BæFB‡°¢F—FÆS¢%G&ç6–6œ;6âæòW&Ö—F–F"À¢FW67&—F–öã¢FW6FRG·7FGW4Æ&VÇ5¶g&öÕ7FGW5×Ò6öÆòVVFW26"G¶ÆÆ÷vVDæÖW7ÒæÀ¢G—S¢&–æfò"À¢Ò¢&WGW&à¢Ğ¢G'’°¢v—BöäÖ÷fU7FGW2†Ö÷fVD—FVÒæ–BÂæW‡E7FGW2¢Ò6F6‚°¢6WD6öÇVÖç2†ÖWFç&Wf–÷W5fÇVR¢Ğ¢Ğ ¢&WGW&â€¢Ä¶æ&ãÅ6W'f–6U&WVW7Cà¢fÇVS×¶6öÇVÖç7Ğ¢öåfÇVT6†ævS×·6WD6öÇVÖç7Ğ¢öåfÇVT6öÖÖ—C×²†æW‡D6öÇVÖç2ÂÖWF’Óà¢fö–B†æFÆT6öÖÖ—B†æW‡D6öÇVÖç2ÂÖWF¢Ğ¢vWD—FVÕfÇVS×²†—FVÒ’Óâ—FVÒæ–GĞ¢à¢Ä¶æ&ä&ö&B6Æ74æÖSÒ&w&–BÖ6öÇ2ÓvÓ2ÖC¦w&–BÖ6öÇ2Ó"†Ã¦w&–BÖ6öÇ2ÓB#à¢´$ô$Eõ5DEU4U2æÖ‚‡7FGW2’Óâ°¢6öç7B—FV×2Ò6öÇVÖç5·7FGW5ÒóòµĞ¢&WGW&â€¢Ä¶æ&ä6öÇVÖà¢¶W“×·7FGW7Ğ¢fÇVS×·7FGW7Ğ¢6Æ74æÖSÒ&fÆW‚Ö–âÖ‚Ós"fÆW‚Ö6öÂvÓ"ãR&÷VæFVB×†Â&÷&FW"&rÖ×WFVBó3Ó2 ¢à¢ÆF—b6Æ74æÖSÒ&fÆW‚—FV×2Ö6VçFW"§W7F–g’Ö&WGvVVâvÓ"‚Ó#à¢ÆF—b6Æ74æÖSÒ&fÆW‚—FV×2Ö6VçFW"vÓ"#à¢Ä&FvRf&–çC×·7FGW5f&–çG5·7FGW5×Ò&F—W3Ò&gVÆÂ#à¢·7FGW4Æ&VÇ5·7FGW5×Ğ¢Âô&FvSà¢ÂöF—cà¢Ç7â6Æ74æÖSÒ'FW‡B×‡2föçBÖÖVF—VÒFW‡BÖ×WFVBÖf÷&Vw&÷VæBF'VÆ"ÖçV×2#à¢¶—FV×2æÆVæwF‡Ğ¢Â÷7ãà¢ÂöF—cà ¢Ä¶æ&ä6öÇVÖä6öçFVçBfÇVS×·7FGW7Ò6Æ74æÖSÒ&Ö–âÖ‚ÓC‚vÓ"#à¢¶—FV×2æÆVæwF‚ÓÓÒò€¢ÆF—b6Æ74æÖSÒ&fÆW‚fÆW‚Ó—FV×2Ö6VçFW"§W7F–g’Ö6VçFW"&÷VæFVBÖÆr&rÖ×WFVBó#ÓBFW‡BÖ6VçFW"FW‡B×‡2FW‡BÖ×WFVBÖf÷&Vw&÷VæB#à¢6–â6öÆ–6—GVFW2Vâ·7FGW4Æ&VÇ5·7FGW5ÒçFôÆ÷vW$66R‚—Ğ¢ÂöF—cà¢’¢€¢—FV×2æÖ‚†—FVÒ’Óâ°¢6öç7B6FVv÷'”Æ&VÂĞ¢6FVv÷'”ÖævWB†—FVÒæ6FVv÷'”–B’óò$6FVv÷,:Ö ¢6öç7BVæ—DÆ&VÂÒ—FVÒçVæ—D–@¢òVæ—DÖævWB†—FVÒçVæ—D–B¢¢çVÆÀ ¢&WGW&â€¢Ä¶æ&ä—FVĞ¢¶W“×¶—FVÒæ–GĞ¢fÇVS×¶—FVÒæ–GĞ¢F—6&ÆVC×²6äÖævWĞ¢6Æ74æÖSÒ'&÷VæFVBÖÆr&÷&FW"&rÖ6&BÓ26†F÷r×‡2G&ç6—F–öâÖ6öÆ÷'2†÷fW#¦&÷&FW"Öf÷&Vw&÷VæBó# ¢à¢ÆF—b6Æ74æÖSÒ&fÆW‚—FV×2×7F'BvÓ"#à¢¶6äÖævRbb€¢Ä¶æ&ä—FVÔ†æFÆR6Æ74æÖSÒ&×BÓãR6‡&–æ²ÓFW‡BÖ×WFVBÖf÷&Vw&÷VæBós†÷fW#§FW‡BÖf÷&Vw&÷VæB#à¢Äw&—fW'F–6À¢6Æ74æÖSÒ'6—¦RÓB ¢&–Ö†–FFVãÒ'G'VR ¢óà¢Âô¶æ&ä—FVÔ†æFÆSà¢—Ğ¢Æ'WGFöà¢G—SÒ&'WGFöâ ¢öä6Æ–6³×²‚’Óâöå6VÆV7E&WVW7B†—FVÒæ–B—Ğ¢6Æ74æÖSÒ&fÆW‚Ö–â×rÓfÆW‚ÓfÆW‚Ö6öÂvÓãRFW‡BÖÆVgB÷WFÆ–æRÖæöæRfö7W2×f—6–&ÆS§&–ærÓ"fö7W2×f—6–&ÆS§&–ær×&–ær ¢à¢Ç7â6Æ74æÖSÒ&Æ–æRÖ6Æ×Ó"FW‡B×6ÒÆVF–ær×6çVrföçBÖÖVF—VÒFW‡BÖf÷&Vw&÷VæB#à¢¶—FVÒçF—FÆWĞ¢Â÷7ãà¢Ç7â6Æ74æÖSÒ&Æ–æRÖ6Æ×Ó"FW‡B×‡2ÆVF–ær×&VÆ†VBFW‡BÖ×WFVBÖf÷&Vw&÷VæB#à¢¶—FVÒæFW67&—F–öçĞ¢Â÷7ãà¢Ç7â6Æ74æÖSÒ&fÆW‚—FV×2Ö6VçFW"§W7F–g’Ö&WGvVVâvÓ"&÷&FW"×B&÷&FW"Ö&÷&FW"ócBÓ"FW‡BÕ³…ÒFW‡BÖ×WFVBÖf÷&Vw&÷VæB#à¢Ç7â6Æ74æÖSÒ&fÆW‚Ö–â×rÓ—FV×2Ö6VçFW"vÓãRG'Væ6FR#à¢Ç7â6Æ74æÖSÒ'6‡&–æ²Ó&÷VæFVB&rÖ×WFVB‚ÓãR’ÓãRföçBÖÖVF—VÒFW‡BÖf÷&Vw&÷VæBóƒR#à¢¶6FVv÷'”Æ&VÇĞ¢Â÷7ãà¢·Væ—DÆ&VÂbb€¢Ç7â6Æ74æÖSÒ'G'Væ6FR#ç·Væ—DÆ&VÇÓÂ÷7ãà¢—Ğ¢Â÷7ãà¢Ç7â6Æ74æÖSÒ'6‡&–æ²ÓF'VÆ"ÖçV×2#à¢¶f÷&ÖE&WVW7E6†÷'DFFR†—FVÒçWFFVDB—Ğ¢Â÷7ãà¢Â÷7ãà¢Âö'WGFöãà¢ÂöF—cà¢Âô¶æ&ä—FVÓà¢¢Ò¢—Ğ¢Âô¶æ&ä6öÇVÖä6öçFVçCà¢Âô¶æ&ä6öÇVÖãà¢¢Ò—Ğ¢Âô¶æ&ä&ö&Cà ¢Ä¶æ&ä÷fW&Æ“à¢²‡²fÇVRÒ’Óâ°¢6öç7B—FVÒÒ&WVW7DÖævWB…7G&–ær‡fÇVR’¢–b‚—FVÒ’&WGW&âçVÆÀ¢&WGW&â€¢ÆF—b6Æ74æÖSÒ'rÓs"&÷VæFVBÖÆr&÷&FW"&rÖ6&BÓ26†F÷rÖÆr#à¢Ç6Æ74æÖSÒ&Æ–æRÖ6Æ×ÓFW‡B×6ÒföçBÖÖVF—VÒ#ç¶—FVÒçF—FÆWÓÂ÷à¢Ç6Æ74æÖSÒ&×BÓÆ–æRÖ6Æ×Ó"FW‡B×‡2FW‡BÖ×WFVBÖf÷&Vw&÷VæB#à¢¶—FVÒæFW67&—F–öçĞ¢Â÷à¢ÂöF—cà¢¢×Ğ¢Âô¶æ&ä÷fW&Æ“à¢Âô¶æ&ãà¢§Ğ 
+import { useEffect, useMemo, useState } from "react"
+import { GripVertical } from "lucide-react"
+import { Badge } from "@/components/reui/badge"
+import { toast } from "@/components/ui/toast"
+import {
+  Kanban,
+  KanbanBoard,
+  KanbanColumn,
+  KanbanColumnContent,
+  KanbanItem,
+  KanbanItemHandle,
+  KanbanOverlay,
+  type KanbanCommitMeta,
+} from "@/components/reui/kanban"
+import type {
+  RequestCategory,
+  RequestStatus,
+  RequestUnit,
+  ServiceRequest,
+} from "../services/solicitudes-api"
+import {
+  formatRequestShortDate,
+  statusLabels,
+  statusVariants,
+} from "../types/solicitudes-model"
+
+const BOARD_STATUSES: RequestStatus[] = [
+  "new",
+  "in_progress",
+  "resolved",
+  "closed",
+]
+
+const ALLOWED_TRANSITIONS: Record<RequestStatus, RequestStatus[]> = {
+  new: ["in_progress", "closed"],
+  in_progress: ["new", "resolved", "closed"],
+  resolved: ["in_progress", "closed"],
+  closed: ["in_progress"],
+}
+
+function groupRequestsByStatus(
+  requests: ServiceRequest[]
+): Record<string, ServiceRequest[]> {
+  const grouped: Record<string, ServiceRequest[]> = {
+    new: [],
+    in_progress: [],
+    resolved: [],
+    closed: [],
+  }
+  for (const item of requests) {
+    if (Object.hasOwn(grouped, item.status)) {
+      grouped[item.status].push(item)
+    }
+  }
+  return grouped
+}
+
+interface RequestKanbanSectionProps {
+  requests: ServiceRequest[]
+  categories: RequestCategory[]
+  units: RequestUnit[]
+  canManage: boolean
+  onSelectRequest: (requestId: string) => void
+  onMoveStatus: (requestId: string, nextStatus: RequestStatus) => Promise<void>
+}
+
+export function RequestKanbanSection({
+  requests,
+  categories,
+  units,
+  canManage,
+  onSelectRequest,
+  onMoveStatus,
+}: RequestKanbanSectionProps) {
+  const [columns, setColumns] = useState<Record<string, ServiceRequest[]>>(() =>
+    groupRequestsByStatus(requests)
+  )
+
+  useEffect(() => {
+    setColumns(groupRequestsByStatus(requests))
+  }, [requests])
+
+  const categoryMap = useMemo(
+    () => new Map(categories.map((entry) => [entry.id, entry.name])),
+    [categories]
+  )
+  const unitMap = useMemo(
+    () =>
+      new Map(
+        units.map((entry) => [entry.id, `${entry.building} Â· ${entry.number}`])
+      ),
+    [units]
+  )
+  const requestMap = useMemo(
+    () => new Map(requests.map((entry) => [entry.id, entry])),
+    [requests]
+  )
+
+  async function handleCommit(
+    nextColumns: Record<string, ServiceRequest[]>,
+    meta: KanbanCommitMeta<ServiceRequest>
+  ) {
+    if (!canManage || meta.kind !== "item") {
+      setColumns(meta.previousValue)
+      return
+    }
+    if (meta.activeContainer === meta.overContainer) return
+    const targetColumn = nextColumns[meta.overContainer] as
+      ServiceRequest[] | undefined
+    const movedItem = targetColumn?.[meta.overIndex]
+    if (!movedItem) return
+
+    const fromStatus = meta.activeContainer as RequestStatus
+    const nextStatus = meta.overContainer as RequestStatus
+    if (!ALLOWED_TRANSITIONS[fromStatus].includes(nextStatus)) {
+      setColumns(meta.previousValue)
+      const allowedNames = ALLOWED_TRANSITIONS[fromStatus]
+        .map((status) => statusLabels[status])
+        .join(" o ")
+      toast.add({
+        title: "TransiciÃ³n no permitida",
+        description: `Desde ${statusLabels[fromStatus]} solo puedes pasar a ${allowedNames}.`,
+        type: "info",
+      })
+      return
+    }
+    try {
+      await onMoveStatus(movedItem.id, nextStatus)
+    } catch {
+      setColumns(meta.previousValue)
+    }
+  }
+
+  return (
+    <Kanban<ServiceRequest>
+      value={columns}
+      onValueChange={setColumns}
+      onValueCommit={(nextColumns, meta) =>
+        void handleCommit(nextColumns, meta)
+      }
+      getItemValue={(item) => item.id}
+    >
+      <KanbanBoard className="grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
+        {BOARD_STATUSES.map((status) => {
+          const items = columns[status] ?? []
+          return (
+            <KanbanColumn
+              key={status}
+              value={status}
+              className="flex min-h-72 flex-col gap-2.5 rounded-xl border bg-muted/30 p-3"
+            >
+              <div className="flex items-center justify-between gap-2 px-1">
+                <div className="flex items-center gap-2">
+                  <Badge variant={statusVariants[status]} radius="full">
+                    {statusLabels[status]}
+                  </Badge>
+                </div>
+                <span className="text-xs font-medium text-muted-foreground tabular-nums">
+                  {items.length}
+                </span>
+              </div>
+
+              <KanbanColumnContent value={status} className="min-h-48 gap-2">
+                {items.length === 0 ? (
+                  <div className="flex flex-1 items-center justify-center rounded-lg bg-muted/20 p-4 text-center text-xs text-muted-foreground">
+                    Sin solicitudes en {statusLabels[status].toLowerCase()}
+                  </div>
+                ) : (
+                  items.map((item) => {
+                    const categoryLabel =
+                      categoryMap.get(item.categoryId) ?? "CategorÃ­a"
+                    const unitLabel = item.unitId
+                      ? unitMap.get(item.unitId)
+                      : null
+
+                    return (
+                      <KanbanItem
+                        key={item.id}
+                        value={item.id}
+                        disabled={!canManage}
+                        className="rounded-lg border bg-card p-3 shadow-xs transition-colors hover:border-foreground/20"
+                      >
+                        <div className="flex items-start gap-2">
+                          {canManage && (
+                            <KanbanItemHandle className="mt-0.5 shrink-0 text-muted-foreground/70 hover:text-foreground">
+                              <GripVertical
+                                className="size-4"
+                                aria-hidden="true"
+                              />
+                            </KanbanItemHandle>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => onSelectRequest(item.id)}
+                            className="flex min-w-0 flex-1 flex-col gap-1.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          >
+                            <span className="line-clamp-2 text-sm leading-snug font-medium text-foreground">
+                              {item.title}
+                            </span>
+                            <span className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                              {item.description}
+                            </span>
+                            <span className="flex items-center justify-between gap-2 border-t border-border/60 pt-2 text-[11px] text-muted-foreground">
+                              <span className="flex min-w-0 items-center gap-1.5 truncate">
+                                <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 font-medium text-foreground/85">
+                                  {categoryLabel}
+                                </span>
+                                {unitLabel && (
+                                  <span className="truncate">{unitLabel}</span>
+                                )}
+                              </span>
+                              <span className="shrink-0 tabular-nums">
+                                {formatRequestShortDate(item.updatedAt)}
+                              </span>
+                            </span>
+                          </button>
+                        </div>
+                      </KanbanItem>
+                    )
+                  })
+                )}
+              </KanbanColumnContent>
+            </KanbanColumn>
+          )
+        })}
+      </KanbanBoard>
+
+      <KanbanOverlay>
+        {({ value }) => {
+          const item = requestMap.get(String(value))
+          if (!item) return null
+          return (
+            <div className="w-72 rounded-lg border bg-card p-3 shadow-lg">
+              <p className="line-clamp-1 text-sm font-medium">{item.title}</p>
+              <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">
+                {item.description}
+              </p>
+            </div>
+          )
+        }}
+      </KanbanOverlay>
+    </Kanban>
+  )
+}
