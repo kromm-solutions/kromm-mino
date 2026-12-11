@@ -5,7 +5,6 @@ import {
   useLocation,
 } from "@tanstack/react-router"
 import { useCallback, useEffect, useState, type CSSProperties } from "react"
-import { cn } from "cn"
 import { authClient } from "@/api/auth-client"
 import { AppHeader } from "@/components/app-shell/app-header"
 import { AppSidebar } from "@/components/app-shell/app-sidebar"
@@ -19,6 +18,7 @@ import {
   Sidebar,
   SidebarInset,
   SidebarProvider,
+  SidebarTrigger,
   useSidebar,
 } from "@/components/ui/sidebar"
 import { ScrollArea } from "@/components/ui/scroll-area"
@@ -92,7 +92,7 @@ function AppLayout() {
     <CondominiumProvider>
       <SidebarDesignProvider>
         <SidebarProvider
-          className="relative h-dvh overflow-hidden"
+          className="relative h-dvh flex-col overflow-hidden [--app-header-height:--spacing(12)]"
           style={{ "--sidebar-width": `${width}px` } as CSSProperties}
         >
           <SidebarPanels
@@ -130,26 +130,28 @@ function SidebarPanels({
           if (!nextOpen && isMobile) setOpenMobile(false)
         }}
       />
-      <Sidebar
-        collapsible="icon"
-        variant={mode === "modern" ? "inset" : "sidebar"}
-      >
-        <AppSidebar
-          onOpenSettings={openSettings}
-          user={user}
-          isPlatformAdmin={isPlatformAdmin}
-        />
-      </Sidebar>
-      <SidebarInset>
-        <header className="h-12 shrink-0 border-b">
-          <div className={cn("flex h-full w-full items-center pr-2 pl-4")}>
-            <AppHeader />
-          </div>
-        </header>
-        <ScrollArea className="min-h-0 flex-1">
-          <Outlet />
-        </ScrollArea>
-      </SidebarInset>
+      <header className="flex h-(--app-header-height) w-full shrink-0 items-center gap-2 border-b bg-background pr-2 pl-4">
+        <SidebarTrigger className="shrink-0 md:hidden" />
+        <AppHeader />
+      </header>
+      <div className="flex min-h-0 flex-1">
+        <Sidebar
+          collapsible="icon"
+          variant={mode === "modern" ? "inset" : "sidebar"}
+          className="top-(--app-header-height) h-auto"
+        >
+          <AppSidebar
+            onOpenSettings={openSettings}
+            user={user}
+            isPlatformAdmin={isPlatformAdmin}
+          />
+        </Sidebar>
+        <SidebarInset className="min-w-0">
+          <ScrollArea className="min-h-0 flex-1">
+            <Outlet />
+          </ScrollArea>
+        </SidebarInset>
+      </div>
     </>
   )
 }
