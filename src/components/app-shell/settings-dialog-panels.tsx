@@ -5,7 +5,7 @@ import { RequestCategorySettings } from "./request-category-settings"
 import { MemberSettings } from "./member-settings"
 import { GeneralSettings } from "./general-settings"
 import { CondominiumSettings } from "./condominium-settings"
-import { settingsSections } from "./settings-sections"
+import { settingsSections } from "@/components/app-shell/settings-sections"
 
 export function SettingsDialogPanels({
   activeSection,
@@ -14,33 +14,48 @@ export function SettingsDialogPanels({
   activeSection: string
   open: boolean
 }) {
-  return settingsSections.map(({ value, label, description }) => (
+  return settingsSections.map((section) => (
     <TabsContent
-      key={value}
-      value={value}
+      key={section.value}
+      value={section.value}
       className="m-0 min-h-full min-w-0 flex-1"
     >
-      <section className="flex min-h-full flex-1 flex-col gap-6 p-4 sm:p-6">
-        <header className="flex flex-col gap-1">
-          <h2 className="font-heading text-lg font-semibold tracking-tight">
-            {label}
-          </h2>
-          <p className="text-sm text-muted-foreground">{description}</p>
-        </header>
-        {value === "requests" ? (
-          <RequestCategorySettings active={open && activeSection === value} />
-        ) : value === "members" ? (
-          <MemberSettings active={open && activeSection === value} />
-        ) : value === "reservations" ? (
-          <ReservationSettings active={open && activeSection === value} />
-        ) : value === "parking" ? (
-          <ParkingSettings active={open && activeSection === value} />
-        ) : value === "general" ? (
-          <GeneralSettings />
-        ) : (
-          <CondominiumSettings />
-        )}
-      </section>
+      <SettingsSection
+        section={section}
+        active={open && activeSection === section.value}
+      />
     </TabsContent>
   ))
+}
+
+export function SettingsSection({
+  section: { value, label, description },
+  active,
+}: {
+  section: (typeof settingsSections)[number]
+  active: boolean
+}) {
+  return (
+    <section className="flex min-h-full min-w-0 flex-1 flex-col gap-6 p-4 sm:p-6">
+      <header className="flex flex-col gap-1">
+        <h2 className="font-heading text-lg font-semibold tracking-tight">
+          {label}
+        </h2>
+        <p className="text-sm text-muted-foreground">{description}</p>
+      </header>
+      {value === "requests" ? (
+        <RequestCategorySettings active={active} />
+      ) : value === "members" ? (
+        <MemberSettings active={active} />
+      ) : value === "reservations" ? (
+        <ReservationSettings active={active} />
+      ) : value === "parking" ? (
+        <ParkingSettings active={active} />
+      ) : value === "general" ? (
+        <GeneralSettings />
+      ) : (
+        <CondominiumSettings />
+      )}
+    </section>
+  )
 }

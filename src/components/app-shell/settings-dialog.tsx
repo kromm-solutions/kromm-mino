@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import { Link } from "@tanstack/react-router"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import {
   Dialog,
@@ -6,7 +7,7 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import {
   Sidebar,
@@ -55,13 +56,19 @@ export function SettingsDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="top-0 left-0 grid h-dvh max-h-dvh w-screen max-w-none translate-x-0 translate-y-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)] gap-0 overflow-hidden rounded-none p-0 sm:max-w-none md:top-1/2 md:left-1/2 md:h-[min(44rem,calc(100dvh-2rem))] md:w-[min(64rem,calc(100vw-2rem))] md:max-w-none md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-xl">
-        <header className="flex shrink-0 items-center border-b px-4 py-3 pr-12 md:px-6">
+        <header className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b px-4 py-3 pr-12 md:pl-6">
           <div className="flex flex-col gap-1">
             <DialogTitle>Ajustes</DialogTitle>
             <DialogDescription>
               Configuración del condominio y sus operaciones.
             </DialogDescription>
           </div>
+          <Link
+            to="/configuracion"
+            className={buttonVariants({ variant: "ghost", size: "sm" })}
+          >
+            Abrir página de ajustes
+          </Link>
         </header>
         <SidebarProvider className="h-full min-h-0 w-full items-stretch gap-0">
           <Sidebar
