@@ -17,8 +17,8 @@ import {
 } from "lucide-react"
 import { AccountMenu } from "@/components/app-shell/account-menu"
 import { useCondominium } from "@/components/app-shell/condominium-context"
-import { listReservations } from "@/components/reservas/reservas-api"
-import { listRequests } from "@/components/solicitudes/solicitudes-api"
+import { listReservations } from "@/features/reservas/services/reservas-api"
+import { listRequests } from "@/features/solicitudes/services/solicitudes-api"
 import {
   Collapsible,
   CollapsibleContent,

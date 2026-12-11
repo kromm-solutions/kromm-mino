@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router"
-import { SettingsDialog } from "@/components/app-shell/settings-dialog"
+import { SettingsDialog } from "@/features/settings"
 
 export const Route = createFileRoute("/_layout/configuracion")({
   component: SettingsRoute,
