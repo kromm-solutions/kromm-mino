@@ -1,0 +1,26 @@
+name: Solicitud de mejora (Feature)
+description: Propón una mejora o capacidad nueva alineada con el roadmap de Krommino.
+title: "[Feat] "
+labels: [enhancement, needs-triage]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Necesidad o problema
+      description: Qué problema operativo o administrativo resuelve esta propuesta.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Solución propuesta
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Criterios de aceptación
+      placeholder: |
+        - [ ] ...
+    validations:
+      required: true

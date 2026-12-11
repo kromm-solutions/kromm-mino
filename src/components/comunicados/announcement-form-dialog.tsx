@@ -160,7 +160,9 @@ export function AnnouncementFormDialog({
               value={status}
             >
               <SelectTrigger className="w-full" size="sm">
-                <SelectValue />
+                <SelectValue>
+                  {() => (status === "published" ? "Publicada" : "Borrador")}
+                </SelectValue>
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="draft">Borrador</SelectItem>

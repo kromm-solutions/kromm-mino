@@ -1,9 +1,23 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { LoaderCircle, Plus, Users } from "lucide-react"
+import { Plus, Users } from "lucide-react"
 import { useCondominium } from "@/components/app-shell/condominium-context"
-import { Frame, FramePanel } from "@/components/reui/frame"
+import { PageEmpty } from "@/components/app-shell/page-empty"
+import {
+  PageHeader,
+  PageHeaderActions,
+  PageHeaderContent,
+  PageHeaderDescription,
+  PageHeaderTitle,
+} from "@/components/app-shell/page-header"
+import { PageLayout } from "@/components/app-shell/page-layout"
+import { PageLoading } from "@/components/app-shell/page-loading"
 import { IconTile } from "@/components/reui/icon-tile"
 import { Button } from "@/components/ui/button"
+import {
+  EmptyDescription,
+  EmptyHeader,
+  EmptyTitle,
+} from "@/components/ui/empty"
 import { CommitteeDirectory } from "./committee-directory"
 import { CommitteeFormDialog } from "./committee-form-dialog"
 import { CommitteeManagementDialog } from "./committee-management-dialog"
@@ -105,59 +119,47 @@ export function ComitesPage() {
 
   if (condominiumsLoading) {
     return (
-      <div className="mx-auto grid min-h-64 w-full max-w-6xl place-items-center p-4 sm:p-6 lg:p-8">
-        <p
-          role="status"
-          className="flex items-center gap-2 text-sm text-muted-foreground"
-        >
-          <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
-          Cargando tu espacio…
-        </p>
-      </div>
+      <PageLayout>
+        <PageLoading>Cargando tu espacio…</PageLoading>
+      </PageLayout>
     )
   }
 
   if (!activeCondominiumId) {
     return (
-      <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 lg:p-8">
-        <Frame>
-          <FramePanel className="grid justify-items-start gap-4">
+      <PageLayout>
+        <PageEmpty>
+          <EmptyHeader className="items-start">
             <IconTile variant="frame" size="lg" aria-hidden="true">
               <Users />
             </IconTile>
-            <div className="grid gap-1">
-              <h1 className="text-xl font-semibold tracking-tight">
-                Aún no hay un condominio seleccionado
-              </h1>
-              <p className="text-sm text-muted-foreground">
-                {condominiumError ??
-                  "Selecciona un condominio para revisar sus comités."}
-              </p>
-            </div>
-          </FramePanel>
-        </Frame>
-      </div>
+            <EmptyTitle>Aún no hay un condominio seleccionado</EmptyTitle>
+            <EmptyDescription>
+              {condominiumError ??
+                "Selecciona un condominio para revisar sus comités."}
+            </EmptyDescription>
+          </EmptyHeader>
+        </PageEmpty>
+      </PageLayout>
     )
   }
 
   if (!canManage) {
     return (
-      <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 lg:p-8">
-        <Frame>
-          <FramePanel className="grid justify-items-start gap-3">
+      <PageLayout>
+        <PageEmpty>
+          <EmptyHeader className="items-start">
             <IconTile variant="frame" size="lg" aria-hidden="true">
               <Users />
             </IconTile>
-            <div className="grid gap-1">
-              <h1 className="text-xl font-semibold tracking-tight">Comités</h1>
-              <p className="text-sm text-muted-foreground">
-                Solo propietarios y administradores pueden consultar y gestionar
-                los comités.
-              </p>
-            </div>
-          </FramePanel>
-        </Frame>
-      </div>
+            <EmptyTitle>Comités</EmptyTitle>
+            <EmptyDescription>
+              Solo propietarios y administradores pueden consultar y gestionar
+              los comités.
+            </EmptyDescription>
+          </EmptyHeader>
+        </PageEmpty>
+      </PageLayout>
     )
   }
 
@@ -167,27 +169,24 @@ export function ComitesPage() {
 
   return (
     <>
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 sm:p-6 lg:p-8">
-        <header className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex items-start gap-3">
-            <IconTile variant="frame" size="lg" aria-hidden="true">
-              <Users />
-            </IconTile>
-            <div className="grid gap-0.5">
-              <h1 className="text-2xl font-semibold tracking-tight">Comités</h1>
-              <p className="text-sm text-muted-foreground">
-                Participación y acceso a informes de {activeCondominium?.name}.
-              </p>
-            </div>
-          </div>
-          <Button
-            onClick={() => setFormOpen(true)}
-            disabled={owners.length === 0}
-          >
-            <Plus aria-hidden="true" />
-            Crear comité
-          </Button>
-        </header>
+      <PageLayout>
+        <PageHeader>
+          <PageHeaderContent>
+            <PageHeaderTitle>Comités</PageHeaderTitle>
+            <PageHeaderDescription>
+              Participación y acceso a informes de {activeCondominium?.name}.
+            </PageHeaderDescription>
+          </PageHeaderContent>
+          <PageHeaderActions>
+            <Button
+              onClick={() => setFormOpen(true)}
+              disabled={owners.length === 0}
+            >
+              <Plus aria-hidden="true" />
+              Crear comité
+            </Button>
+          </PageHeaderActions>
+        </PageHeader>
 
         <CommitteeSummary total={committees.length} active={activeCount} />
 
@@ -203,7 +202,7 @@ export function ComitesPage() {
           onCreate={() => setFormOpen(true)}
           onSelect={(committee) => setSelectedCommitteeId(committee.id)}
         />
-      </div>
+      </PageLayout>
 
       <CommitteeFormDialog
         open={formOpen}

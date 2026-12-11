@@ -10,7 +10,7 @@ import { cn } from "cn"
  */
 const frameVariants = cva(
   [
-    "relative flex flex-col gap-(--frame-gap) rounded-(--frame-radius) bg-muted/50 px-(--frame-px) py-(--frame-py)",
+    "relative flex min-w-0 flex-col gap-(--frame-gap) rounded-(--frame-radius) bg-muted/50 px-(--frame-px) py-(--frame-py)",
     // Each rung is the radius that style's own shadcn Card resolves through, so
     // a Frame and a Card side by side agree. lyra/sera are 0px, NOT
     // var(--radius-none): no such token exists, and it only reached 0 by being
@@ -106,7 +106,7 @@ function FramePanel({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-(--frame-panel-radius) border border-(--frame-panel-border-color) bg-(--frame-panel-bg) bg-clip-padding shadow-xs",
+        "relative min-w-0 overflow-hidden rounded-(--frame-panel-radius) border border-(--frame-panel-border-color) bg-(--frame-panel-bg) bg-clip-padding shadow-xs",
         /* `fit` sizes the panel to its content; otherwise it grows to fill
            the frame. */
         !fit && "grow",

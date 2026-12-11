@@ -3,12 +3,14 @@ import { PageEmpty } from "@/components/app-shell/page-empty"
 import { PageLayout } from "@/components/app-shell/page-layout"
 import { PageLoading } from "@/components/app-shell/page-loading"
 import { PageNotice } from "@/components/app-shell/page-notice"
+import { Badge } from "@/components/reui/badge"
+import { IconTile } from "@/components/reui/icon-tile"
 import {
   EmptyDescription,
   EmptyHeader,
   EmptyTitle,
 } from "@/components/ui/empty"
-import { IconTile } from "@/components/reui/icon-tile"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { InvitationDirectory } from "./invitation-directory"
 import { MemberDialogs } from "./member-dialogs"
 import { MemberDirectory } from "./member-directory"
@@ -66,6 +68,23 @@ export function MiembrosPage() {
     )
   }
 
+  const tabsControl = (
+    <TabsList>
+      <TabsTrigger value="members">
+        Miembros
+        <Badge variant="secondary" radius="full" size="xs">
+          {directory.members.length}
+        </Badge>
+      </TabsTrigger>
+      <TabsTrigger value="invitations">
+        Invitaciones
+        <Badge variant="secondary" radius="full" size="xs">
+          {invitations.invitations.length}
+        </Badge>
+      </TabsTrigger>
+    </TabsList>
+  )
+
   return (
     <PageLayout>
       <MemberHeader
@@ -74,8 +93,18 @@ export function MiembrosPage() {
       />
       {notice && <PageNotice>{notice}</PageNotice>}
       <MemberSummary members={directory.members} seats={directory.seats} />
-      <MemberDirectory {...directory} />
-      <InvitationDirectory {...invitations} />
+      <Tabs defaultValue="members">
+        <TabsContent value="members" className="mt-0">
+          <MemberDirectory {...directory} tabsSlot={tabsControl} />
+        </TabsContent>
+        <TabsContent value="invitations" className="mt-0">
+          <InvitationDirectory
+            {...invitations}
+            onAddMember={directory.onAddMember}
+            tabsSlot={tabsControl}
+          />
+        </TabsContent>
+      </Tabs>
       <MemberDialogs
         form={dialogs.form}
         units={{ ...dialogs.units, condominiumId: context.condominiumId }}

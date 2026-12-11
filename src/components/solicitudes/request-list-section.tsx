@@ -3,7 +3,6 @@ import {
   ClipboardList,
   LoaderCircle,
   Plus,
-  RefreshCw,
   Search,
 } from "lucide-react"
 import { Badge } from "@/components/reui/badge"
@@ -67,71 +66,75 @@ export function RequestListSection({
   onSelectRequest: (requestId: string) => void
   embedded?: boolean
 }) {
+  const totalLabel = requests.length === 1 ? "solicitud" : "solicitudes"
+  const statusFilterPills = (
+    <div
+      className="flex flex-wrap items-center gap-1"
+      aria-label="Filtrar solicitudes por estado"
+    >
+      {(["all", "new", "in_progress", "resolved", "closed"] as const).map(
+        (status) => (
+          <Button
+            key={status}
+            type="button"
+            size="sm"
+            variant={filter === status ? "secondary" : "ghost"}
+            aria-pressed={filter === status}
+            onClick={() => onFilterChange(status)}
+          >
+            {status === "all" ? "Todas" : statusLabels[status]}
+            <span className="ml-1 text-xs text-muted-foreground tabular-nums">
+              {counts[status]}
+            </span>
+          </Button>
+        )
+      )}
+    </div>
+  )
+
   const content = (
     <>
-      <div className={embedded ? "border-b px-4 py-3" : undefined}>
-        <FrameHeader className="flex flex-wrap items-center justify-between gap-3 p-0">
-          <div className="grid gap-0.5">
-            <FrameTitle>
-              {resident ? "Mis solicitudes" : "Cola de solicitudes"}
-            </FrameTitle>
-            <FrameDescription>
-              {loading
-                ? "Actualizando listado…"
-                : `${visibleRequests.length} de ${requests.length} solicitudes`}
-            </FrameDescription>
-          </div>
-          <div className="flex w-full items-center gap-2 sm:w-auto">
-            <div className="relative min-w-0 flex-1 sm:w-64 sm:flex-none">
-              <Search
-                aria-hidden="true"
-                className="absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"
-              />
-              <Input
-                value={query}
-                onChange={(event) => onQueryChange(event.currentTarget.value)}
-                placeholder="Buscar solicitudes"
-                aria-label="Buscar solicitudes"
-                className="pl-8"
-              />
-            </div>
-            <Button
-              variant="outline"
-              size="icon"
-              aria-label="Actualizar solicitudes"
-              onClick={onRefresh}
-              disabled={loading}
-            >
-              <RefreshCw
-                aria-hidden="true"
-                className={loading ? "animate-spin" : undefined}
-              />
-            </Button>
-          </div>
-        </FrameHeader>
-        <div
-          className="mt-4 flex flex-wrap gap-2"
-          aria-label="Filtrar solicitudes por estado"
-        >
-          {(["all", "new", "in_progress", "resolved", "closed"] as const).map(
-            (status) => (
-              <Button
-                key={status}
-                type="button"
-                size="sm"
-                variant={filter === status ? "secondary" : "outline"}
-                aria-pressed={filter === status}
-                onClick={() => onFilterChange(status)}
-              >
-                {status === "all" ? "Todas" : statusLabels[status]}
-                <span className="ml-1 text-muted-foreground tabular-nums">
-                  {counts[status]}
-                </span>
-              </Button>
-            )
-          )}
+      {embedded ? (
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2.5">
+          {statusFilterPills}
+          <span className="text-xs text-muted-foreground tabular-nums">
+            {loading
+              ? "Actualizando listado…"
+              : `${visibleRequests.length} de ${requests.length} ${totalLabel}`}
+          </span>
         </div>
-      </div>
+      ) : (
+        <div>
+          <FrameHeader className="flex-row flex-wrap items-center justify-between gap-3 p-0">
+            <div className="grid gap-0.5">
+              <FrameTitle>
+                {resident ? "Mis solicitudes" : "Cola de solicitudes"}
+              </FrameTitle>
+              <FrameDescription>
+                {loading
+                  ? "Actualizando listado…"
+                  : `${visibleRequests.length} de ${requests.length} ${totalLabel}`}
+              </FrameDescription>
+            </div>
+            <div className="flex w-full items-center gap-2 sm:w-auto">
+              <div className="relative min-w-0 flex-1 sm:w-64 sm:flex-none">
+                <Search
+                  aria-hidden="true"
+                  className="absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"
+                />
+                <Input
+                  value={query}
+                  onChange={(event) => onQueryChange(event.currentTarget.value)}
+                  placeholder="Buscar solicitudes"
+                  aria-label="Buscar solicitudes"
+                  className="pl-8"
+                />
+              </div>
+            </div>
+          </FrameHeader>
+          <div className="mt-4">{statusFilterPills}</div>
+        </div>
+      )}
       <div className={embedded ? undefined : "rounded-lg border"}>
         {error && (
           <div
