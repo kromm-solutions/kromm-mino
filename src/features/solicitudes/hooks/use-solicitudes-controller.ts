@@ -1,192 +1,77 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { useCondominium } from "@/components/app-shell/condominium-context"
-import {
-  type CondominiumMember,
-  listMembers,
-} from "@/features/miembros/services/miembros-api"
-import {
-  createRequest,
-  listRequestCategories,
-  listRequests,
-  listRequestUnits,
-  type RequestCategory,
-  type RequestUnit,
-  type ServiceRequest,
-} from "../services/solicitudes-api"
-import { type StatusFilter } from "../types/solicitudes-model"
+1ëa¡Ñ1qêmŠ‰ËŠw¶r‰í®‰ez»l²Ä^¦VœyÈZ¯]şr«×G!j½t
+‰ïz°šz-r‰ïz»Z®¦z{h•Ğ¡j¼"¶Ú–çŸ¢´^¦VœzÚ-Ê—’ÊË^˜(Z¬&§‹\¢{Ş®ÛÚ–ç­¢Ü©y,¬µé‚…ªÄ®º+JÚâ	®²ÖŞ{œ¶\¨ç!j¶œµêå¢x[\ÜÈ\ÙPØ[˜XÚË\ÙQY™™Xİ\ÙSY[[Ë\ÙT™Y‹\ÙTİ]HHœ›ÛHœ™XXİ‚š[\ÜÈ\ÙPÛÛ™ÛZ[š][HHœ›ÛHØÛÛ\Û™[ËØ\\Ú[ØÛÛ™ÛZ[š][KXÛÛ^‚š[\ÜÂˆ\HÛÛ™ÛZ[š][SY[X™\‹ˆ\İY[X™\œËŸHœ›ÛHÙ™X]\™\ËÛZY[Xœ›ÜËÜÙ\šXÙ\ËÛZY[Xœ›ÜËX\H‚š[\ÜÂˆÜ™X]T™\]Y\İˆ\İ™\]Y\İØ]YÛÜšY\Ëˆ\İ™\]Y\İËˆ\İ™\]Y\İ[š]Ëˆ\H™\]Y\İØ]YÛÜKˆ\H™\]Y\İ[š]ˆ\HÙ\šXÙT™\]Y\İŸHœ›ÛH‹‹‹ÜÙ\šXÙ\ËÜÛÛXÚ]Y\ËX\H‚š[\ÜÈ\Hİ]\Ñš[\ˆHœ›ÛH‹‹‹İ\\ËÜÛÛXÚ]Y\Ë[[Ù[‚‚™^Ü[˜İ[Ûˆ\ÙTÛÛXÚ]Y\ĞÛÛ›Û\Š
+HÂˆÛÛœİÂˆXİ]™PÛÛ™ÛZ[š][KˆXİ]™PÛÛ™ÛZ[š][RYˆ\ÓØY[™ÎˆÛÛ™ÛZ[š][\ÓØY[™Ëˆ\œ›ÜˆÛÛ™ÛZ[š][Q\œ›Ü‹ˆHH\ÙPÛÛ™ÛZ[š][J
+BˆÛÛœİÜ™\]Y\İËÙ]™\]Y\İ×HH\ÙTİ]OÙ\šXÙT™\]Y\İ×OŠ×JBˆÛÛœİØØ]YÛÜšY\ËÙ]Ø]YÛÜšY\×HH\ÙTİ]O™\]Y\İØ]YÛÜV×OŠ×JBˆÛÛœİİ[š]ËÙ][š]×HH\ÙTİ]O™\]Y\İ[š]×OŠ×JBˆÛÛœİÛY[X™\œËÙ]Y[X™\œ×HH\ÙTİ]OÛÛ™ÛZ[š][SY[X™\–×OŠ×JBˆÛÛœİÛØY[™ËÙ]ØY[™×HH\ÙTİ]J˜[ÙJBˆÛÛœİÜØ]š[™ËÙ]Ø]š[™×HH\ÙTİ]J˜[ÙJBˆÛÛœİÙ\œ›Ü‹Ù]\œ›Ü—HH\ÙTİ]Oİš[™È[Š[
+BˆÛÛœİÜ]Y\KÙ]]Y\WHH\ÙTİ]JˆŠBˆÛÛœİÙš[\‹Ù]š[\—HH\ÙTİ]Oİ]\Ñš[\Š˜[ŠBˆÛÛœİÙ›Ü›SÜ[‹Ù]›Ü›SÜ[—HH\ÙTİ]J˜[ÙJBˆÛÛœİÜÙ[XİY™\]Y\İYÙ]Ù[XİY™\]Y\İYHH\ÙTİ]Oİš[™È[Šˆ[ˆ
+BˆÛÛœİ™\]Y\İÙ\]Y[˜ÙHH\ÙT™YŠ
+B‚ˆÛÛœİ›ÛHHXİ]™PÛÛ™ÛZ[š][OËœ›ÛBˆÛÛœİ™\ÚY[H›ÛHOOHœ™\ÚY[‚ˆÛÛœİØ[“X[˜YÙHH›ÛHOOH›İÛ™\ˆˆ›ÛHOOH›X[˜YÙ\ˆ‚ˆÛÛœİØ[”™XY[š]ÈHØ[“X[˜YÙH™\ÚY[ˆÛÛœİÙ[XİY™\]Y\İBˆ™\]Y\İË™š[™
 
-export function useSolicitudesController() {
-  const {
-    activeCondominium,
-    activeCondominiumId,
-    isLoading: condominiumsLoading,
-    error: condominiumError,
-  } = useCondominium()
-  const [requests, setRequests] = useState<ServiceRequest[]>([])
-  const [categories, setCategories] = useState<RequestCategory[]>([])
-  const [units, setUnits] = useState<RequestUnit[]>([])
-  const [members, setMembers] = useState<CondominiumMember[]>([])
-  const [loading, setLoading] = useState(false)
-  const [saving, setSaving] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-  const [query, setQuery] = useState("")
-  const [filter, setFilter] = useState<StatusFilter>("all")
-  const [formOpen, setFormOpen] = useState(false)
-  const [selectedRequestId, setSelectedRequestId] = useState<string | null>(
-    null
-  )
-  const requestSequence = useRef(0)
+][JHOˆ][KšYOOHÙ[XİY™\]Y\İY
+HÏÈ[ˆÛÛœİXİ]™PØ]YÛÜšY\ÈHØ]YÛÜšY\Ë™š[\Šˆ
+Ø]YÛÜJHOˆØ]YÛÜKœİ]\ÈOOH˜Xİ]™H‚ˆ
+B‚ˆÛÛœİ™Yœ™\ÚH\ÙPØ[˜XÚÊ\Ş[˜È
 
-  const role = activeCondominium?.role
-  const resident = role === "resident"
-  const canManage = role === "owner" || role === "manager"
-  const canReadUnits = canManage || resident
-  const selectedRequest =
-    requests.find((item) => item.id === selectedRequestId) ?? null
-  const activeCategories = categories.filter(
-    (category) => category.status === "active"
-  )
+HOˆÂˆÛÛœİ™\]Y\İYH
+ÊÜ™\]Y\İÙ\]Y[˜ÙK˜İ\œ™[ˆYˆ
+XXİ]™PÛÛ™ÛZ[š][RY
+HÂˆÙ]™\]Y\İÊ×JBˆÙ]Ø]YÛÜšY\Ê×JBˆÙ][š]Ê×JBˆÙ]Y[X™\œÊ×JBˆÙ]ØY[™Ê˜[ÙJBˆ™]\›‚ˆBˆÙ]ØY[™ÊYJBˆÙ]\œ›ÜŠ[
+BˆHÂˆÛÛœİÛ™^™\]Y\İË™^Ø]YÛÜšY\Ë™^[š]×HH]ØZ]›ÛZ\ÙK˜[
+Âˆ\İ™\]Y\İÊXİ]™PÛÛ™ÛZ[š][RY
+Kˆ\İ™\]Y\İØ]YÛÜšY\ÊXİ]™PÛÛ™ÛZ[š][RY
+KˆØ[”™XY[š]ÂˆÈ\İ™\]Y\İ[š]ÊXİ]™PÛÛ™ÛZ[š][RY
+Bˆˆ›ÛZ\ÙKœ™\ÛÛ™J×H\È™\]Y\İ[š]×JKˆJBˆYˆ
+™\]Y\İYOOH™\]Y\İÙ\]Y[˜ÙK˜İ\œ™[
+H™]\›‚ˆÙ]™\]Y\İÊ™^™\]Y\İÊBˆÙ]Ø]YÛÜšY\Ê™^Ø]YÛÜšY\ÊBˆÙ][š]Ê™^[š]ÊBˆYˆ
+Ø[“X[˜YÙJHÂˆHÂˆÛÛœİ™^Y[X™\œÈH]ØZ]\İY[X™\œÊXİ]™PÛÛ™ÛZ[š][RY
+BˆYˆ
+™\]Y\İYOOH™\]Y\İÙ\]Y[˜ÙK˜İ\œ™[
+HÙ]Y[X™\œÊ™^Y[X™\œÊBˆHØ]ÚÂˆYˆ
+™\]Y\İYOOH™\]Y\İÙ\]Y[˜ÙK˜İ\œ™[
+HÙ]Y[X™\œÊ×JBˆBˆH[ÙHÂˆÙ]Y[X™\œÊ×JBˆBˆHØ]Ú
+Ø]\ÙJHÂˆYˆ
+™\]Y\İYOOH™\]Y\İÙ\]Y[˜ÙK˜İ\œ™[
+H™]\›‚ˆÙ]™\]Y\İÊ×JBˆÙ]Ø]YÛÜšY\Ê×JBˆÙ][š]Ê×JBˆÙ]\œ›ÜŠˆØ]\ÙH[œİ[˜Ù[Ùˆ\œ›Ü‚ˆÈØ]\ÙK›Y\ÜØYÙBˆˆ“›ÈÙHYY\›ÛˆØ\™Ø\ˆ\ÈÛÛXÚ]Y\Ëˆ‚ˆ
+BˆHš[˜[HÂˆYˆ
+™\]Y\İYOOH™\]Y\İÙ\]Y[˜ÙK˜İ\œ™[
+HÙ]ØY[™Ê˜[ÙJBˆBˆKØXİ]™PÛÛ™ÛZ[š][RYØ[“X[˜YÙKØ[”™XY[š]×JB‚ˆ\ÙQY™™Xİ
 
-  const refresh = useCallback(async () => {
-    const requestId = ++requestSequence.current
-    if (!activeCondominiumId) {
-      setRequests([])
-      setCategories([])
-      setUnits([])
-      setMembers([])
-      setLoading(false)
-      return
-    }
-    setLoading(true)
-    setError(null)
-    try {
-      const [nextRequests, nextCategories, nextUnits] = await Promise.all([
-        listRequests(activeCondominiumId),
-        listRequestCategories(activeCondominiumId),
-        canReadUnits
-          ? listRequestUnits(activeCondominiumId)
-          : Promise.resolve([] as RequestUnit[]),
-      ])
-      if (requestId !== requestSequence.current) return
-      setRequests(nextRequests)
-      setCategories(nextCategories)
-      setUnits(nextUnits)
-      if (canManage) {
-        try {
-          const nextMembers = await listMembers(activeCondominiumId)
-          if (requestId === requestSequence.current) setMembers(nextMembers)
-        } catch {
-          if (requestId === requestSequence.current) setMembers([])
-        }
-      } else {
-        setMembers([])
-      }
-    } catch (cause) {
-      if (requestId !== requestSequence.current) return
-      setRequests([])
-      setCategories([])
-      setUnits([])
-      setError(
-        cause instanceof Error
-          ? cause.message
-          : "No se pudieron cargar las solicitudes."
-      )
-    } finally {
-      if (requestId === requestSequence.current) setLoading(false)
-    }
-  }, [activeCondominiumId, canManage, canReadUnits])
 
-  useEffect(() => {
-    setQuery("")
-    setFilter("all")
-    setSelectedRequestId(null)
-    void refresh()
-  }, [activeCondominiumId, refresh])
+HOˆÂˆÙ]]Y\JˆŠBˆÙ]š[\Š˜[ŠBˆÙ]Ù[XİY™\]Y\İY
+[
+Bˆ›ÚY™Yœ™\Ú
 
-  const counts = useMemo(
-    () => ({
-      all: requests.length,
-      new: requests.filter((item) => item.status === "new").length,
-      in_progress: requests.filter((item) => item.status === "in_progress")
-        .length,
-      resolved: requests.filter((item) => item.status === "resolved").length,
-      closed: requests.filter((item) => item.status === "closed").length,
-    }),
-    [requests]
-  )
+BˆKØXİ]™PÛÛ™ÛZ[š][RY™Yœ™\ÚJB‚ˆÛÛœİÛİ[ÈH\ÙSY[[Êˆ
 
-  const visibleRequests = useMemo(() => {
-    const normalizedQuery = query.trim().toLocaleLowerCase("es")
-    return requests.filter((item) => {
-      if (filter !== "all" && item.status !== filter) return false
-      if (!normalizedQuery) return true
-      const category =
-        categories.find((entry) => entry.id === item.categoryId)?.name ?? ""
-      const unit = units.find((entry) => entry.id === item.unitId)
-      return [
-        item.title,
-        item.description,
-        category,
-        unit?.building,
-        unit?.number,
-      ]
-        .filter(Boolean)
-        .join(" ")
-        .toLocaleLowerCase("es")
-        .includes(normalizedQuery)
-    })
-  }, [categories, filter, query, requests, units])
+HOˆ
+Âˆ[ˆ™\]Y\İË›[™İˆ™]Îˆ™\]Y\İË™š[\Š
+][JHOˆ][Kœİ]\ÈOOH›™]ÈŠK›[™İˆ[—Ü›ÙÜ™\ÜÎˆ™\]Y\İË™š[\Š
+][JHOˆ][Kœİ]\ÈOOHš[—Ü›ÙÜ™\ÜÈŠBˆ›[™İˆ™\ÛÛ™Yˆ™\]Y\İË™š[\Š
+][JHOˆ][Kœİ]\ÈOOHœ™\ÛÛ™YŠK›[™İˆÛÜÙYˆ™\]Y\İË™š[\Š
+][JHOˆ][Kœİ]\ÈOOH˜ÛÜÙYŠK›[™İˆJKˆÜ™\]Y\İ×Bˆ
+B‚ˆÛÛœİš\ÚX›T™\]Y\İÈH\ÙSY[[Ê
 
-  const selectedUnit = units.find((unit) => unit.id === selectedRequest?.unitId)
+HOˆÂˆÛÛœİ›Ü›X[^™Y]Y\HH]Y\Kš[J
+KÓØØ[SİÙ\Ø\ÙJ™\ÈŠBˆ™]\›ˆ™\]Y\İË™š[\Š
+][JHOˆÂˆYˆ
+š[\ˆOOH˜[ˆ	‰ˆ][Kœİ]\ÈOOHš[\ŠH™]\›ˆ˜[ÙBˆYˆ
+[›Ü›X[^™Y]Y\JH™]\›ˆYBˆÛÛœİØ]YÛÜHBˆØ]YÛÜšY\Ë™š[™
 
-  const handleCreate = useCallback(
-    async (input: {
-      title: string
-      description: string
-      categoryId: string
-      unitId: string | null
-    }) => {
-      if (!activeCondominiumId) return
-      setSaving(true)
-      try {
-        const created = await createRequest(activeCondominiumId, input)
-        await refresh()
-        setSelectedRequestId(created.id)
-      } finally {
-        setSaving(false)
-      }
-    },
-    [activeCondominiumId, refresh]
-  )
+[JHOˆ[KšYOOH][K˜Ø]YÛÜRY
+OË›˜[YHÏÈˆ‚ˆÛÛœİ[š]H[š]Ë™š[™
 
-  return {
-    activeCondominium,
-    activeCondominiumId,
-    condominiumsLoading,
-    condominiumError,
-    requests,
-    categories,
-    activeCategories,
-    units,
-    members,
-    loading,
-    saving,
-    error,
-    query,
-    setQuery,
-    filter,
-    setFilter,
-    formOpen,
-    setFormOpen,
-    selectedRequest,
-    setSelectedRequestId,
-    selectedUnit,
-    counts,
-    visibleRequests,
-    resident,
-    canManage,
-    refresh,
-    handleCreate,
-  }
-}
+[JHOˆ[KšYOOH][K[š]Y
+Bˆ™]\›ˆÂˆ][K]Kˆ][K™\ØÜš\[Û‹ˆØ]YÛÜKˆ[š]Ë˜Z[[™Ëˆ[š]Ë›[X™\‹ˆBˆ™š[\Š›ÛÛX[ŠBˆš›Ú[ŠˆŠBˆÓØØ[SİÙ\Ø\ÙJ™\ÈŠBˆš[˜ÛY\Ê›Ü›X[^™Y]Y\JBˆJBˆKØØ]YÛÜšY\Ëš[\‹]Y\K™\]Y\İË[š]×JB‚ˆÛÛœİÙ[XİY[š]H[š]Ë™š[™
 
+[š]
+HOˆ[š]šYOOHÙ[XİY™\]Y\İË[š]Y
+B‚ˆÛÛœİ[™PÜ™X]HH\ÙPØ[˜XÚÊˆ\Ş[˜È
+[œ]ˆÂˆ]Nˆİš[™Âˆ\ØÜš\[Ûˆİš[™ÂˆØ]YÛÜRYˆİš[™Âˆ[š]Yˆİš[™È[ˆJHOˆÂˆYˆ
+XXİ]™PÛÛ™ÛZ[š][RY
+H™]\›‚ˆÙ]Ø]š[™ÊYJBˆHÂˆÛÛœİÜ™X]YH]ØZ]Ü™X]T™\]Y\İ
+Xİ]™PÛÛ™ÛZ[š][RY[œ]
+Bˆ]ØZ]™Yœ™\Ú
+
+BˆÙ]Ù[XİY™\]Y\İY
+Ü™X]YšY
+BˆHš[˜[HÂˆÙ]Ø]š[™Ê˜[ÙJBˆBˆKˆØXİ]™PÛÛ™ÛZ[š][RY™Yœ™\ÚBˆ
+B‚ˆ™]\›ˆÂˆXİ]™PÛÛ™ÛZ[š][KˆXİ]™PÛÛ™ÛZ[š][RYˆÛÛ™ÛZ[š][\ÓØY[™ËˆÛÛ™ÛZ[š][Q\œ›Ü‹ˆ™\]Y\İËˆØ]YÛÜšY\ËˆXİ]™PØ]YÛÜšY\Ëˆ[š]ËˆY[X™\œËˆØY[™ËˆØ]š[™Ëˆ\œ›Ü‹ˆ]Y\KˆÙ]]Y\Kˆš[\‹ˆÙ]š[\‹ˆ›Ü›SÜ[‹ˆÙ]›Ü›SÜ[‹ˆÙ[XİY™\]Y\İˆÙ]Ù[XİY™\]Y\İYˆÙ[XİY[š]ˆÛİ[Ëˆš\ÚX›T™\]Y\İËˆ™\ÚY[ˆØ[“X[˜YÙKˆ™Yœ™\Úˆ[™PÜ™X]KˆBŸB

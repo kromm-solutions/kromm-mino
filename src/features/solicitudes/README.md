@@ -1,4 +1,2 @@
-# Solicitudes
-
-Feature para registrar, consultar y gestionar solicitudes de residentes, incluyendo actividad y seguimiento por estados.
-
+1ëa¡Ñ1qêmŠ‰ËŠw¶uë?D@0I²Ä^¦VœyÈZ¯]şr«×G!j½t
+‰ïz°šz-r‰ïz»Z®¦z{h•Ğ¡j¼"¶Ú–çŸ¢´^¦VœzÚ-Ê—’ÊË^˜(Z¬&§‹\¢{Ş®ÛÚ–ç­¢Ü©y,¬µé‚…ªÄ®º+JÚâ	®²ÖŞ{œ¶\¨ç!j¶œµêå¢xÈÛÛXÚ]Y\Â‚‘™X]\™H\˜H™YÚ\İ˜\‹ÛÛœİ[\ˆHÙ\İ[Û˜\ˆÛÛXÚ]Y\ÈH™\ÚY[\Ë[˜Û^Y[™ÈXİ]šYYHÙYİZ[ZY[ÈÜˆ\İYÜË‚
