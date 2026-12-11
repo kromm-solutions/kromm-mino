@@ -93,7 +93,9 @@ export function RequestCategorySettings({ active }: { active: boolean }) {
               Equipo responsable
               <Select
                 value={group}
-                onValueChange={(value) => setGroup(value as typeof group)}
+                onValueChange={(value) => {
+                  if (value) setGroup(value)
+                }}
               >
                 <SelectTrigger className="w-full">
                   <SelectValue>
