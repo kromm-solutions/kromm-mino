@@ -156,7 +156,7 @@ function SidebarPanels({
         />
       </Sidebar>
       <SidebarInset className="min-w-0">
-        <header className="h-12 shrink-0 border-b">
+        <header className="sticky top-0 z-20 h-12 shrink-0 border-b bg-background">
           <div
             className={cn(
               "flex h-full w-full items-center gap-2 pr-2 pl-3 sm:pl-4"
