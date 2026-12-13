@@ -1,0 +1,3 @@
+[submodule "docs/analisis"]
+	path = docs/analisis
+	url = https://github.com/kromm-solutions/kromm-mino-analisis.git
