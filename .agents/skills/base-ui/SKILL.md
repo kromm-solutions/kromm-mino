@@ -7,6 +7,8 @@ description: Build and refine Krommino interfaces with the installed Base UI pri
 
 Use this skill for UI implementation in this repository. Follow the repository's `AGENTS.md`, feature boundaries, and existing design system. Base UI provides behavior and accessibility; Krommino's shadcn components provide the visual system.
 
+Do not confuse Base UI with the separate `ui-sdk` package: `.agents/skills/ui-sdk/SKILL.md` applies only when the project or task uses `@ui-sdk/*`, not to `@base-ui/react`.
+
 ## Inspect before building
 
 1. Read the relevant feature and route composition, then inspect `src/components/ui/`, `src/components/reui/`, and shared app-shell components for existing building blocks.
