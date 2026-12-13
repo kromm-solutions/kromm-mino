@@ -14,6 +14,10 @@ The five canonical triage labels, each label string equal to its role name: `nee
 
 Single-context layout: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
 
+### Base UI
+
+For frontend work under `src/`, follow `.agents/skills/base-ui/SKILL.md`. This is the project guide for the installed `@base-ui/react` primitives, their shadcn wrappers, ReUI, and the design system. The separate `.agents/skills/ui-sdk/SKILL.md` covers `@ui-sdk/*` and does not apply to Base UI unless a task explicitly uses that library.
+
 ## AI software factory
 
 Follow `docs/agents/software-factory.md` for issue readiness, isolated task work, verification, and human handoff. Run `pnpm factory:check` before handing off code changes. Agents may prepare branches and pull requests; a human owns merge and deployment decisions.
