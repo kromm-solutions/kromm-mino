@@ -19,8 +19,8 @@ import {
   TimelineTitle,
 } from "@/components/reui/timeline"
 import { Skeleton } from "@/components/ui/skeleton"
-import { formatRequestDate, statusLabels } from "../types/solicitudes-model"
-import type { RequestActivity } from "../services/solicitudes-api"
+import { formatRequestDate, statusLabels } from "../lib/solicitudes-model"
+import type { RequestActivity } from "@/components/solicitudes/solicitudes-api"
 
 export function RequestActivitySection({
   activity,

@@ -1,4 +1,4 @@
-import type { RequestStatus } from "../services/solicitudes-api"
+import type { RequestStatus } from "@/components/solicitudes/solicitudes-api"
 
 export type StatusFilter = "all" | RequestStatus
 
@@ -25,13 +25,5 @@ export function formatRequestDate(value: string) {
   return new Intl.DateTimeFormat("es-CR", {
     dateStyle: "medium",
     timeStyle: "short",
-  }).format(new Date(value))
-}
-
-export function formatRequestShortDate(value: string) {
-  return new Intl.DateTimeFormat("es-CR", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
   }).format(new Date(value))
 }

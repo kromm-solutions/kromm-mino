@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react"
 import { GripVertical } from "lucide-react"
 import { Badge } from "@/components/reui/badge"
-import { toast } from "@/components/ui/toast"
 import {
   Kanban,
   KanbanBoard,
@@ -17,12 +16,12 @@ import type {
   RequestStatus,
   RequestUnit,
   ServiceRequest,
-} from "../services/solicitudes-api"
+} from "@/components/solicitudes/solicitudes-api"
 import {
-  formatRequestShortDate,
+  formatRequestDate,
   statusLabels,
   statusVariants,
-} from "../types/solicitudes-model"
+} from "../lib/solicitudes-model"
 
 const BOARD_STATUSES: RequestStatus[] = [
   "new",
@@ -30,13 +29,6 @@ const BOARD_STATUSES: RequestStatus[] = [
   "resolved",
   "closed",
 ]
-
-const ALLOWED_TRANSITIONS: Record<RequestStatus, RequestStatus[]> = {
-  new: ["in_progress", "closed"],
-  in_progress: ["new", "resolved", "closed"],
-  resolved: ["in_progress", "closed"],
-  closed: ["in_progress"],
-}
 
 function groupRequestsByStatus(
   requests: ServiceRequest[]
@@ -110,20 +102,7 @@ export function RequestKanbanSection({
     const movedItem = targetColumn?.[meta.overIndex]
     if (!movedItem) return
 
-    const fromStatus = meta.activeContainer as RequestStatus
     const nextStatus = meta.overContainer as RequestStatus
-    if (!ALLOWED_TRANSITIONS[fromStatus].includes(nextStatus)) {
-      setColumns(meta.previousValue)
-      const allowedNames = ALLOWED_TRANSITIONS[fromStatus]
-        .map((status) => statusLabels[status])
-        .join(" o ")
-      toast.add({
-        title: "Transición no permitida",
-        description: `Desde ${statusLabels[fromStatus]} solo puedes pasar a ${allowedNames}.`,
-        type: "info",
-      })
-      return
-    }
     try {
       await onMoveStatus(movedItem.id, nextStatus)
     } catch {
@@ -162,7 +141,7 @@ export function RequestKanbanSection({
 
               <KanbanColumnContent value={status} className="min-h-48 gap-2">
                 {items.length === 0 ? (
-                  <div className="flex flex-1 items-center justify-center rounded-lg bg-muted/20 p-4 text-center text-xs text-muted-foreground">
+                  <div className="flex flex-1 items-center justify-center rounded-lg border border-dashed p-4 text-center text-xs text-muted-foreground">
                     Sin solicitudes en {statusLabels[status].toLowerCase()}
                   </div>
                 ) : (
@@ -182,7 +161,7 @@ export function RequestKanbanSection({
                       >
                         <div className="flex items-start gap-2">
                           {canManage && (
-                            <KanbanItemHandle className="mt-0.5 shrink-0 text-muted-foreground/70 hover:text-foreground">
+                            <KanbanItemHandle className="mt-0.5 shrink-0 text-muted-foreground hover:text-foreground">
                               <GripVertical
                                 className="size-4"
                                 aria-hidden="true"
@@ -194,23 +173,19 @@ export function RequestKanbanSection({
                             onClick={() => onSelectRequest(item.id)}
                             className="flex min-w-0 flex-1 flex-col gap-1.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
                           >
-                            <span className="line-clamp-2 text-sm leading-snug font-medium text-foreground">
+                            <span className="line-clamp-2 text-sm font-medium text-foreground">
                               {item.title}
                             </span>
-                            <span className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                            <span className="line-clamp-2 text-xs text-muted-foreground">
                               {item.description}
                             </span>
-                            <span className="flex items-center justify-between gap-2 border-t border-border/60 pt-2 text-[11px] text-muted-foreground">
-                              <span className="flex min-w-0 items-center gap-1.5 truncate">
-                                <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 font-medium text-foreground/85">
-                                  {categoryLabel}
-                                </span>
-                                {unitLabel && (
-                                  <span className="truncate">{unitLabel}</span>
-                                )}
+                            <span className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-1 text-[11px] text-muted-foreground">
+                              <span className="rounded bg-muted px-1.5 py-0.5 font-medium text-foreground/80">
+                                {categoryLabel}
                               </span>
-                              <span className="shrink-0 tabular-nums">
-                                {formatRequestShortDate(item.updatedAt)}
+                              {unitLabel && <span>{unitLabel}</span>}
+                              <span className="ms-auto tabular-nums">
+                                {formatRequestDate(item.updatedAt)}
                               </span>
                             </span>
                           </button>

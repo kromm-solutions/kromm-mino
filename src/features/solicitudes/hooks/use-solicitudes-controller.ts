@@ -3,7 +3,7 @@ import { useCondominium } from "@/components/app-shell/condominium-context"
 import {
   type CondominiumMember,
   listMembers,
-} from "@/features/miembros/services/miembros-api"
+} from "@/components/miembros/miembros-api"
 import {
   createRequest,
   listRequestCategories,
@@ -12,8 +12,8 @@ import {
   type RequestCategory,
   type RequestUnit,
   type ServiceRequest,
-} from "../services/solicitudes-api"
-import { type StatusFilter } from "../types/solicitudes-model"
+} from "@/components/solicitudes/solicitudes-api"
+import { type StatusFilter } from "../lib/solicitudes-model"
 
 export function useSolicitudesController() {
   const {
