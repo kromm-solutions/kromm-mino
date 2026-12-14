@@ -16,12 +16,12 @@ import type {
   RequestStatus,
   RequestUnit,
   ServiceRequest,
-} from "./solicitudes-api"
+} from "@/components/solicitudes/solicitudes-api"
 import {
   formatRequestDate,
   statusLabels,
   statusVariants,
-} from "./solicitudes-model"
+} from "../lib/solicitudes-model"
 
 const BOARD_STATUSES: RequestStatus[] = [
   "new",

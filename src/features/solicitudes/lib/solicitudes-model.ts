@@ -1,4 +1,4 @@
-import type { RequestStatus } from "./solicitudes-api"
+import type { RequestStatus } from "@/components/solicitudes/solicitudes-api"
 
 export type StatusFilter = "all" | RequestStatus
 

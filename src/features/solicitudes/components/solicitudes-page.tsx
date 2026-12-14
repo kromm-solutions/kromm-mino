@@ -31,9 +31,12 @@ import { RequestDetailDialog } from "./request-detail-dialog"
 import { RequestFormDialog } from "./request-form-dialog"
 import { RequestKanbanSection } from "./request-kanban-section"
 import { RequestListSection } from "./request-list-section"
-import { updateRequest, type RequestStatus } from "./solicitudes-api"
-import { statusLabels } from "./solicitudes-model"
-import { useSolicitudesController } from "./use-solicitudes-controller"
+import {
+  updateRequest,
+  type RequestStatus,
+} from "@/components/solicitudes/solicitudes-api"
+import { statusLabels } from "../lib/solicitudes-model"
+import { useSolicitudesController } from "../hooks/use-solicitudes-controller"
 
 export function SolicitudesPage() {
   const {

@@ -12,8 +12,8 @@ import {
   type RequestCategory,
   type RequestUnit,
   type ServiceRequest,
-} from "./solicitudes-api"
-import { type StatusFilter } from "./solicitudes-model"
+} from "@/components/solicitudes/solicitudes-api"
+import { type StatusFilter } from "../lib/solicitudes-model"
 
 export function useSolicitudesController() {
   const {

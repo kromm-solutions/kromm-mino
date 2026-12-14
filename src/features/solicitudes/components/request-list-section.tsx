@@ -21,14 +21,14 @@ import type {
   RequestCategory,
   RequestUnit,
   ServiceRequest,
-} from "./solicitudes-api"
+} from "@/components/solicitudes/solicitudes-api"
 import {
   formatRequestDate,
   statusLabels,
   statusVariants,
   type RequestCounts,
   type StatusFilter,
-} from "./solicitudes-model"
+} from "../lib/solicitudes-model"
 
 export function RequestListSection({
   requests,

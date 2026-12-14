@@ -18,7 +18,10 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
-import type { RequestCategory, RequestUnit } from "./solicitudes-api"
+import type {
+  RequestCategory,
+  RequestUnit,
+} from "@/components/solicitudes/solicitudes-api"
 
 export function RequestFormDialog({
   open,

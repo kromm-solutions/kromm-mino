@@ -23,7 +23,7 @@ import {
   formatRequestDate,
   statusLabels,
   statusVariants,
-} from "./solicitudes-model"
+} from "../lib/solicitudes-model"
 import {
   addRequestComment,
   listRequestActivity,
@@ -32,7 +32,7 @@ import {
   type RequestCategory,
   type RequestStatus,
   type ServiceRequest,
-} from "./solicitudes-api"
+} from "@/components/solicitudes/solicitudes-api"
 
 const transitions: Record<RequestStatus, RequestStatus[]> = {
   new: ["in_progress", "closed"],
